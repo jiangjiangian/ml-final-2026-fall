@@ -1,0 +1,12 @@
+2026-12-01 07:10:05,703 finpred.run_daily INFO 開始：Phase 2，t = 2026-12-01，--sync（執行代號 1a14057f）
+2026-12-01 07:10:06,855 finpred.crawler INFO Training：本機的檔案和上次一樣，不下載
+2026-12-01 07:10:06,862 finpred.crawler WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-01 07:10:06,942 finpred.crawler WARNING 140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError）；180 秒後再抓
+2026-12-01 07:13:06,948 finpred.crawler WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-01 07:13:07,229 finpred.crawler WARNING 140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError）；180 秒後再抓
+2026-12-01 07:16:07,235 finpred.crawler WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-01 07:16:07,237 finpred.crawler ERROR 爬蟲停下：Live 抓了 3 次還是不行：140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError）
+2026-12-01 07:16:07,240 finpred.run_daily ERROR 停下：CrawlerError: Live 抓了 3 次還是不行：140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError）
+2026-12-01 07:16:07,241 finpred.run_daily INFO 結束：failed
+2026-12-01 07:16:24,233 finpred.merge_raw INFO 合併表：個股 168267 列、市場 1802 列；寫了 3 個檔 ['stock/2026-11.csv.gz', 'market.csv.gz', 'manifest.json']
+2026-12-01 07:16:24,234 finpred.run_daily INFO 合併原始資料 完成（17 秒）

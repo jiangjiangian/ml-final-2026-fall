@@ -79,3 +79,7 @@
 2026-12-01 08:26:26,711 finpred.run_daily INFO 特徵（補上當天開盤） 完成（14 秒）
 2026-12-01 08:26:27,057 finpred.merge_raw INFO 合併表：來源沒變，不重算
 2026-12-01 08:26:27,057 finpred.run_daily INFO 合併原始資料 完成（0 秒）
+2026-12-01 16:10:05,724 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-01，--sync（執行代號 7e08cad0）
+2026-12-01 16:10:06,263 finpred.run_daily WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-01 16:10:06,374 finpred.run_daily WARNING 老師 Live 下載失敗（140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError））：這次不打分，下一次排程再試
+2026-12-01 16:10:06,375 finpred.run_daily INFO 結束：no_answer_yet

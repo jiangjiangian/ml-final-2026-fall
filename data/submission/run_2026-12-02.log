@@ -51,3 +51,10 @@
 2026-12-02 07:40:06,508 finpred.run_daily INFO 結束：already_submitted
 2026-12-02 07:40:06,911 finpred.merge_raw INFO 合併表：來源沒變，不重算
 2026-12-02 07:40:06,911 finpred.run_daily INFO 合併原始資料 完成（0 秒）
+2026-12-02 07:55:06,262 finpred.run_daily INFO 開始：Phase 2，t = 2026-12-02，--sync（執行代號 30f400de）
+2026-12-02 07:55:06,631 finpred.run_daily INFO 網站上已經有這次的提交（submission_2026-12-02.csv，2026-12-01T23:18:18.564Z 交），不上傳
+2026-12-02 07:55:06,632 finpred.run_daily INFO 2026-12-02 的資料之前已經爬過，不重爬
+2026-12-02 07:55:06,633 finpred.run_daily INFO 影子跑：data/submission/shadow_2026-12-02.csv 已經有了，不重算
+2026-12-02 07:55:06,634 finpred.run_daily INFO 結束：already_submitted
+2026-12-02 07:55:07,046 finpred.merge_raw INFO 合併表：來源沒變，不重算
+2026-12-02 07:55:07,047 finpred.run_daily INFO 合併原始資料 完成（0 秒）

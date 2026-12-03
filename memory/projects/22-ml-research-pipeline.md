@@ -4298,3 +4298,69 @@ RP 41 的主要欄和 RP 43 的欄在這 294 天可以直接比（c2v2d 兩邊�
 - FinMind 歷史和交易所 API 的同一天資料，單位和還原方式沒有交叉比對過。
 - 研究用的 50 檔清單（`TEMPLATE50`）和正式流程 12 月的 50 檔有沒有完全一樣，沒有比對。
 - `H3` 上線後和研究版不會完全一樣：研究的 `s41` 來自 rp37 的每月重建，正式流程是每天算的，差過 14 格。美股休市的日子 c2v2d 的中間值可能是空的。
+
+## 大模型影子跑的結果和每天怎麼跑（2026-12-04）
+
+### 結論
+
+- 2026-12-04 起每個交易日早上自動影子跑三欄（`TSFM_ONLY_NOM_WF_25`、`TSFM_ONLY_POSTERIOR_NOM_WF`、`H3_CONVICTION_K_NOM_WF`），結果只存進 `data/submission/tsfm/`，不上傳課程網站。每天上傳的仍是 `c2v2d`。
+- 驗收照 12-03 的設計通過：t = 2026-12-01 三欄和 `rp-43d` 150 格全部相同。
+- 每天用 Kaggle 的 CPU 單精度（fp32）路徑。GPU 半精度（fp16）路徑寫了但沒有跑過。用 CPU 是 Claude 2026-12-04 凌晨的決定，理由是學校主機也只有 CPU、Kaggle 的 GPU 排了三小時沒輪到、CPU 對研究的結果已經 150/150；使用者還沒看過這個決定。
+
+### `rp-43e-save-december-heads`：重存 12 月的頭
+
+- Kaggle `modelnovice/rp-43e-save-december-heads` v1，CPU，236 秒。重跑 `rp-43c` 的流程，把 F = 2026-12-01 的六個頭（A1、A2b、A3 各一個 z 頭和 r 頭）存成 `.pt`，和 12 月的 posterior 參數、`g_oof`、`m_cov_coef.json` 一起放在輸出的 `dec_bundle/`。
+- 六個頭的預測和 `rp-43c` 完全相同：每個頭 17,336 列，最大差 0。
+- 獨立查核：用存好的參數重算 2026-12-01，三欄 50 檔全部相同（猜漲 25、1、22 檔）；`dec_bundle` 的 sha256 全部符合。
+- 沒驗證到的：Mac 不跑 torch，權重檔讀回來是否逐位相同只有那次 Kaggle 執行自己檢查過。每天只算 50 檔，和研究整批（約 495 檔）一起算相比，頭的輸出差到 1.2e-7。
+
+### `rp-43f-tsfm-daily-shadow`：一天的影子跑
+
+- 產生器：`notebooks/kaggle/2026-11-23_v1_research-pipeline/rp-43-tools/gen_rp43f.py`（`--t-date`、`--mode asof|live`、`--repo-sha`、`--cpu-only`、`--asof-cut`）。notebook 在 `notebooks/kaggle/2026-12-01_v1_rp43/rp-43f-tsfm-daily-shadow/`，每次執行都重新產生。已加進 Kaggle collection｜17。
+- 回歸（asof，t = 2026-12-01，CPU fp32，v2 和 v5 兩次）：三欄對 `rp-43d` 都是 50/50。`score_z`／`pred_r` 對 `rp-43c` 的最大差：A1 1.3e-4／1.3e-6、A2b 5.5e-4／2.2e-5、A3 1.5e-4／2.4e-6，Spearman 都是 1.0。嵌入向量對 `rp-43b` 的 GPU fp16 快取，最大相對差 A1 0.10%、A2b 4.3%、A3 0.22%。
+- 重抓比對（v5，`--asof-cut 2026-11-26`）：從證交所、櫃買、Yahoo 重抓 11-27 和 11-30，行情 3,908 列、法人 3,699 列、融資 3,733 列、美股 10 列都和 `rp-43a` 存的相同（差 0）。
+- 獨立審查（另一個 agent）：自己用 numpy 重建三欄，asof 和 live 兩個檔都是 150/150；沒找到資料洩漏或公式不一致。
+- 審查提的小問題已修：live 模式讀不到 `shadow_<t>.csv` 或缺欄時不再中斷（H3 的 c2 部分當 0、加旗標，兩個純大模型欄照算）；美股抓取的起點改成存檔最後一天往前 7 天，並檢查重疊列；平日兩個交易所都沒資料時要對得上假日表才略過，否則失敗；live 模式在 t 當天台北 06:00 前拒絕執行。
+- 時間（Kaggle CPU，4 核，torch 用 2 個執行緒）：整本 195～234 秒。骨幹載入／算 50 個視窗：A1 0.6／1.5 秒、A2b 8／2.7 秒、A3 25／0.2 秒。全市場 universe 和共變數約 60 秒。
+- GPU 路徑：v1、v4（asof，T4）從 12-03 22:15 排隊到 12-04 01:30 都沒開始，佔住帳號的兩個 GPU 批次名額。Kaggle CLI 沒有取消指令，Kaggle MCP 在這個 session 沒登入，要在網頁的 Versions 分頁取消。排不到的原因（T4 不夠或每週配額用完）沒查到。
+
+### 每天怎麼跑
+
+- 腳本：`rp-43-tools/run_rp43f_daily.sh <t>`。步驟：等學校主機早上的 commit（含 `data/submission/shadow_<t>.csv`，最晚等到 08:20）→ 產生 live notebook（`--cpu-only`）→ `kaggle kernels push` → 等完成 → 下載 → `check_rp43f_output.py` 檢查（50 列、三欄都是 0/1、日期和 repo sha 對得上、這次執行晚於這次 push）→ 複製到 worktree → 算分數 → 台北 08:41 之後 commit、rebase、push。
+- 觸發：Claude 這個 session 的排程（`CronCreate`，週一到週五，實際觸發時間 07:42）。這個排程只活在 session 裡，session 結束就沒有了。學校主機版本做好之前，每天的影子跑要靠這個 session 和使用者的 Mac 醒著；斷掉的日子用同一個腳本事後補算。
+- 輸出（都在 `data/submission/tsfm/`）：`tsfm_<t>.csv`（50 列，三欄 0/1 加中間數字；`--cpu-only` 時 `_cpu` 結尾的欄和主欄相同）、`inputs_<t>.json`（輸入日期、旗標、每個決策離翻轉多遠）、`runs.csv`（每天一列，`made_before_open` 標明是不是開盤前算的）、`scores.csv`（有答案後用官方公式算的分數，程式是 `score_rp43f_shadow.py`）。
+- 分數的答案來源：`data/raw/teacher/live/market/<股票>.csv` 的 `etl:adj_open`、`etl:adj_close`（學校主機傍晚打分時寫入）。
+
+### 已經算的日子
+
+分數的單位是萬分之一。表是 2026-12-04 凌晨的狀態，之後每天的數字看 `data/submission/tsfm/runs.csv` 和 `scores.csv`。
+
+| t | 開盤前算的 | 固定 25 檔：猜漲／分數 | 自由檔數：猜漲／分數 | H3：猜漲／分數 | c2v2d 分數 | 全猜跌分數 | 旗標 |
+|---|---|---|---|---|---|---|---|
+| 2026-12-02 | 否，事後補算 | 25／+201.2 | 6／+262.6 | 22／+200.9 | +142.5 | +281.5 | 無 |
+| 2026-12-03 | 否，事後補算 | 25／還沒有答案 | 28／還沒有答案 | 25／還沒有答案 | 還沒有答案 | 還沒有答案 | 無 |
+
+12-02 和 12-03 是事後補算。輸入只用 t 之前的資料，但不能當成即時預測的證據。
+
+### 和研究版本不同的地方
+
+- H3 的 c2 輸入來自 production 早上的 `shadow_<t>.csv`，研究用的是事後重放。12-01 那天兩者的 s41 最多差 0.0067、`p_up` 差 0.0045，三欄仍然相同。
+- c2v2d 當天算不出來（TiltError）時，`shadow_<t>.csv` 沒有 ridge、kridge、lgbm、`beta_rank`，H3 的 c2 部分當 0；研究用的是 c2 備援的值。要補齊得改 production 存的欄，沒有做。
+- t 當天停牌、但 i 那天有資料的股票，live 會排進 50 檔；研究少這一檔、排 49 檔。
+- production 之後的時段如果重交（資料補齊後預測變了），影子跑用的仍是觸發當時最新的那個 commit。
+
+### 決策邊界很薄
+
+- 固定 25 檔：第 25 和第 26 名的 `raw_alpha` 差 6.3e-5（12-01）、5.9e-5（12-03）。
+- H3 的檔數：12-03 的 50 × 比例 = 24.5016，離 24／25 的進位點 0.0016（換成 `p_comb` 是 7.3e-5），數值路徑不同可能差一檔。
+- 自由檔數那欄跟著 `m_hat` 的正負號大幅擺動：12-01 猜漲 1 檔（`m_hat` −0.0032），12-03 猜漲 28 檔（`m_hat` +0.00015）。
+
+### 還不清楚的事
+
+- GPU fp16 路徑能不能也重現 150/150。CPU 對研究的 GPU 結果已經是 150/150，但 notebook 自己的 GPU 程式沒執行過。
+- 只有 12-01 一天能和研究逐格比對（11 月的頭沒有存），CPU 路徑在其他日子會不會和研究差幾格不知道。
+- 法人（`T86`）和融資（`MI_MARGN`）的公布時間沒有記錄。缺的時候 notebook 只加 `chips_incomplete` 旗標，不會停。
+- 研究的 `TEMPLATE50` 和 production 12 月的 50 檔只在 12-01～12-03 確認相同。
+- 假日略過、`shadow_<t>.csv` 讀取失敗這幾個分支只做過靜態檢查，沒有實際執行過。2026-12-25 寫死成休市日，沒有查證。
+- Kaggle 的 docker image 沒有固定版本（`rp-43b` 也沒有）；套件版本由 `assert_pinned_versions` 檢查。
+- 學校主機（oop）版本還沒開始：要使用者連上學校 VPN 才能檢查主機。

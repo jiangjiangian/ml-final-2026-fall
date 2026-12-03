@@ -1,0 +1,298 @@
+{
+ "mode": "live",
+ "t": "2026-12-02",
+ "i": "2026-12-01",
+ "repo_sha": "b5f0aa64d559c17a7bd6c551c263e69a60bbbc1e",
+ "official_path": "cpu",
+ "us_last_date": {
+  "^SOX": "2026-12-01",
+  "^IXIC": "2026-12-01",
+  "^GSPC": "2026-12-01",
+  "TSM": "2026-12-01",
+  "^VIX": "2026-12-01"
+ },
+ "us_overlap_check": {
+  "^SOX": {
+   "rows": 5,
+   "fetched_rows": 5,
+   "max_rel_diff": 0.0
+  },
+  "^IXIC": {
+   "rows": 5,
+   "fetched_rows": 5,
+   "max_rel_diff": 0.0
+  },
+  "^GSPC": {
+   "rows": 5,
+   "fetched_rows": 5,
+   "max_rel_diff": 0.0
+  },
+  "TSM": {
+   "rows": 5,
+   "fetched_rows": 5,
+   "max_rel_diff": 0.0
+  },
+  "^VIX": {
+   "rows": 6,
+   "fetched_rows": 6,
+   "max_rel_diff": 0.0
+  }
+ },
+ "fetched_days": [],
+ "holidays_skipped": [],
+ "day_counts": {},
+ "c2_inputs": {
+  "source": "https://raw.githubusercontent.com/jiangjiangian/ml-final-2026-fall/b5f0aa64d559c17a7bd6c551c263e69a60bbbc1e/data/submission/shadow_2026-12-02.csv",
+  "error": null,
+  "c2v2d_blank_day": false,
+  "missing_columns": [],
+  "p_up_source": "p_up_c2v2d",
+  "file_stocks_equal_top50": true,
+  "rows": 50,
+  "o_sig": 1.151660663771772,
+  "p_up": 0.3942894224712375,
+  "stocks_with_c2": 50
+ },
+ "m_cov_t": -0.0016919543053562306,
+ "target_not_in_universe": [],
+ "flags": [],
+ "files": {
+  "dec_bundle/manifest.json": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/manifest.json",
+   "bytes": 29085,
+   "sha256": "fc9091a77ec932727d384b8eccc7ca0bc29afd3f12b3dc48621ba27dd9442351"
+  },
+  "dec_bundle/g_oof.json": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/g_oof.json",
+   "bytes": 295,
+   "sha256": "bdc636a376fa325c27b8f730ba6fdb1d2aa52a0a654585e28bbd4d4481cf9d5a"
+  },
+  "dec_bundle/heads/A1_r_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A1_r_F20261201.pt",
+   "bytes": 1369597,
+   "sha256": "4c5a80fcc128f93c0e505d9078eca38235e5d42311dbd7414a1298d539c3fc28"
+  },
+  "dec_bundle/heads/A1_z_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A1_z_F20261201.pt",
+   "bytes": 1363453,
+   "sha256": "72b943848d6b10d495b1da539be7459b51f76da8dab345cb947869fb8a7b4bcb"
+  },
+  "dec_bundle/heads/A2b_r_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A2b_r_F20261201.pt",
+   "bytes": 3466767,
+   "sha256": "a542a4cdd8f3612bcb70a631619dfbf3b1e83e555ab18ba9835ae01483450e45"
+  },
+  "dec_bundle/heads/A2b_z_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A2b_z_F20261201.pt",
+   "bytes": 3460623,
+   "sha256": "c64ab37f2190a004fb2be1e5f383e19ad8fb0f7e7ee936468c58a0c77abf429f"
+  },
+  "dec_bundle/heads/A3_r_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A3_r_F20261201.pt",
+   "bytes": 974333,
+   "sha256": "f7156f3a81a4b74f7f4b34507e9a7b2fdf2666cdd553339d38cee4e6423b5f7c"
+  },
+  "dec_bundle/heads/A3_z_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A3_z_F20261201.pt",
+   "bytes": 968189,
+   "sha256": "b87381f136daa55a8b40e932a1393bc4025eda969a1bd848877d9104924d001c"
+  },
+  "dec_bundle/m_cov_coef.json": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/m_cov_coef.json",
+   "bytes": 1158,
+   "sha256": "9f693f515181cee7170e40178fd39623065e7a1ee112815a20db54a7947837ab"
+  },
+  "dec_bundle/posterior_F20261201.json": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/posterior_F20261201.json",
+   "bytes": 4151,
+   "sha256": "751f5683f32f2658355c8e874039751cd67dfff9899ea890643c2a2c2d6e08cd"
+  },
+  "dec_bundle/ref_preds_20261201.parquet": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/ref_preds_20261201.parquet",
+   "bytes": 9819,
+   "sha256": "5881c67fc0f4311486159ea8eed3d494d933085c0ce47be2f992a8d33f8f56a7"
+  },
+  "rp43a/manifest.json": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/manifest.json",
+   "bytes": 2315,
+   "sha256": "25c5e3a94778052162433eccf4ad09394b0eeec5e21187cdd79d174c0904ceeb"
+  },
+  "rp43a/twfm_data/panel.parquet": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/panel.parquet",
+   "bytes": 192686281,
+   "sha256": "e5049b03377e5f9fed33a7264cabefc5d3ab8ff0b2c0d528aad1b1e47126d258"
+  },
+  "rp43a/twfm_data/inst_daily.parquet": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/inst_daily.parquet",
+   "bytes": 26181464,
+   "sha256": "dd4b4221e8c46b72a4db4621a504298a833b171501cf6060f23af44cba60ba5d"
+  },
+  "rp43a/twfm_data/margin_daily.parquet": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/margin_daily.parquet",
+   "bytes": 13578502,
+   "sha256": "8bbcc6cba0436727698b620ce4a7f907aaeacf7dcd48c3e776b1180cca795057"
+  },
+  "rp43a/twfm_data/us_daily.parquet": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/us_daily.parquet",
+   "bytes": 162163,
+   "sha256": "478b27becc59cbb88eef7d97099bd6ef5596595a7b5cad41bbdb93e8adc6cbe7"
+  },
+  "rp43a/twfm_data/calendar.csv": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/calendar.csv",
+   "bytes": 66390,
+   "sha256": "04d490312f52e0af34d5342f3eb9ab11bd094b79d1580bbf6fc5ad8cb3432785"
+  },
+  "rp43a/us_daily_ext.parquet": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/us_daily_ext.parquet",
+   "bytes": 178609,
+   "sha256": "247904c7834237d04dd31fcde771334fe7847f2f533351a8467a29fe8ca46f25"
+  },
+  "rp43b/manifest.json": {
+   "path": "notebooks/modelnovice/rp-43b-extend-frozen-tsfm-cache/rp43b/manifest.json",
+   "bytes": 1279,
+   "sha256": "cbede44066628b94ff00e114d5156d71c8f8ee7e7205b9332835225b54e55aef"
+  },
+  "github/shadow_csv": {
+   "path": "/kaggle/working/rp43f/inputs/shadow_2026-12-02.csv",
+   "bytes": 11675,
+   "sha256": "f2305f1bbba611394075d47ced7e5d3b3a007408807726e5c54baf0f99577ea8"
+  }
+ },
+ "fetches": [
+  {
+   "url": "yfinance:^SOX",
+   "utc": "2026-12-03T17:34:13Z",
+   "rows": 5
+  },
+  {
+   "url": "yfinance:^IXIC",
+   "utc": "2026-12-03T17:34:16Z",
+   "rows": 5
+  },
+  {
+   "url": "yfinance:^GSPC",
+   "utc": "2026-12-03T17:34:19Z",
+   "rows": 5
+  },
+  {
+   "url": "yfinance:TSM",
+   "utc": "2026-12-03T17:34:22Z",
+   "rows": 5
+  },
+  {
+   "url": "yfinance:^VIX",
+   "utc": "2026-12-03T17:34:25Z",
+   "rows": 6
+  },
+  {
+   "url": "https://raw.githubusercontent.com/jiangjiangian/ml-final-2026-fall/b5f0aa64d559c17a7bd6c551c263e69a60bbbc1e/data/submission/shadow_2026-12-02.csv",
+   "utc": "2026-12-03T17:36:14Z",
+   "bytes": 11675,
+   "sha256": "f2305f1bbba611394075d47ced7e5d3b3a007408807726e5c54baf0f99577ea8"
+  }
+ ],
+ "lib_versions": {
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cpu",
+  "cuda": null,
+  "python": "3.13.18",
+  "uni2ts": "2.0.0",
+  "lightning": "2.6.6",
+  "gluonts": "0.17.0",
+  "jaxtyping": "0.3.11",
+  "granite-tsfm": "0.3.12",
+  "transformers": "5.20.2",
+  "huggingface_hub": "1.33.0",
+  "safetensors": "0.8.0",
+  "yfinance": "0.2.66"
+ },
+ "devices": {
+  "gpu": null,
+  "cpu_count": 4,
+  "torch_threads": 2,
+  "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz"
+ },
+ "head_sha256": {
+  "A1_z": "72b943848d6b10d495b1da539be7459b51f76da8dab345cb947869fb8a7b4bcb",
+  "A1_r": "4c5a80fcc128f93c0e505d9078eca38235e5d42311dbd7414a1298d539c3fc28",
+  "A2b_z": "c64ab37f2190a004fb2be1e5f383e19ad8fb0f7e7ee936468c58a0c77abf429f",
+  "A2b_r": "a542a4cdd8f3612bcb70a631619dfbf3b1e83e555ab18ba9835ae01483450e45",
+  "A3_z": "b87381f136daa55a8b40e932a1393bc4025eda969a1bd848877d9104924d001c",
+  "A3_r": "f7156f3a81a4b74f7f4b34507e9a7b2fdf2666cdd553339d38cee4e6423b5f7c"
+ },
+ "param_sha256": {
+  "posterior_F20261201.json": "751f5683f32f2658355c8e874039751cd67dfff9899ea890643c2a2c2d6e08cd",
+  "g_oof.json": "bdc636a376fa325c27b8f730ba6fdb1d2aa52a0a654585e28bbd4d4481cf9d5a",
+  "m_cov_coef.json": "9f693f515181cee7170e40178fd39623065e7a1ee112815a20db54a7947837ab"
+ },
+ "g_oof": 0.5,
+ "embeddings_sha256": {
+  "cpu_A1": "11c061e8fc4733797c6d61f043b6456d1b088deda8175d2b8497119ca14c4c55",
+  "cpu_A2b": "d5d2ae9f66577a2bbe4d7e344ebe0c3cc23156353ad8a91766ca2aaac53a20c0",
+  "cpu_A3": "30ac162796e2a55873aa0d979e1ab33c497222e0b55eeec793dcfb76cf8c1516"
+ },
+ "hand_vs_posterior_wf": {
+  "TSFM_ONLY_NOM": {
+   "raw_alpha": 2.168404344971009e-19,
+   "posterior_score": 4.336808689942018e-19,
+   "m_hat": 0.0,
+   "p_comb": 0.0
+  },
+  "NOM": {
+   "raw_alpha": 2.168404344971009e-19,
+   "posterior_score": 4.336808689942018e-19,
+   "m_hat": 0.0,
+   "p_comb": 0.0
+  }
+ },
+ "k": {
+  "cpu": {
+   "TSFM_ONLY_NOM_WF_25": 25,
+   "TSFM_ONLY_POSTERIOR_NOM_WF": 6,
+   "H3_CONVICTION_K_NOM_WF": 22
+  }
+ },
+ "decision_margins": {
+  "cpu": {
+   "raw_alpha_ton_gap_25th_26th": 5.4587029720930616e-05,
+   "raw_alpha_nom_gap_at_k_H3": 0.0001406946659821799,
+   "k_H3": 22,
+   "fifty_frac": 21.920458837142654,
+   "fifty_frac_dist_to_half": 0.42045883714265386,
+   "p_comb_nom": 0.3625452890056769,
+   "p_comb_for_k_minus_1": 0.3437781919324141,
+   "p_comb_for_k_plus_1": 0.3884129942374387,
+   "p_comb_dist_to_k_step": 0.018767097073262795,
+   "min_abs_posterior_score_ton": 2.2571679949263002e-05,
+   "min_abs_posterior_score_ton_stock": "2382",
+   "m_hat_ton": -0.002379453835955325
+  }
+ },
+ "us_fetch_start": "2026-11-24",
+ "us_days_before_t": {
+  "^SOX": 1,
+  "^IXIC": 1,
+  "^GSPC": 1,
+  "TSM": 1,
+  "^VIX": 1
+ },
+ "holiday_check": {
+  "known_closed": [
+   "2026-12-25",
+   "2027-01-01"
+  ],
+  "schedule_used": false,
+  "unexplained": []
+ },
+ "asof_cut": null,
+ "run_start_utc": "2026-12-03 17:33:52.367838+00:00",
+ "known_gaps": [
+  "A target stock with a row on i but suspended on t is embedded and ranked over 50 here; research had no sample for it and ranked over 49 (cannot be known before 09:00).",
+  "On a c2v2d TiltError day H3 uses c2_cent 0 (shadow csv has no c2 s41/beta_rank); research used production's c2 fallback.",
+  "GPU fp16 embeddings are batch dependent: research embedded many days per batch, this run embeds 50 windows."
+ ],
+ "no_label_read": "no label, no r and no exchange row dated t or later is read (panel/inst/margin/US filtered < t at load)"
+}

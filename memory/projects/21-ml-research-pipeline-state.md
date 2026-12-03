@@ -37,10 +37,10 @@
 | Stage 1 Scope & Tooling Gate | `ml-research-lead` 範圍與工具檢查 | `PASS` | 核准動態 `k_t in {0..50}` `m = 3` 主家族（`H1_POSTERIOR_NOM_WF`、`H2_POSTERIOR_ALL_WF`、`H3_CONVICTION_K_NOM_WF`）；`kaggle` MCP 查表與下載搭配授權 `.venv/bin/kaggle kernels push`（`modelnovice`）；不動正式線與 `twfm_frozen_41` |
 | Stage 2 Audit & Preregistration | `literature-and-data-researcher` 與 `memory-and-docs-maintainer` | `PASS` | 已於 `memory/projects/22-ml-research-pipeline.md` 完成事先登記（2026-12-01）並於 2026-12-02 依 `origin` `32ee83a0` 將執行基準順延至最新已評分交易日 `2026-12-01`（`shadow_scores.csv` 與 `2026-12.csv.gz` 已評分、`site_scores.csv` 因 `12-01` 晚間 `ConnectionError` 停在 `2026-11-30`、`F = 2026-12-01` 觸發 12 月 walk-forward 重訓）；顯式納入 4 個大盤訊號與 `< F` 收縮規則 |
 | Stage 3 Package & Smoke Run | `rp-43-pkg-bundle`、`rp-43s`、`rp-43a`、`rp-43b`、`rp-43c`、`rp-43d` | `PASS` | 6 本 smoke kernel 於 `153853aa`（`2026-11-30`）全數 `COMPLETE`（`rp-43-pkg-bundle` v2、`rp-43s` v3 `7/7`、`rp-43a` v4 `1,391.1s`、`rp-43b` v1 `207.4s` T4、`rp-43c` v1 `256.3s`、`rp-43d` v5 `57.4s`）；已於本機恢復 `TW_RUN_MODE="full"`，Stage 4 full 依 `32ee83a0`（`2026-12-01`）執行 |
-| Stage 4 Kaggle Full Run | `rp-43a`、`rp-43b`、`rp-43c`、`rp-43d` | `PENDING` | 目標對準 `origin` `32ee83a0`（最新已評分日 `2026-12-01`、12 月重訓 `F = 2026-12-01`）；預估總 GPU `720～1,440` 秒（Stage 3 後剩餘配額 `59,862.55` 秒，2026-12-05 重設） |
-| Stage 5 Independent Verification | `independent-verifier` 重算與稽核 | `PENDING` | 獨立重算 `m = 3`、`Holm`、`max-t`、`SPA_c`、DRB、`9.9` 探針與 `pytest` |
-| Stage 6 Memory & Docs Update | `memory-and-docs-maintainer` 記錄結果與清暫存 | `PENDING` | 回測結果寫入 `22`、更新 `CLAUDE.md` 與 `README.md`、清除 `output/` |
-| Stage 7 Shadow Readiness Decision | 影子跑準備度建議與結論 | `PENDING` | 依 `22` 事先登記門檻判定 `PASS_SHADOW_ELIGIBLE`、`PASS_NC_BLOCKED` 或 `FAIL_TO_REJECT` |
+| Stage 4 Kaggle Full Run | `rp-43a`、`rp-43b`、`rp-43c`、`rp-43d` | `PASS` | 2026-12-03 Claude 接手：兩輪獨立審查（27 項、10 項）後改回登記寫法；`rp-43c` v4（凍結 sha256 `6a485461…`，`g_OOF = 0.5`，PBO 0.80）；`rp-43d` 演練 v6、正式 v7（134.8 秒，測試期讀一次，`errors` 空） |
+| Stage 5 Independent Verification | 兩個獨立 agent 重算與稽核 | `PASS` | 重算和 notebook 差在 `1e-15` 內；A 組、B 組結論相同；沒有偷看當天資料的跡象；正式程式雜湊不變 |
+| Stage 6 Memory & Docs Update | 記錄結果與清暫存 | `PASS` | 結果寫進 `22`（「RP 43 結果」）；補登記 commit `6e3428b`；`output/` 已移出 repo；RP 41、43 共 28 本已加進 collection ｜17 |
+| Stage 7 Shadow Readiness Decision | 影子跑準備度建議與結論 | `WAITING_USER` | A 組 `PASS_SHADOW_ELIGIBLE`（`H3`，Holm p 0.042，累計 `SPA_c` p 0.151）；B 組（使用者 2026-12-03 補登記的純大模型絕對分數）`B_PASS`；要不要換每天上傳的模型等使用者決定 |
 
 `RP 41`（`ML 2026 Fall｜17 全新研究管線（RP）`，collection ID `19687957`，`2026-12-01` 完成）：
 

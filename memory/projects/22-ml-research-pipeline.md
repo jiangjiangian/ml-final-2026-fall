@@ -4250,3 +4250,51 @@ RP 41 的主要欄和 RP 43 的欄在這 294 天可以直接比（c2v2d 兩邊�
 - zero-shot 的猜漲規則登記時沒寫，程式裡是預測報酬大於 0。`ZS_MOI`、`ZS_TTM` 的輸入序列登記時也沒寫明。
 - Moirai 的權重是 CC-BY-NC（不可商用）。課程比賽算不算商用，沒有向任何人確認過。含 Moirai 的欄：`A2a_*`、有用到 Moirai 的 `A4*`、`*_ALL_*`。
 - 範圍：這份表只算時間序列基礎模型。TabPFN、TabICL、Phi-4-mini LoRA（Decider 用過）沒有列。
+
+## 大模型影子跑的設計（2026-12-03）
+
+使用者 2026-12-03 晚上的決定：先影子跑（每天算、不上傳課程網站），之後再由他說換不換上傳；三個不含 Moirai 的版本一起影子跑；同時準備學校主機 oop 上的版本，動正式流程的檔案之前要再問他一次。下面的需求由兩個 agent 查出來（workflow `tsfm-daily-shadow-scope`），沒驗證的寫在最後。
+
+### 影子跑的定義
+
+| 項目 | 定義 |
+|---|---|
+| 三欄 | `TSFM_ONLY_NOM_WF_25`（純大模型，前 25 檔猜漲）、`TSFM_ONLY_POSTERIOR_NOM_WF`（純大模型，m̂ + α̂ > 0 猜漲）、`H3_CONVICTION_K_NOM_WF`（c2v2d 加大模型排名，猜漲檔數 k_t 由合併機率決定） |
+| 模型 | 三個凍結骨幹：A1 Kronos-small（24.7M 參數）、A2b TimesFM 2.5（約 231M，RP 43 用的是凍結版，不是 RP 41 的 LoRA）、A3 TTM-r2.1（約 80 萬）。每個骨幹一個 z 頭、一個 r 頭 |
+| 頭和參數 | 用 F = 2026-12-01 那次重訓的頭和後驗參數，到 12-24 不變（照登記每月第一個交易日才重訓） |
+| 輸入的日期 | 台股資料到 t 的前一個交易日 i；美股到早上已收盤的那一根（us_date < t）；c2v2d 的中間值和 O_sig 取自 oop 當天早上交件後推上 GitHub 的 commit。t 當天的價格、成交量、法人、標籤都不用 |
+| 輸出 | `data/submission/tsfm/tsfm_<t>.csv`，台北 08:40 之後推。不進 `shadow_<t>.csv`（N1 會因為那個檔的 sha 變了而重跑） |
+| 驗收 | 以 t = 2026-12-01 重算，三欄要和 `rp-43d` 的 `stock_preds_rp43.parquet` 50 檔相同，才開始每天跑。12-02～12-04 事後補算，要標明 |
+
+### 每天的運算要什麼
+
+- 骨幹輸入：A1 用每檔 64 根日 K（開高低收量額，視窗內 z-score）；A2b 和 A3 用盤中累積報酬、隔夜累積報酬兩條序列（A2b 最多 256 根，A3 180 根）。只需要算 50 檔。
+- 頭的輸入：骨幹的隱藏狀態、28 個個股共變數（在約 500 檔的 universe 裡做 rank-gauss）、市場共變數（z 頭 11 欄，r 頭 17 欄）。所以還是要全市場的資料。
+- 全市場資料（i 那天）：TWSE `MI_INDEX`、TPEx 日行情（約 1,960 檔，含成交金額）、除權息參考價（`TWT49U`、`exDailyQ`）、法人（`T86`、TPEx）、融資（`MI_MARGN`、TPEx）。抓取的程式在 `gen_rp43a.py` 的 107～217 行。oop 的 `data/` 只有 100 檔，沒有成交金額、融資和全市場。
+- 歷史：`rp-43a` 的輸出把 panel 接到 2026-12-01（222 MB，來自 FinMind，不能公開散布，不能放進公開的 repo）。
+- 美股：`^SOX`、`^IXIC`、`^GSPC`、`TSM`（未調整收盤）、`^VIX`。oop 沒有 `^IXIC`。
+- `m_cov`：17 個市場共變數乘上 `rp-41a` 凍結的 ridge 係數（`m_cov_coef.json`，只在 Kaggle 上）。`O_sig`：正式流程 `m5_overnight_up` 的 `o`，已經寫在 `shadow_<t>.csv` 的 `o_overnight_up`。
+- `H3` 另外要 c2v2d 的 `s41`、`p_up`、`beta_rank`（`shadow_<t>.csv` 有 ridge、kridge、lgbm、`p_up_c2v2d`、`beta_rank_c2v2d`）。
+- 12 月的後驗參數在 `rp-43d` 的 `refits_rp43.json`。六個頭的權重 `rp-43c` 沒有存，由 `rp-43e-save-december-heads` 重跑後存檔，要和 `rp-43c` 的預測對得上。
+
+### 一天版要重寫的地方
+
+- `build_samples` 只留 t 有標籤的列，直播的 t 沒有標籤，要另外寫一個從 universe 建樣本的函式；佔位的列不能帶 t 的價格。
+- `run_monthly_posterior`、`prepare_aligned_inputs` 會讀標籤並重訓，一天版只套用存好的 12 月參數，不能把 t 當天或之後的 r 傳進去。
+- 排名只能在 50 檔裡算（傳進整個 universe 排名會變）。少一檔時 s 補 0，`compute_k_series` 的 n 固定用 50。
+- 早上的運算只能用到 i 的列，傍晚同步後多出來的 t 列不能進去。
+
+### 兩段做法
+
+1. Kaggle 影子跑：每個交易日早上由 Claude 的 session 觸發一本 Kaggle notebook，讀當天早上的 commit，自己抓全市場資料，算三欄。不動正式流程的任何檔案。
+2. oop 版本：前一晚抓全市場資料、算骨幹，早上只做合併（照 N1 的子程序做法，失敗只記 WARNING）。需要新的 venv、離線 wheels、模型檔（TimesFM 約 925 MB）和 panel 歷史，安裝要連 VPN。會動到 `run_daily.py`、`configs/config.yaml`、`src/pipeline/step3_train_predict.py`、`step6_evening_score.py`，動之前要問使用者。
+
+### oop 的事實和還不清楚的
+
+- 已知（文件）：16 核、24 GB、沒有 GPU、沒有 PyPI；`.venv-n1` 有 torch 2.11.0+cpu；一次完整的早上流程 3～4 分鐘；08:26 之後到 09:00 CPU 是空的。
+- 沒量過：三個骨幹在 CPU 上跑多久（只有 T4 的數字，`rp-43b` 四個骨幹 3,465 個視窗共 276 秒）；oop 的硬碟剩多少；oop 連不連得到 Kaggle 和 Hugging Face。2026-12-03 晚上試連 oop 失敗（VPN 沒開）。
+- CPU 單精度和研究用的 GPU 半精度不會逐位相同，可能有少數排名對調。`rp-43b` 重算 A2b 時相對差已經有 1.8%。
+- 法人和融資資料每天幾點公布，repo 裡沒有紀錄。
+- FinMind 歷史和交易所 API 的同一天資料，單位和還原方式沒有交叉比對過。
+- 研究用的 50 檔清單（`TEMPLATE50`）和正式流程 12 月的 50 檔有沒有完全一樣，沒有比對。
+- `H3` 上線後和研究版不會完全一樣：研究的 `s41` 來自 rp37 的每月重建，正式流程是每天算的，差過 14 格。美股休市的日子 c2v2d 的中間值可能是空的。

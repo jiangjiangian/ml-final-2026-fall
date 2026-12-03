@@ -40,7 +40,7 @@
 | Stage 4 Kaggle Full Run | `rp-43a`、`rp-43b`、`rp-43c`、`rp-43d` | `PASS` | 2026-12-03 Claude 接手：兩輪獨立審查（27 項、10 項）後改回登記寫法；`rp-43c` v4（凍結 sha256 `6a485461…`，`g_OOF = 0.5`，PBO 0.80）；`rp-43d` 演練 v6、正式 v7（134.8 秒，測試期讀一次，`errors` 空） |
 | Stage 5 Independent Verification | 兩個獨立 agent 重算與稽核 | `PASS` | 重算和 notebook 差在 `1e-15` 內；A 組、B 組結論相同；沒有偷看當天資料的跡象；正式程式雜湊不變 |
 | Stage 6 Memory & Docs Update | 記錄結果與清暫存 | `PASS` | 結果寫進 `22`（「RP 43 結果」）；補登記 commit `6e3428b`；`output/` 已移出 repo；RP 41、43 共 28 本已加進 collection ｜17 |
-| Stage 7 Shadow Readiness Decision | 影子跑準備度建議與結論 | `WAITING_USER` | A 組 `PASS_SHADOW_ELIGIBLE`（`H3`，Holm p 0.042，累計 `SPA_c` p 0.151）；B 組（使用者 2026-12-03 補登記的純大模型絕對分數）`B_PASS`；要不要換每天上傳的模型等使用者決定 |
+| Stage 7 Shadow Readiness Decision | 影子跑準備度建議與結論 | `SHADOW_FIRST` | A 組 `PASS_SHADOW_ELIGIBLE`（`H3`，Holm p 0.042，累計 `SPA_c` p 0.151）；B 組（使用者 2026-12-03 補登記的純大模型絕對分數）`B_PASS`；要不要換每天上傳的模型等使用者決定 使用者 2026-12-03 晚上看完大模型方法總表後決定：先影子跑（每天算、不上傳），之後再由他說換不換上傳；交哪一個版本還沒選。Claude 提議三個不含 Moirai 的版本一起影子跑（`TSFM_ONLY_NOM_WF_25`、`TSFM_ONLY_POSTERIOR_NOM_WF`、`H3_CONVICTION_K_NOM_WF`），使用者還沒確認。每天的流程還沒做，動程式前先把定義給使用者確認。 |
 
 `RP 41`（`ML 2026 Fall｜17 全新研究管線（RP）`，collection ID `19687957`，`2026-12-01` 完成）：
 

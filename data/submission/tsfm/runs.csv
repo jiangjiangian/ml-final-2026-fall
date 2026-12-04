@@ -1,3 +1,4 @@
 t,i,run_start_utc,made_before_open,kernel_version,mode,path,repo_sha,k_fixed25,k_posterior,k_h3,flags
 2026-12-02,2026-12-01,2026-12-03T17:33:52Z,False,7,live,cpu_fp32_fallback,b5f0aa64d559c17a7bd6c551c263e69a60bbbc1e,25,6,22,
 2026-12-03,2026-12-02,2026-12-03T15:48:34Z,False,6,live,cpu_fp32_fallback,160b91bb1683497f6092e78f41e01e125a7bb6f8,25,28,25,
+2026-12-04,2026-12-03,2026-12-04T01:47:39Z,False,9,live,cpu_fp32_fallback,df007b76fa168e4eba546af4d8530378ced238ac,25,25,23,"us_symbols_disagree_on_last_date: {'^SOX': '2026-12-03', '^IXIC': '2026-12-03', '^GSPC': '2026-12-03', 'TSM': '2026-12-02', '^VIX': '2026-12-03'}"

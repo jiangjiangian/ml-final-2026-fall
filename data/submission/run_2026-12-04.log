@@ -81,3 +81,8 @@
 2026-12-04 16:11:08,498 finpred.run_daily INFO n1 影子跑前 5 天（2026-11-24～2026-12-01）累計 n1 − c2v2d = +0.01367，停止線 -0.0067：沒有低於停止線；到 2026-12-04 共 8 天累計 +0.01803
 2026-12-04 16:11:08,516 finpred.run_daily INFO 2026-12-04 傍晚打分：全猜 0 +0.03090；網站上我們 （沒有）（submission_2026-12-04.csv，和 c2v2d/c2/rank_ensemble/overnight_up 一樣）；當天第 None／None 名；累計 -0.01895，第 109／126 名（全部強制繳交的 12 隊以外第 97 名）
 2026-12-04 16:11:08,518 finpred.run_daily INFO 結束：scored_waiting_site
+2026-12-04 20:01:06,659 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-04，--sync（執行代號 8a2a5335）
+2026-12-04 20:01:06,659 finpred.run_daily WARNING git pull 第 3 次才成功
+2026-12-04 20:01:07,404 finpred.run_daily WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-04 20:01:07,757 finpred.run_daily WARNING 老師 Live 下載失敗（140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError））：這次不打分，下一次排程再試
+2026-12-04 20:01:07,758 finpred.run_daily INFO 結束：no_answer_yet

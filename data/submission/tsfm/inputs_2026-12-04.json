@@ -8,7 +8,7 @@
   "^SOX": "2026-12-03",
   "^IXIC": "2026-12-03",
   "^GSPC": "2026-12-03",
-  "TSM": "2026-12-02",
+  "TSM": "2026-12-03",
   "^VIX": "2026-12-03"
  },
  "us_overlap_check": {
@@ -29,7 +29,7 @@
   },
   "TSM": {
    "rows": 5,
-   "fetched_rows": 6,
+   "fetched_rows": 7,
    "max_rel_diff": 0.0
   },
   "^VIX": {
@@ -69,11 +69,9 @@
   "p_up": 0.4599840713648054,
   "stocks_with_c2": 50
  },
- "m_cov_t": -0.0006065877761341435,
+ "m_cov_t": -0.0006230338661782065,
  "target_not_in_universe": [],
- "flags": [
-  "us_symbols_disagree_on_last_date: {'^SOX': '2026-12-03', '^IXIC': '2026-12-03', '^GSPC': '2026-12-03', 'TSM': '2026-12-02', '^VIX': '2026-12-03'}"
- ],
+ "flags": [],
  "files": {
   "dec_bundle/manifest.json": {
    "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/manifest.json",
@@ -179,122 +177,131 @@
  "fetches": [
   {
    "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261202&type=ALLBUT0999&response=json",
-   "utc": "2026-12-04T01:47:57Z",
+   "utc": "2026-12-04T01:59:25Z",
    "bytes": 250234,
    "sha256": "2353ea602a6ed3dcdb58a8e857f2202c1a69e71f2eeff9908b1b3dcc25cb9595"
   },
   {
    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/12/02&type=EW&response=json",
-   "utc": "2026-12-04T01:48:00Z",
+   "utc": "2026-12-04T01:59:28Z",
    "bytes": 146822,
    "sha256": "efcb468d95e0ea77b8d2bffaf4fdb580599f4d18778505e1a8327ef4f37976d3"
   },
   {
    "url": "https://www.twse.com.tw/rwd/zh/fund/T86?response=json&date=20261202&selectType=ALLBUT0999",
-   "utc": "2026-12-04T01:48:01Z",
+   "utc": "2026-12-04T01:59:31Z",
    "bytes": 197472,
-   "sha256": "0cf03e9579063e40d2bd834e9b0aa090a8662f5f55143ab510d0a4ecd7f06eac"
+   "sha256": "825fdf957037cf607da22b6c84e39d5e430fc588589168bf9945cca245669745"
   },
   {
    "url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=2026/12/02&response=json",
-   "utc": "2026-12-04T01:48:03Z",
+   "utc": "2026-12-04T01:59:32Z",
    "bytes": 144784,
    "sha256": "0031931afde263ef4aa1e54a6c931beca3defb5e8fbb296de24cb0926a4ce257"
   },
   {
    "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261202&selectType=ALL",
-   "utc": "2026-12-04T01:48:05Z",
+   "utc": "2026-12-04T01:59:34Z",
    "bytes": 130132,
    "sha256": "10ad7514730a596e21d5fedc0987f2c02079b12c69f0e88ccdb81e9b8efe77d1"
   },
   {
    "url": "https://www.tpex.org.tw/www/zh-tw/margin/balance?date=2026/12/02&response=json",
-   "utc": "2026-12-04T01:48:30Z",
+   "utc": "2026-12-04T01:59:41Z",
    "bytes": 107523,
    "sha256": "8932a19e8023b4ad1487bd4b6f73625a0f45279b841b2d326e3b344859dbbb47"
   },
   {
    "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=ALLBUT0999&response=json",
-   "utc": "2026-12-04T01:48:30Z",
+   "utc": "2026-12-04T01:59:42Z",
    "bytes": 247289,
    "sha256": "e85d45630c0aaf181943b91a8048fcf58c5c0babfce346b34fa8b1d5d43bb9e4"
   },
   {
    "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/12/03&type=EW&response=json",
-   "utc": "2026-12-04T01:48:32Z",
+   "utc": "2026-12-04T01:59:47Z",
    "bytes": 146701,
    "sha256": "deebdb8afbd24e3b797fd1435902921aa29b6d578ca1008c633de6062dc3b6d5"
   },
   {
    "url": "https://www.twse.com.tw/rwd/zh/fund/T86?response=json&date=20261203&selectType=ALLBUT0999",
-   "utc": "2026-12-04T01:48:33Z",
+   "utc": "2026-12-04T01:59:48Z",
    "bytes": 194310,
-   "sha256": "98cdd926feb3416f35b71a4d3c94939f90c511af757169a42179b6d773edc416"
+   "sha256": "fa459920db32262f40fb271344977d34c9e91386c8719198306f5871f44f9f04"
   },
   {
    "url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=2026/12/03&response=json",
-   "utc": "2026-12-04T01:48:35Z",
+   "utc": "2026-12-04T01:59:50Z",
    "bytes": 140236,
    "sha256": "b6f4bda580f9c967689956d699d40101fd82dd09f7b0986012a05fff07eb4b47"
   },
   {
    "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261203&selectType=ALL",
-   "utc": "2026-12-04T01:48:36Z",
+   "utc": "2026-12-04T01:59:51Z",
    "bytes": 130063,
    "sha256": "f468f6ad90f731fea7d1af3803e8b1dddaf8a2eb92cb7da118e4a65a97db878c"
   },
   {
    "url": "https://www.tpex.org.tw/www/zh-tw/margin/balance?date=2026/12/03&response=json",
-   "utc": "2026-12-04T01:48:40Z",
+   "utc": "2026-12-04T01:59:52Z",
    "bytes": 107471,
    "sha256": "1f60ebb4d6db0764a0f69e1ec2bdb2472801fb0f7fecd69654ca9a3a5ce99cd1"
   },
   {
    "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20261202&endDate=20261203&response=json",
-   "utc": "2026-12-04T01:48:41Z",
+   "utc": "2026-12-04T01:59:54Z",
    "bytes": 2778,
    "sha256": "841de6cde7f0146a29462556e28790a7696a235c427efd6d01ceb4c92d4e1dfb"
   },
   {
    "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/12/02&endDate=2026/12/03&response=json",
-   "utc": "2026-12-04T01:48:42Z",
+   "utc": "2026-12-04T01:59:55Z",
    "bytes": 1754,
    "sha256": "9a40842b44b6dba7d0ba91886e95bb3fd881e05d9cad3c0867ee48b7d552963f"
   },
   {
    "url": "yfinance:^SOX",
-   "utc": "2026-12-04T01:48:58Z",
-   "rows": 7
+   "utc": "2026-12-04T02:00:14Z",
+   "rows": 7,
+   "last_close_from_meta": null
   },
   {
    "url": "yfinance:^IXIC",
-   "utc": "2026-12-04T01:49:04Z",
-   "rows": 7
+   "utc": "2026-12-04T02:00:20Z",
+   "rows": 7,
+   "last_close_from_meta": null
   },
   {
    "url": "yfinance:^GSPC",
-   "utc": "2026-12-04T01:49:10Z",
-   "rows": 7
+   "utc": "2026-12-04T02:00:25Z",
+   "rows": 7,
+   "last_close_from_meta": null
   },
   {
    "url": "yfinance:TSM",
-   "utc": "2026-12-04T01:49:15Z",
-   "rows": 7
+   "utc": "2026-12-04T02:00:33Z",
+   "rows": 7,
+   "last_close_from_meta": {
+    "us_date": "2026-12-03",
+    "close": 376.04998779296875,
+    "meta_time": "2026-12-03 21:00:02+00:00"
+   }
   },
   {
    "url": "yfinance:^VIX",
-   "utc": "2026-12-04T01:49:21Z",
-   "rows": 8
+   "utc": "2026-12-04T02:00:39Z",
+   "rows": 8,
+   "last_close_from_meta": null
   },
   {
    "url": "yfinance:pacing",
-   "utc": "2026-12-04T01:49:21Z",
-   "requests": 12,
-   "min_gap_s": 2.184574985999973
+   "utc": "2026-12-04T02:00:39Z",
+   "requests": 13,
+   "min_gap_s": 2.3732285689999912
   },
   {
    "url": "https://raw.githubusercontent.com/jiangjiangian/ml-final-2026-fall/df007b76fa168e4eba546af4d8530378ced238ac/data/submission/shadow_2026-12-04.csv",
-   "utc": "2026-12-04T01:51:13Z",
+   "utc": "2026-12-04T02:02:58Z",
    "bytes": 11631,
    "sha256": "47f1d54ed2f10031b71edf296d7076225459e7f91e456922f27d146aa8c93e57"
   }
@@ -344,14 +351,14 @@
  },
  "hand_vs_posterior_wf": {
   "TSFM_ONLY_NOM": {
-   "raw_alpha": 1.0842021724855044e-19,
+   "raw_alpha": 5.421010862427522e-20,
    "posterior_score": 1.0842021724855044e-19,
    "m_hat": 0.0,
    "p_comb": 0.0
   },
   "NOM": {
-   "raw_alpha": 2.168404344971009e-19,
-   "posterior_score": 2.168404344971009e-19,
+   "raw_alpha": 2.710505431213761e-20,
+   "posterior_score": 0.0,
    "m_hat": 0.0,
    "p_comb": 0.0
   }
@@ -359,24 +366,24 @@
  "k": {
   "cpu": {
    "TSFM_ONLY_NOM_WF_25": 25,
-   "TSFM_ONLY_POSTERIOR_NOM_WF": 25,
+   "TSFM_ONLY_POSTERIOR_NOM_WF": 19,
    "H3_CONVICTION_K_NOM_WF": 23
   }
  },
  "decision_margins": {
   "cpu": {
-   "raw_alpha_ton_gap_25th_26th": 0.00014944109223357152,
-   "raw_alpha_nom_gap_at_k_H3": 3.3752595766924033e-06,
+   "raw_alpha_ton_gap_25th_26th": 1.0564314018732718e-05,
+   "raw_alpha_nom_gap_at_k_H3": 8.79043999160099e-05,
    "k_H3": 23,
-   "fifty_frac": 23.478734666353418,
-   "fifty_frac_dist_to_half": 0.021265333646582008,
-   "p_comb_nom": 0.4320986225791976,
+   "fifty_frac": 23.17662799732878,
+   "fifty_frac_dist_to_half": 0.32337200267122057,
+   "p_comb_nom": 0.4186141511322535,
    "p_comb_for_k_minus_1": 0.3884129942374387,
    "p_comb_for_k_plus_1": 0.4330477965424631,
-   "p_comb_dist_to_k_step": 0.0009491739632654927,
-   "min_abs_posterior_score_ton": 1.9873346652594058e-05,
-   "min_abs_posterior_score_ton_stock": "2330",
-   "m_hat_ton": -0.0004421448559099047
+   "p_comb_dist_to_k_step": 0.014433645410209639,
+   "min_abs_posterior_score_ton": 1.4456388255869226e-05,
+   "min_abs_posterior_score_ton_stock": "2890",
+   "m_hat_ton": -0.0009653613682159552
   }
  },
  "us_fetch_start": "2026-11-24",
@@ -384,7 +391,7 @@
   "^SOX": 1,
   "^IXIC": 1,
   "^GSPC": 1,
-  "TSM": 2,
+  "TSM": 1,
   "^VIX": 1
  },
  "holiday_check": {
@@ -396,7 +403,7 @@
   "unexplained": []
  },
  "asof_cut": null,
- "run_start_utc": "2026-12-04 01:47:39.990725+00:00",
+ "run_start_utc": "2026-12-04 01:59:08.839483+00:00",
  "known_gaps": [
   "A target stock with a row on i but suspended on t is embedded and ranked over 50 here; research had no sample for it and ranked over 49 (cannot be known before 09:00).",
   "On a c2v2d TiltError day H3 uses c2_cent 0 (shadow csv has no c2 s41/beta_rank); research used production's c2 fallback.",

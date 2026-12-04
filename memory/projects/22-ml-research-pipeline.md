@@ -4507,7 +4507,76 @@ RP 41 的主要欄和 RP 43 的欄在這 294 天可以直接比（c2v2d 兩邊�
 
 ### 還不清楚的事
 
-- 主機版的子程序還沒寫，重放快取加 6.5 秒間隔後一次要跑多久沒量過，`min_window_seconds` 先填 300。
+- 主機版的子程序還沒寫，重放快取加 6.5 秒間隔後一次要跑多久沒量過，`min_window_seconds` 先填 300。（實作後量到 207 秒，設成 260，見下一節。）
 - 交易所的限流門檻不知道。大模型用到正式流程沒用的端點（`T86`、`MI_MARGN`、櫃買的法人和融資）。
 - 和 07 點多的正式流程接著跑時的記憶體和時間沒量過。
 - 主機斷網、uv 快取是空的時候沒測過。
+
+## 大模型影子跑併進學校主機排程：實作、審查、裝機（2026-12-04 晚上）
+
+### 現況
+
+- 程式推上去了：`37b0a73`（2026-12-04 21:35），`daily_model.tsfm.enabled: false`。內容是 `src/pipeline/tsfm_shadow.py`（主程式那邊的條件和打分）、`src/models/m8_tsfm_rp43.py`（子程序）、`models/tsfm_rp43/`（凍結的程式格、`pins.json`）、`requirements-tsfm.txt`、三支測試、`deploy/tsfm_setup.md`。
+- 排程資料夾的 `.venv-tsfm`、stage、重放快取裝好了，試跑過一天。
+- 開關還沒開。每天上傳的仍是 `c2v2d`。
+
+### 和核准的設計不同的地方
+
+審查後改的，最後驗收判斷都無害或就是審查建議的做法：
+
+- 開始的條件多一條：這次 `run_daily` 的結果是 `already_submitted` 才開子程序。原因：網站當天還沒開放（`not_open`）時 `shadow_<t>.csv` 也會先推上去，之後重交會改寫它。
+- 子程序有自己的看門狗：父程序不在了約 1 秒內整組結束，最晚在逾時再 30 秒後結束（環境變數 `TSFM_DEADLINE`）。設計原本只靠父程序砍。
+- 交易所的請求不跟轉址（和正式爬蟲一樣），3xx 算輸入還沒好（回傳碼 2）。
+- `--verify-stage` 會在 stage 寫 `.tsfm.stamp.json`（每個檔的 inode、修改時間、大小），子程序每次都比，沒有這個檔或對不上就回傳 3。原本只比大小。
+- 子程序的 `TMPDIR` 指到每次的 work 資料夾。
+- `pins.json` 多了 `shadow_blob`、`m8_sha256`、`rerun_2026-12-04`、`also_checked`。
+- 打開只改 `enabled` 一行，`first_day` 留 2026-12-07（只擋更早的日子）。
+- `min_window_seconds` 是 260（量到 207 秒乘 1.25）。上一節寫的 300 是實作前的暫定值。
+
+### 測試（oop 的測試區 `~/tsfm-test/`，都在排程時段以外）
+
+- 正式環境 `.venv`：786 通過、2 略過（`test_n1_model.py`、`test_tsfm_model.py` 要 torch）。開關改成 true 的複本也是 786 通過，`data/submission` 的 128 個檔前後相同。
+- 大模型環境：75 通過、0 略過。t = 2026-12-03 重放和 Kaggle 的檔逐位元組相同。
+- 經過 `wrap_up` 的驗收（測試用 repo 加 bare origin，時鐘固定在 12-03 07:26:30）：
+  - 開關關著：早上和傍晚都不開子程序，沒有 commit。
+  - 開關開著：一個子程序（195 秒，記憶體 6.0 GB），一個 commit（`inputs`、`runs.csv`、`tsfm_<t>.csv`），推上 origin；同一天第二次不再跑。
+  - 傍晚打分寫的 `scores.csv` 和 repo 裡那份逐位元組相同。
+  - 逾時（設 60 秒）整組砍掉，沒留暫存檔；父程序被 `kill -9` 後子程序 0.2 秒內結束，下一次照常算；沒有 stamp 回傳 3。
+- 審查 workflow（4 個審查、1 個反駁、修正、最後驗收）：36 個發現，25 個成立（13 個該修、12 個小問題），2 個不成立，2 個不確定。該修的 12 個修了，剩 1 個做不到（12-04 的逐位元組驗證，見下面）。小問題有兩個沒修：兩次 rename 之間被砍會留下 `runs.csv` 有列但沒有 `tsfm_<t>.csv`；Python 版本只比到 3.12。最後驗收的結論是 `GO_SWITCH_OFF_PUSH`。
+
+### 在排程資料夾裝機和試跑（2026-12-04 21:36～21:44）
+
+- `.venv-tsfm`：1.4 GB，Python 3.12.16，torch 2.11.0+cpu，用 `uv pip sync` 照 `requirements-tsfm.txt` 裝。
+- stage：從 `~/tsfm-bench` 硬連結，1.3 GB。`--verify-stage` 回傳 0，stamp 寫好。
+- 那時排程資料夾還停在 `7cca21c`（下一次 pull 是 12-05 07:10），所以程式用測試區 `~/tsfm-test/fc/run` 的那份（最後驗收看的同一份）。環境、stage、快取用正式的。
+- 試跑 t = 2026-12-04，輸出到暫存資料夾，跑完刪掉：
+
+| 次 | 回傳碼 | 秒 | 每個主機連線 | 存進快取 | 最大記憶體 |
+|---|---|---|---|---|---|
+| 快取空的 | 0 | 235.6 | 7 | 12 筆 | 6.0 GB |
+| 快取有了 | 0 | 194.8 | 1 | 0 | 沒量 |
+
+- 三欄和 Kaggle 的 `tsfm_2026-12-04.csv` 150 格相同（猜漲 25、19、23 檔）。其他數字欄最多差 4.9e-7（`score_z_A1`）。
+- 排程資料夾的 `git status` 前後相同。裝好的排程是 07:10、07:25、07:40、07:55、08:05、08:25、16:10、20:00，和 `daily_model.tsfm.next_slots` 一樣（只讀 crontab，沒改）。
+
+### 還沒驗證的
+
+- 12-04 只有三欄相同，沒有逐位元組相同。逐位元組驗證過的只有 12-03。推測是輸入在 Kaggle 跑完後變了（交易所、Yahoo 的回應），沒有證實。
+- 排程資料夾 pull 到 `37b0a73` 之後，用它自己的那份程式跑 `--verify-stage`。
+- 真的排程時段：鎖交給下一個時段、早上的秒數、一次 `made_before_open` 是 True 的執行。
+- 排程（cron）裡的 `run_daily` 被砍時的看門狗（只在 ssh 的 shell 測過）；交易所真的回 3xx 的情況（只對本機的假伺服器測過）。
+- Mac 的 `run_rp43f_daily.sh` 的比對和備援模式沒有實際跑過。
+
+### Mac 的 Kaggle 工具（`rp-43-tools/`，不在 repo）
+
+`run_rp43f_daily.sh` 2026-12-04 改成看分支上的 config 自己選模式：
+
+- `publish`：oop 的開關關著，照以前 commit Kaggle 的結果。
+- `compare`：oop 已經寫好 t（`runs.csv` 那列 `runner` 是 `oop`），在 Kaggle 跑同一個 commit，比 150 格，不 commit。
+- `backup`：oop 開著但 t 還沒在分支上，等到 09:05，還是沒有就 commit Kaggle 的結果（`runner` 是 `kaggle`）。這個模式是 Claude 加的，核准的設計裡只有「只比對」。
+
+### 下一步
+
+1. 2026-12-05 09:00 之後：看 07:10 那次 pull 之後的 log 沒有錯誤，在排程資料夾跑 `--verify-stage`，通過就推開關（只改 `enabled` 一行）。
+2. 2026-12-07（一）07:25 那次是第一份，照 `deploy/tsfm_setup.md` 第 7 節看。Mac 的 Kaggle 工作那天起比對 5 個交易日後停。
+3. 5 個交易日都對之後刪 oop 的 `~/tsfm-bench`（先跑 `--verify-stage`）和 `~/tsfm-test`。

@@ -1,0 +1,1579 @@
+{
+ "about": "TSFM 影子跑（src/models/m8_tsfm_rp43.py）核對的東西。說明在 models/tsfm_rp43/README.md。",
+ "template": {
+  "path": "models/tsfm_rp43/rp43f_live_cpu.ipynb",
+  "sha256": "2fb4bfdf0f9f7d72641181f2713186737c2046f3ae00dc038e8a1cc3f83310af",
+  "code_cells": 45
+ },
+ "generator": {
+  "command": "python3 gen_rp43f.py --t-date 2026-12-99 --mode live --repo-sha deadbeefdeadbeefdeadbeefdeadbeefdeadbeef --cpu-only --out-root <暫存資料夾>",
+  "where": "notebooks/kaggle/2026-11-23_v1_research-pipeline/rp-43-tools/（研究工具，不進 repo）",
+  "sha256": {
+   "gen_rp43f.py": "950366d30119cc67104617b612820abcbc50dfe2967dd40acb1977c2f0884442",
+   "rp43kit.py": "945bca4216ba862d9809023ff7570c77b915d674387503d30ded6c5ef65b36da",
+   "rp-41-tools/bigft_tools/nbkit.py": "2149c928d719787550e4c801a1c0dfa6ab8643e1dfee1dbb96bb0af9cfb317af"
+  },
+  "generated": "2026-12-04"
+ },
+ "sentinels": {
+  "t": {
+   "literal": "2026-12-99",
+   "count": 1
+  },
+  "repo_sha": {
+   "literal": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+   "count": 1
+  }
+ },
+ "rendered_hash_rule": "換完兩個哨兵、還沒換路徑的 code cells，用 \\n 接起來（UTF-8）的 sha256",
+ "remaps": {
+  "\"/tmp/Kronos\"": {
+   "to": "stage",
+   "count": 1
+  },
+  "\"/tmp/timesfm\"": {
+   "to": "stage",
+   "count": 1
+  },
+  "f\"/tmp/hf/": {
+   "to": "stage",
+   "count": 1
+  },
+  "f\"/tmp/rp43f_cache/": {
+   "to": "work",
+   "count": 1
+  }
+ },
+ "validated": {
+  "t": "2026-12-03",
+  "repo_sha": "160b91bb1683497f6092e78f41e01e125a7bb6f8",
+  "shadow_blob": "7bb61cccc93a04ae8bc51e483e6512b20739e8b0",
+  "rendered_code_sha256": "2bb5323b4ee398837de9fe478c554306cd6940792be8b6a87f2c68d9a57f3461",
+  "reference": "data/submission/tsfm/tsfm_2026-12-03.csv（Kaggle rp-43f 第 6 版，CPU fp32）",
+  "result": "oop 用這支 m8 跑兩次（快取空的一次、重播快取一次），tsfm_2026-12-03.csv 和 Kaggle 的逐位元組相同：三欄 150/150 格一樣，數字欄最大差 0",
+  "host": "oop（Intel Xeon E5-2620 v4，torch 2 個執行緒，HF 離線）",
+  "date": "2026-12-04",
+  "wall_s": {
+   "cold_cache": 215.4,
+   "warm_cache": 187.0
+  },
+  "peak_rss_mb": 5903,
+  "exchange_live_requests": {
+   "cold_cache": {
+    "www.twse.com.tw": 4,
+    "www.tpex.org.tw": 4
+   },
+   "warm_cache": {
+    "www.twse.com.tw": 1,
+    "www.tpex.org.tw": 1
+   }
+  },
+  "exchange_min_gap_s": {
+   "www.twse.com.tw": 7.864,
+   "www.tpex.org.tw": 6.5
+  },
+  "m8_sha256": "61b011a285364133430b56e67f18fb29a92125db8b6ab0ca2085e6bf6a4854e3",
+  "rerun_2026-12-04": "修正後的這支 m8（m8_sha256）在 oop 重跑：tests/test_tsfm_model.py 的重跑測試 196 秒，tsfm_2026-12-03.csv 和 Kaggle 逐位元組一樣；經過 run_daily.wrap_up 跑一次 195 秒（最大記憶體 5,999,556 KB），也逐位元組一樣"
+ },
+ "threads": 2,
+ "python": "3.12",
+ "packages": {
+  "accelerate": "1.16.0",
+  "annotated-doc": "0.0.7",
+  "annotated-types": "0.8.0",
+  "anyio": "4.16.0",
+  "beautifulsoup4": "4.15.0",
+  "certifi": "2026.11.20",
+  "cffi": "2.1.1",
+  "charset-normalizer": "3.5.3",
+  "click": "8.5.1",
+  "cloudpickle": "3.1.3",
+  "curl-cffi": "0.17.0",
+  "datasets": "5.2.0",
+  "deprecated": "3.0.1",
+  "dill": "0.4.1",
+  "einops": "0.8.2",
+  "filelock": "4.3.2",
+  "frozendict": "2.5.1",
+  "fsspec": "2026.9.0",
+  "gluonts": "0.17.0",
+  "granite-tsfm": "0.3.12",
+  "h11": "0.16.0",
+  "hf-xet": "1.8.0",
+  "httpcore": "1.0.9",
+  "httpx": "0.29.0",
+  "huggingface-hub": "1.33.0",
+  "idna": "3.20",
+  "jaxtyping": "0.3.11",
+  "jinja2": "3.1.6",
+  "joblib": "1.6.0",
+  "lightning": "2.6.6",
+  "markdown-it-py": "4.3.0",
+  "markupsafe": "3.0.4",
+  "mdurl": "0.1.2",
+  "mpmath": "1.3.0",
+  "multiprocess": "0.70.19",
+  "multitasking": "0.0.13",
+  "networkx": "3.7",
+  "numpy": "2.1.3",
+  "packaging": "26.4",
+  "pandas": "2.3.3",
+  "peewee": "4.5.3",
+  "platformdirs": "4.14.9",
+  "protobuf": "7.36.2",
+  "psutil": "7.2.2",
+  "pyarrow": "26.0.1",
+  "pycparser": "3.12",
+  "pydantic": "2.14.4",
+  "pydantic-core": "2.50.5",
+  "pygments": "2.21.0",
+  "python-dateutil": "4.0.0",
+  "pytz": "2026.6",
+  "pyyaml": "6.0.4",
+  "regex": "2026.12.2",
+  "requests": "2.34.2",
+  "rich": "15.0.0",
+  "safetensors": "0.8.0",
+  "scikit-learn": "1.6.1",
+  "scipy": "1.16.3",
+  "setuptools": "81.0.0",
+  "shellingham": "1.5.4",
+  "soupsieve": "4.1.4",
+  "sympy": "1.14.0",
+  "threadpoolctl": "3.8.0",
+  "tokenizers": "0.23.3",
+  "torch": "2.11.0+cpu",
+  "tqdm": "4.70.1",
+  "transformers": "5.20.2",
+  "typer": "0.29.3",
+  "typing-extensions": "4.16.0",
+  "typing-inspection": "0.4.5",
+  "tzdata": "2026.6",
+  "uni2ts": "2.0.0",
+  "urllib3": "2.8.0",
+  "websockets": "17.4",
+  "wrapt": "2.5.2",
+  "xxhash": "4.1.0",
+  "yfinance": "0.2.66"
+ },
+ "stage": {
+  "layout": {
+   "hf_home": "HF_HOME：TimesFM 2.5、TTM r2.1 的 Hugging Face 快取（download_pinned 讀）",
+   "tmp/hf": "cells 的 /tmp/hf/：Kronos-small、Kronos-Tokenizer-base（snapshot_download 的 local_dir）",
+   "tmp/Kronos": "cells 的 /tmp/Kronos：Kronos 程式碼的 git clone",
+   "tmp/timesfm": "cells 的 /tmp/timesfm：TimesFM 程式碼的 git clone",
+   "input": "TW_INPUT（Kaggle 的 /kaggle/input）：notebooks/modelnovice/<slug>/<outdir>/，live 用到的五個來源"
+  },
+  "lock": ".tsfm.lock",
+  "not_listed": "鎖檔、__pycache__、.git 內部、*.lock、hf_home/xet/（下載留下的紀錄，不影響計算）",
+  "clones": {
+   "tmp/Kronos": "67b630e67f6a18c9e9be918d9b4337c960db1e9a",
+   "tmp/timesfm": "918df02c9d366b2145bc5876135fa2131d3ed2a6"
+  },
+  "files": {
+   "hf_home/.agent_harnesses.json": {
+    "bytes": 9285,
+    "sha256": "6b9243071c605c41a973720cb3b09dd8419eb0c4a5de23d31ccc1ef8ca665017"
+   },
+   "hf_home/hub/CACHEDIR.TAG": {
+    "bytes": 191,
+    "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+   },
+   "hf_home/hub/blobs/.huggingface-shared-blobs": {
+    "bytes": 2,
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+   },
+   "hf_home/hub/blobs/95/9535b1f232e9d91e391c12d6d194ddc2239a344948ac9f4b8d2b35ff6ee04dec": {
+    "bytes": 925185264,
+    "sha256": "0568758b5e6c310383b96e83c6582ebac80ed3256ab0bdcf2212c118c0e274ba"
+   },
+   "hf_home/hub/blobs/95/9535b1f232e9d91e391c12d6d194ddc2239a344948ac9f4b8d2b35ff6ee04dec.refs": {
+    "bytes": 112,
+    "sha256": "fc88f7ce9fc189df89456f62074166d5b3fa2a2a0f00e08cf6c2b04c7ef32ae5"
+   },
+   "hf_home/hub/blobs/f3/f3beab04c1e4c0e46791f0808ffb9da94eceace520b4356541f6606c3eaf8e4b": {
+    "bytes": 2039188,
+    "sha256": "9e3a1b9da0ce48fada48665e17f93ee5a506712ea41d7f234ef20b2208ca695b"
+   },
+   "hf_home/hub/blobs/f3/f3beab04c1e4c0e46791f0808ffb9da94eceace520b4356541f6606c3eaf8e4b.refs": {
+    "bytes": 118,
+    "sha256": "c2d9baffa9769a8c9909f234f96e19dfb37528ab53aa80aade433e95029dc564"
+   },
+   "hf_home/hub/models--ibm-granite--granite-timeseries-ttm-r2/blobs/7216fd30ccfddd5cbbdf5e5678d1f43df61efd17": {
+    "bytes": 1648,
+    "sha256": "77be714ecd8e55c6c2c11c158958da4a2c86ca7f135aeff71f2c24efc2c455d5"
+   },
+   "input/notebooks/modelnovice/rp-41s-tsfm-backbones-smoke/rp41s/manifest.json": {
+    "bytes": 608,
+    "sha256": "a6ae486a767e69ceb9b770881342cb238fd06e9ad4c8fd5f25541a522cf566d2"
+   },
+   "input/notebooks/modelnovice/rp-41s-tsfm-backbones-smoke/rp41s/pytest.txt": {
+    "bytes": 34789,
+    "sha256": "b110991335650653e233140929d483e038129f8dadb65aec29d5e3eb9bc1cb3b"
+   },
+   "input/notebooks/modelnovice/rp-41s-tsfm-backbones-smoke/rp41s/report.json": {
+    "bytes": 12318,
+    "sha256": "9cc28a92636104a4c2350e7f7e3f3a8071d164d6ac5a729ac17001f949ffc249"
+   },
+   "input/notebooks/modelnovice/rp-41s-tsfm-backbones-smoke/rp41s/twfm_pkg.tar.gz": {
+    "bytes": 339623,
+    "sha256": "2032b27022eb416c8f9e10c3edc58c0eade922ff0054544ce21aa8ee8bf491f5"
+   },
+   "input/notebooks/modelnovice/rp-41s-tsfm-backbones-smoke/rp41s/windows.npz": {
+    "bytes": 2304736,
+    "sha256": "0fe697b9672843695880069cf928a16cda36fc375b1027a5a32eece7fda7414e"
+   },
+   "input/notebooks/modelnovice/rp-41s-tsfm-backbones-smoke/rp41s/windows_meta.csv": {
+    "bytes": 20022,
+    "sha256": "2a6e4c8f730b5a5e801c3d1f3ee433bd897b6fd48f89018b5ba30e8f282e61ce"
+   },
+   "input/notebooks/modelnovice/rp-43-pkg-bundle/rp43pkg/manifest.json": {
+    "bytes": 125,
+    "sha256": "ea6e8eae9562bb10ee95b7a2adc51e12f59aa56577d30db121cab2fcf018e090"
+   },
+   "input/notebooks/modelnovice/rp-43-pkg-bundle/rp43pkg/report.json": {
+    "bytes": 516,
+    "sha256": "b8ec0cc79daa69931c2bbe54e0d6deff1bc0c982bf1765766b281eb6215a819c"
+   },
+   "input/notebooks/modelnovice/rp-43-pkg-bundle/rp43pkg/rp43_pkg.tar.gz": {
+    "bytes": 16581,
+    "sha256": "d40b4bfc40794971f26bd5367b674f669ce0b8087d8f735bc2bf35053b069e6a"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/expo_ext.parquet": {
+    "bytes": 4239271,
+    "sha256": "19064ece83694c2bee7855411c4bfa28a0b7bf2df4c9222c9326a1c81fb5d2d2"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/m_cov_test.parquet": {
+    "bytes": 7932,
+    "sha256": "d53f2726cd5fb8ef8e8cd5e0e291dd4bbd81c2cd0cf316f5a156296836dac551"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/m_cov_val.parquet": {
+    "bytes": 6100,
+    "sha256": "37b2958adb83bd2d08ad0191f02930315d8fccb0c4b67224573e94baa0d77da4"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/manifest.json": {
+    "bytes": 2315,
+    "sha256": "25c5e3a94778052162433eccf4ad09394b0eeec5e21187cdd79d174c0904ceeb"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/market_ext.parquet": {
+    "bytes": 264188,
+    "sha256": "f47953dbc325a6c3be766ab05fcfda2e72c67d4ab71efad99447bbfa0ec7d371"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/n1_scores.parquet": {
+    "bytes": 22704,
+    "sha256": "c065fc99b0cecf250191138ade3dac7448fe5eca51653003fe4eef270a5a31dd"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/o_sig.parquet": {
+    "bytes": 15506,
+    "sha256": "e8ed6ff1bfb54ca0a8f6eab87a9db8f0a4096f47983eaddb5d062d732d357d22"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/phase2_days.json": {
+    "bytes": 2991,
+    "sha256": "04aa6d06d1f3cf4b8f542bee478cc7bfcb35fd50a211136fd8db9442fbf08250"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/prod_baselines_phase2.parquet": {
+    "bytes": 5449,
+    "sha256": "67d772fc89e76ec69e806bcc11734f91e7b20eaadecaa258f288150fcc226dc7"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/r_bar_hist.parquet": {
+    "bytes": 39811,
+    "sha256": "6fa8f5c002f9f3e1cf4991185e493532a76491cb607d2770d66125f8453c31d4"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/report.json": {
+    "bytes": 3925,
+    "sha256": "507518e344260c95b120209feb8cd3df4184471a6256514eb4fdfd6b3ec09302"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/shadow_checks.json": {
+    "bytes": 1068,
+    "sha256": "b4e377df2ae81ec8361a230ab6bb3ae2d31bb260176f4c5834dbfecdd84277d9"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/shadow_scores.csv": {
+    "bytes": 5028,
+    "sha256": "d1912fa168ec089fd56762621f45a58f7e49adc59e5a14d68825d90ae20036bd"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/site_scores.csv": {
+    "bytes": 1241,
+    "sha256": "2c7177064a3462890540ea03c0b818a7730cca726605806e22d61156d46d8646"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/calendar.csv": {
+    "bytes": 66390,
+    "sha256": "04d490312f52e0af34d5342f3eb9ab11bd094b79d1580bbf6fc5ad8cb3432785"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/inst_daily.parquet": {
+    "bytes": 26181464,
+    "sha256": "dd4b4221e8c46b72a4db4621a504298a833b171501cf6060f23af44cba60ba5d"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/manifest.json": {
+    "bytes": 710,
+    "sha256": "1fe4de4b55ff40bab8d96d2e927b33566f065342960ebdf16ef1b17d27a98b0f"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/margin_daily.parquet": {
+    "bytes": 13578502,
+    "sha256": "8bbcc6cba0436727698b620ce4a7f907aaeacf7dcd48c3e776b1180cca795057"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/panel.parquet": {
+    "bytes": 192686281,
+    "sha256": "e5049b03377e5f9fed33a7264cabefc5d3ab8ff0b2c0d528aad1b1e47126d258"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/us_daily.parquet": {
+    "bytes": 162163,
+    "sha256": "478b27becc59cbb88eef7d97099bd6ef5596595a7b5cad41bbdb93e8adc6cbe7"
+   },
+   "input/notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/us_daily_ext.parquet": {
+    "bytes": 178609,
+    "sha256": "247904c7834237d04dd31fcde771334fe7847f2f533351a8467a29fe8ca46f25"
+   },
+   "input/notebooks/modelnovice/rp-43b-extend-frozen-tsfm-cache/rp43b/export/A1/cache_new/manifest.json": {
+    "bytes": 1861,
+    "sha256": "9c640719edf787f4d08ca48e8eacb2252b75cb5c42e80206e6c3e94df4e3dde3"
+   },
+   "input/notebooks/modelnovice/rp-43b-extend-frozen-tsfm-cache/rp43b/export/A2b/cache_new/manifest.json": {
+    "bytes": 1751,
+    "sha256": "02ca3ff477a9ed0637f536069f0952b89669e60b6ebb26344e5700e54a286d1a"
+   },
+   "input/notebooks/modelnovice/rp-43b-extend-frozen-tsfm-cache/rp43b/export/A3/cache_new/manifest.json": {
+    "bytes": 1681,
+    "sha256": "233c593615518a7d696420e938bf2cd3d52245a36e9b3b34b51d3ba801eb64f6"
+   },
+   "input/notebooks/modelnovice/rp-43b-extend-frozen-tsfm-cache/rp43b/manifest.json": {
+    "bytes": 1279,
+    "sha256": "cbede44066628b94ff00e114d5156d71c8f8ee7e7205b9332835225b54e55aef"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/g_oof.json": {
+    "bytes": 295,
+    "sha256": "bdc636a376fa325c27b8f730ba6fdb1d2aa52a0a654585e28bbd4d4481cf9d5a"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A1_r_F20261201.pt": {
+    "bytes": 1369597,
+    "sha256": "4c5a80fcc128f93c0e505d9078eca38235e5d42311dbd7414a1298d539c3fc28"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A1_z_F20261201.pt": {
+    "bytes": 1363453,
+    "sha256": "72b943848d6b10d495b1da539be7459b51f76da8dab345cb947869fb8a7b4bcb"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A2b_r_F20261201.pt": {
+    "bytes": 3466767,
+    "sha256": "a542a4cdd8f3612bcb70a631619dfbf3b1e83e555ab18ba9835ae01483450e45"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A2b_z_F20261201.pt": {
+    "bytes": 3460623,
+    "sha256": "c64ab37f2190a004fb2be1e5f383e19ad8fb0f7e7ee936468c58a0c77abf429f"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A3_r_F20261201.pt": {
+    "bytes": 974333,
+    "sha256": "f7156f3a81a4b74f7f4b34507e9a7b2fdf2666cdd553339d38cee4e6423b5f7c"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A3_z_F20261201.pt": {
+    "bytes": 968189,
+    "sha256": "b87381f136daa55a8b40e932a1393bc4025eda969a1bd848877d9104924d001c"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/m_cov_coef.json": {
+    "bytes": 1158,
+    "sha256": "9f693f515181cee7170e40178fd39623065e7a1ee112815a20db54a7947837ab"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/manifest.json": {
+    "bytes": 29085,
+    "sha256": "fc9091a77ec932727d384b8eccc7ca0bc29afd3f12b3dc48621ba27dd9442351"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/posterior_F20261201.json": {
+    "bytes": 4151,
+    "sha256": "751f5683f32f2658355c8e874039751cd67dfff9899ea890643c2a2c2d6e08cd"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/ref_preds_20261201.parquet": {
+    "bytes": 9819,
+    "sha256": "5881c67fc0f4311486159ea8eed3d494d933085c0ce47be2f992a8d33f8f56a7"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/manifest.json": {
+    "bytes": 2230,
+    "sha256": "a5723fe9ab90cdade37dbd006ee342a351b530702766affe4f92b2fdd1acad0a"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/regen_wf_preds/A1_r.parquet": {
+    "bytes": 245578,
+    "sha256": "86e6624d22a8304e207ad118b180e68f14875e5e8a7d11181a062bea3186940c"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/regen_wf_preds/A1_z.parquet": {
+    "bytes": 109013,
+    "sha256": "e2c972c02e7cdb6020e0fa0204ac9fdfc4a95f889805aad3d9c514b39ae5f28c"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/regen_wf_preds/A2b_r.parquet": {
+    "bytes": 244848,
+    "sha256": "5f4e9e9a4f0e965cf4906335137b0f20b73fd36a269f58f4a671f927a5b15ed0"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/regen_wf_preds/A2b_z.parquet": {
+    "bytes": 109013,
+    "sha256": "dc5285d2c7abe68e9f15bc52b4124ba71f0b0781f49624fd0eafd9515c09c09e"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/regen_wf_preds/A3_r.parquet": {
+    "bytes": 245581,
+    "sha256": "95b4bfae93fced2639d2f3d11457b07c204820bf6ac43b22e5f375a74a54f027"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/regen_wf_preds/A3_z.parquet": {
+    "bytes": 109001,
+    "sha256": "b89816a278d0b501ae826a0f4b3c25510884de953f3c5d6d9622556b65e218bd"
+   },
+   "input/notebooks/modelnovice/rp-43e-save-december-heads/rp43e/report.json": {
+    "bytes": 10194,
+    "sha256": "a209aabd0bfe6730bd47c3f92519094e53b55d2f8dbbc7ccaf99b4319628fb17"
+   },
+   "tmp/Kronos/.gitignore": {
+    "bytes": 619,
+    "sha256": "75f33054b0717c2055c8cc8a9ffb0b28fd669813edf9b1447a9cac71c3a4fcf3"
+   },
+   "tmp/Kronos/LICENSE": {
+    "bytes": 1062,
+    "sha256": "acb2d194d378204e5f2be4dcd24d39ecac437903620c790c3315a96dab388fdc"
+   },
+   "tmp/Kronos/README.md": {
+    "bytes": 16657,
+    "sha256": "b815b608192afa4b805a11bcbb66268f3e3db55736218964944318da7865357e"
+   },
+   "tmp/Kronos/examples/get_akshare_date_2024-2025_x.py": {
+    "bytes": 22761,
+    "sha256": "847bf9c04514cb36a5ae140d8f6fc02822bde1ed76257333ba72a653654a7236"
+   },
+   "tmp/Kronos/examples/get_date_new.py": {
+    "bytes": 24268,
+    "sha256": "bf18d3558f20892148fe69172edd58c827a85d940615c89b83419434e96dabb9"
+   },
+   "tmp/Kronos/examples/prediction_akshare_2024-2025.py": {
+    "bytes": 22647,
+    "sha256": "e4cdc6e03ceafed0a64cafa2542f4ba1cfa48361eabb50b36e946a91c4d6ee8c"
+   },
+   "tmp/Kronos/examples/prediction_batch_example.py": {
+    "bytes": 2312,
+    "sha256": "4d2eba046eb9ebcccf193372dce081fa01431c6a9c18ca9bf9ce485c4956586c"
+   },
+   "tmp/Kronos/examples/prediction_cn_markets_day.py": {
+    "bytes": 6514,
+    "sha256": "3b9537275028e062b64263827421df4eece6f7276d040c8ffabd68e00bf5236c"
+   },
+   "tmp/Kronos/examples/prediction_example.py": {
+    "bytes": 2457,
+    "sha256": "fd113d9466d42a0c07aeeec55c8dcbbdc3c0319727c9fc9bb89cd234c4c3ca01"
+   },
+   "tmp/Kronos/examples/prediction_new.py": {
+    "bytes": 52593,
+    "sha256": "7585ae2eb117e635d624ec4c95269985cff494984e77939771e96852c7a58025"
+   },
+   "tmp/Kronos/examples/prediction_new_GUI.py": {
+    "bytes": 65400,
+    "sha256": "8af93c21a37c8611aa1939d0173f79349041e87fd972469c1ac0ae6353f4cdeb"
+   },
+   "tmp/Kronos/examples/prediction_wo_vol_example.py": {
+    "bytes": 1918,
+    "sha256": "c388097dae8af34014fd7006d4b7cd69b7657937b0fd2833e2ae0557404cfe10"
+   },
+   "tmp/Kronos/examples/run_backtest_kronos.py": {
+    "bytes": 16811,
+    "sha256": "3bb7865d4b9f87cce16fe6a4be7d660f51176ac6a635139a3110089836f0aa83"
+   },
+   "tmp/Kronos/examples/yuce/000021_comprehensive_analysis_report.json": {
+    "bytes": 1793,
+    "sha256": "2766b78ab57a57bd2b8c3057c6397299b276f4e0145876909858ca68834e6759"
+   },
+   "tmp/Kronos/examples/yuce/000021_optimized_prediction.png": {
+    "bytes": 877297,
+    "sha256": "531a03e19120d9a69fb8e4380341f1c2a9cc6b7b98ddd543989ed7fbe71106c5"
+   },
+   "tmp/Kronos/examples/yuce/002354_comprehensive_analysis_report.json": {
+    "bytes": 1796,
+    "sha256": "37e98f985f88b75839097c48e5db9f5065f9fce9c77ef90b073c9fa64fc86704"
+   },
+   "tmp/Kronos/examples/yuce/002354_optimized_prediction.png": {
+    "bytes": 962962,
+    "sha256": "8d85805a3001d717a1ffbd6ca8afa492e62760b2ca3061cfbbff850bea3b3f89"
+   },
+   "tmp/Kronos/examples/yuce/300207_comprehensive_analysis_report.json": {
+    "bytes": 2022,
+    "sha256": "62f479820c239f01be909a08e1cffcbcdaa6441ae236e10413bd6d6696714af6"
+   },
+   "tmp/Kronos/examples/yuce/300207_optimized_prediction.png": {
+    "bytes": 794966,
+    "sha256": "d932e80b049511934ac261b8868146a522acb8da3d2f0387931c42f79adb43e6"
+   },
+   "tmp/Kronos/examples/yuce/600580_comprehensive_analysis_report.json": {
+    "bytes": 2937,
+    "sha256": "2578ddb7c39ade879f277ad87070ae619cc4d0e3eec7086279a2a2df4e9225ff"
+   },
+   "tmp/Kronos/examples/yuce/600580_optimized_prediction.png": {
+    "bytes": 910964,
+    "sha256": "eeedf79aa21322dd64febdd4b3911519bdd871673ade2710cea08e185942fab8"
+   },
+   "tmp/Kronos/examples/yuce/historical_backtest.py": {
+    "bytes": 14807,
+    "sha256": "0f8dbd415b1621d844bca702c73f42f3f482ce325846a3e3e71be8a86be5db77"
+   },
+   "tmp/Kronos/examples/yuce/market_analysis_report.json": {
+    "bytes": 1084,
+    "sha256": "0a5f35048ae70a83fe2e8d463c9cec190576cd6828bba4f33779b8423d88b689"
+   },
+   "tmp/Kronos/figures/backtest_result_example.png": {
+    "bytes": 499292,
+    "sha256": "7b86fea2ac1a8d9a1c698039e64ae397d5453179557466a91da37431f331126c"
+   },
+   "tmp/Kronos/figures/logo.png": {
+    "bytes": 871803,
+    "sha256": "b4a3bb66fed73a24f74b74f15f0798d5edf1b9729ee826a0cad8e5088dedda61"
+   },
+   "tmp/Kronos/figures/overview.png": {
+    "bytes": 1254487,
+    "sha256": "f5b4556a39883fdd82b35515a686899a4c94495f70ab8f3fc7a7ac1e3104cc50"
+   },
+   "tmp/Kronos/figures/prediction_example.png": {
+    "bytes": 193945,
+    "sha256": "24ddc86256158658582687fc7cef4761f1dbb130ab8161e04957c8d178d323f9"
+   },
+   "tmp/Kronos/finetune/config.py": {
+    "bytes": 6247,
+    "sha256": "9368111b74a20d133c3daa591ef6db39eba97aa6ee7fb27481cb08217b489d7a"
+   },
+   "tmp/Kronos/finetune/dataset.py": {
+    "bytes": 5434,
+    "sha256": "774a37a3003ff2de31c078da53f4dcbd068fc45c56ada0d7b5a4beff4381b225"
+   },
+   "tmp/Kronos/finetune/qlib_data_preprocess.py": {
+    "bytes": 5645,
+    "sha256": "d699ca8e1ffcf0110670c1a89c1795ad77ffd0ad11851d24a9a9984c56fd221b"
+   },
+   "tmp/Kronos/finetune/qlib_test.py": {
+    "bytes": 15140,
+    "sha256": "027c04211af371d6ac8408a0f17f4249fdef068c6ba23a8fd46a16ca71b4e875"
+   },
+   "tmp/Kronos/finetune/train_predictor.py": {
+    "bytes": 10026,
+    "sha256": "b0d31d94da98e96636326674cef7ebc01c72d0de8a1b9e5b27123fd258529790"
+   },
+   "tmp/Kronos/finetune/train_tokenizer.py": {
+    "bytes": 11455,
+    "sha256": "2e1ae7e569de6fc03e4219a796aaf2d276663c44f61497495eee30261e3f0e98"
+   },
+   "tmp/Kronos/finetune/utils/__init__.py": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "tmp/Kronos/finetune/utils/training_utils.py": {
+    "bytes": 3830,
+    "sha256": "4339a9dde41a7fb2a949414c9c3e5d2c551a0e10c6b87e4b83e2444bf92a30e1"
+   },
+   "tmp/Kronos/finetune_csv/README.md": {
+    "bytes": 3959,
+    "sha256": "97742b2bd0657d1bfc3c6827b8c8856ba04b08d5b8d869320be83f2752a0fac6"
+   },
+   "tmp/Kronos/finetune_csv/README_CN.md": {
+    "bytes": 3650,
+    "sha256": "6ec258ce8ba96cf04762a4794535356c82a58169ba31209f5457dca91e1a5705"
+   },
+   "tmp/Kronos/finetune_csv/config_loader.py": {
+    "bytes": 11688,
+    "sha256": "42de95078c9445dc9bbc2374c98ce2f0e5b2b420bc80bb0806a8cc666744cd15"
+   },
+   "tmp/Kronos/finetune_csv/configs/config_ali09988_candle-5min.yaml": {
+    "bytes": 2132,
+    "sha256": "623b4cfeba27c92f5567e488e421aed23b119cd32279a2b08b1f3627752855e3"
+   },
+   "tmp/Kronos/finetune_csv/data/HK_ali_09988_kline_5min_all.csv": {
+    "bytes": 5852037,
+    "sha256": "65725aeebc3de8f59725f9b717b8621a1ce80b014288a6d64e05ac7a303f527f"
+   },
+   "tmp/Kronos/finetune_csv/examples/HK_ali_09988_kline_5min_all_historical_20250919_073929.png": {
+    "bytes": 485286,
+    "sha256": "46fa743520e9564b778c5c0ac6fabfb70d792ed56a95d487181c305e4ff8e409"
+   },
+   "tmp/Kronos/finetune_csv/examples/HK_ali_09988_kline_5min_all_historical_20250919_073944.png": {
+    "bytes": 484003,
+    "sha256": "3664566e7f8962066dd71cf1bd32b54cd791e94563a51595921af27280cf250d"
+   },
+   "tmp/Kronos/finetune_csv/examples/HK_ali_09988_kline_5min_all_historical_20250919_074012.png": {
+    "bytes": 339080,
+    "sha256": "96845dba507340f83dbbeacc61b4772757fa7043b953841eab6bd62563ad09a4"
+   },
+   "tmp/Kronos/finetune_csv/examples/HK_ali_09988_kline_5min_all_historical_20250919_074042.png": {
+    "bytes": 459975,
+    "sha256": "37633a5e9dfe0413589afb72dd0ca01b1649c2811b62daf240b0138b5bdde0ee"
+   },
+   "tmp/Kronos/finetune_csv/examples/HK_ali_09988_kline_5min_all_historical_20250919_074251.png": {
+    "bytes": 543005,
+    "sha256": "0f0f24910675a4576820a17b70f109e821dd44d2324438411441e319a7d54dac"
+   },
+   "tmp/Kronos/finetune_csv/finetune_base_model.py": {
+    "bytes": 19127,
+    "sha256": "42c89111582b932f8b2d099f2748d84c7a7b5843be101167b4b15b0d978ece30"
+   },
+   "tmp/Kronos/finetune_csv/finetune_tokenizer.py": {
+    "bytes": 13741,
+    "sha256": "4177a6c2cb537b2221490957b6c691e13990547c8e70c5b759fce859d59266c3"
+   },
+   "tmp/Kronos/finetune_csv/train_sequential.py": {
+    "bytes": 15358,
+    "sha256": "6a2a8c95284767f85a5d9cced71dcc0e2fc42c6e8cae6be1bff81f059e83679e"
+   },
+   "tmp/Kronos/model/__init__.py": {
+    "bytes": 412,
+    "sha256": "f8f856ca3fedadcaac97e196be23d1aeda1c3c9ffe8903d66d43ea3bcac6240c"
+   },
+   "tmp/Kronos/model/kronos.py": {
+    "bytes": 30133,
+    "sha256": "0a5f90282e2039c2de0771473419715c845def154896dbd0f5747837e6241032"
+   },
+   "tmp/Kronos/model/module.py": {
+    "bytes": 23426,
+    "sha256": "a07edbadc0e96804c8158c021bbc6063bb7cc43b34d7fc470d5c8ff2005a409f"
+   },
+   "tmp/Kronos/requirements.txt": {
+    "bytes": 129,
+    "sha256": "b68eaa2f945d6a5726e3642ce5d6c82014b33a09c3c1bd6302f2c530db22593e"
+   },
+   "tmp/Kronos/tests/data/generate_regression_output.py": {
+    "bytes": 2814,
+    "sha256": "66e29271b0ab2d5a5ee2464598b3d44e60a0a97f71f2887951b1fe59288bb826"
+   },
+   "tmp/Kronos/tests/data/regression_input.csv": {
+    "bytes": 147854,
+    "sha256": "aa5efe0121b7cc098db1a169ed38f9878681ef14a93c85d54a618fd073048899"
+   },
+   "tmp/Kronos/tests/data/regression_output_256.csv": {
+    "bytes": 674,
+    "sha256": "5064d09ef7fe186b9c2aeed9dfdf234721b4b182a8305d92db9d3d5d6b37f29e"
+   },
+   "tmp/Kronos/tests/data/regression_output_512.csv": {
+    "bytes": 673,
+    "sha256": "bb69a96cbfcf385ba433b8db7e9630b45a4b3032d091d12a7b0bac5996bad18b"
+   },
+   "tmp/Kronos/tests/test_kronos_regression.py": {
+    "bytes": 5326,
+    "sha256": "527e74d137c40e2567477754cda43c649552287bf11ab27a1e31ff0e3706a0c4"
+   },
+   "tmp/Kronos/webui/README.md": {
+    "bytes": 4120,
+    "sha256": "c7bc1a545ddacd8b94c31af2baae4b55d470952300d9bd96bb3c1d8e1d32baa6"
+   },
+   "tmp/Kronos/webui/app.py": {
+    "bytes": 30464,
+    "sha256": "7c2ef7fd28097674805a39dcfdf5918e4030b1f1e9cdda905ed4b7d2d63672f8"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_163800.json": {
+    "bytes": 53680,
+    "sha256": "bb9a1478ac36303264550920c7a75b42c92dc08784f0a114f8ffb44e4f913e57"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_164030.json": {
+    "bytes": 53423,
+    "sha256": "59c8501626e9efe8a3f74f8b9c59f06611b461c039e565868d44989d6d2f9035"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_164422.json": {
+    "bytes": 53885,
+    "sha256": "c9ef045e6afc79b85d4249fc9d31cd4e5be4b4ff8b5da9daf27aa3e9c03e056c"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_170831.json": {
+    "bytes": 54467,
+    "sha256": "9691103cc9a701417d8b07a404f549ddd5fdea5e6e2f5cd0008902779a4af21b"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_171720.json": {
+    "bytes": 54467,
+    "sha256": "2967bfbf1066f113010db2949672957e59a280123403eaf2ca98197148114caf"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_171913.json": {
+    "bytes": 54467,
+    "sha256": "df3a2676d0b247ac5d25435ea37a5bb299ec0750bcea4aad1e21ff8279a00f12"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_172031.json": {
+    "bytes": 54357,
+    "sha256": "529ced845fc285d5eea7f9cf7772361fb9d3608af590b9752665b53db9376fd9"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_172153.json": {
+    "bytes": 54647,
+    "sha256": "7f043bc02cd116a56d8d805df0a42b9112733c257709aa2bd66e466ab62f43b1"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_172740.json": {
+    "bytes": 54979,
+    "sha256": "1cc8b60771abe2dc928c434c8d695bad38d624e83092fba7b40915476180b584"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_173322.json": {
+    "bytes": 54983,
+    "sha256": "b8f30a82a5fa5ddda34b369e927f0933a52281e39ec04eb0dbeda752e379f000"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_173455.json": {
+    "bytes": 54937,
+    "sha256": "061db8899d1139acbb9b19e407d55a24617ddee157a7ca7e4a47219603302ba6"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_174410.json": {
+    "bytes": 54826,
+    "sha256": "f88f4d5525e536a421220775e243484c770298fd4abd12bfb934250a1686eea2"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_174809.json": {
+    "bytes": 54826,
+    "sha256": "4d442c5296dfbb526f588614a97fe9d2c0af19bbe1cbd756be91aa19129f0804"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_175057.json": {
+    "bytes": 54821,
+    "sha256": "92f7ab4f2bf500d244986dcffa5f58332474b5aff884181497b9e8a637ac6029"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_175135.json": {
+    "bytes": 54636,
+    "sha256": "a0be9971233a491e2481ff8ab7a49a9da2026e7a73951fff76e88f981c4bfffe"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_175909.json": {
+    "bytes": 53086,
+    "sha256": "a2efbdfdf1c3c357e1da4e24f124eef41045ee2cede72b221fe8f5aafaec78bb"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_180308.json": {
+    "bytes": 53086,
+    "sha256": "6412df92947aca2423e9641de071e6aa6908db8573f16b3475ac4f8876a6dd6f"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_180632.json": {
+    "bytes": 53810,
+    "sha256": "987c174145e8ac31676bfa7d36ebcba54e26f02109ee56f2833f356edd63b5c7"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_180745.json": {
+    "bytes": 53701,
+    "sha256": "c3587af841cfb65747135d2657a08112000e7ec4e962d517693099d3d61feb2c"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_180806.json": {
+    "bytes": 53488,
+    "sha256": "506ca9cdb780c6366b3d0d6bb30fea81b963177bfaab9e5ca1a139a704f8da7b"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_181012.json": {
+    "bytes": 53498,
+    "sha256": "2ba2cb4d3b399c73dc153e6cee796194a8a3243080b2d8291c8453c7b3307b14"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_181139.json": {
+    "bytes": 53617,
+    "sha256": "de5a8a0ae4a40174f29ebff89f5c82839ee993bbb6dd1b99e4078b3027ae4210"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_181240.json": {
+    "bytes": 53765,
+    "sha256": "080d04640bccbaa02d703b3c2e1e5d234f6bfd774b9229329b6c95519d630000"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_181434.json": {
+    "bytes": 52890,
+    "sha256": "11bfdcef6f0e3aadd5930e4dd0bc17aca47d893d8edb50f34ed73e585afc1c58"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_181513.json": {
+    "bytes": 53442,
+    "sha256": "c6519d65e75a198f83ee49e6027dc30bab41c8f2c636e30bc4840cba03b4d3ad"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_181612.json": {
+    "bytes": 53591,
+    "sha256": "ef7dc400ac99a57ca76cb3a81771cc7267bd4db57373d00df912b17e5f6d37da"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_181648.json": {
+    "bytes": 53650,
+    "sha256": "058a8108e68751920d9fb119c3745369d721381ca3056659daa2b4cb3ea5b6dc"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_181800.json": {
+    "bytes": 53657,
+    "sha256": "1846f0fcae78c1c00942b7c1206ea16d6d2b11ed135c6fe7e127a0e0fad92409"
+   },
+   "tmp/Kronos/webui/prediction_results/prediction_20250826_181932.json": {
+    "bytes": 53459,
+    "sha256": "58b3bb971ed95fac095ee380a4947739026ce5ef331f74eb06dc8ce2e7473598"
+   },
+   "tmp/Kronos/webui/requirements.txt": {
+    "bytes": 111,
+    "sha256": "1104212a070bb3076eb31d6a2aa2c0bd11608343c2869833b93651d86abef767"
+   },
+   "tmp/Kronos/webui/run.py": {
+    "bytes": 2608,
+    "sha256": "b60179095e4b15be60281dbc7daf2e202d5fff2e0a67676b2aa8118be9a68d31"
+   },
+   "tmp/Kronos/webui/start.sh": {
+    "bytes": 1007,
+    "sha256": "09b4dbbd1e4b94e57661ea202a6b7fd896510c89802f512bac6b94f68dba55f3"
+   },
+   "tmp/Kronos/webui/templates/index.html": {
+    "bytes": 45997,
+    "sha256": "94995c6cf0b5e83053736b11024cc7103d67b8ae73e6bfa2d4091ea59ebc4e99"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/.cache/huggingface/.gitignore": {
+    "bytes": 1,
+    "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/.cache/huggingface/CACHEDIR.TAG": {
+    "bytes": 191,
+    "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/.cache/huggingface/download/.gitattributes.metadata": {
+    "bytes": 101,
+    "sha256": "1446c04a5bc765dd2b404920592c923e08c4f20430a340605111480142534177"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/.cache/huggingface/download/README.md.metadata": {
+    "bytes": 101,
+    "sha256": "46b16ac7f3f35ff49172e741e04dfd4dd373e4fb54fb74648ecd7ef1ef237222"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/.cache/huggingface/download/config.json.metadata": {
+    "bytes": 101,
+    "sha256": "f39ee60071cab4d38beb9568821abb7e37dd314fe96de15da53da145eddbca30"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/.cache/huggingface/download/model.safetensors.metadata": {
+    "bytes": 125,
+    "sha256": "d6ac42c13e26c363868a1abac2eb6bb782216d630d6d47ca080e5436089ce5df"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/.cache/huggingface/trees/0e0117387f39004a9016484a186a908917e22426.json": {
+    "bytes": 634,
+    "sha256": "a98a83c6192236e862e9f8676a0cfa08135a562492142eead227f1268afc93cd"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/.gitattributes": {
+    "bytes": 1519,
+    "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/README.md": {
+    "bytes": 8863,
+    "sha256": "24d59758e911d355a79608b6686610a14f649270d6d852f3d86b2a1e8232ce89"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/config.json": {
+    "bytes": 301,
+    "sha256": "2366e7ccfec76cbc19cf3c4c1b9c5d901be336ca1e83f2d2292c9bff381b77a2"
+   },
+   "tmp/hf/Kronos-Tokenizer-base/model.safetensors": {
+    "bytes": 15842368,
+    "sha256": "59d85f6af76a2c3b8240ea06cb21db4213b4eeca053f246b23e29cf832fc6bee"
+   },
+   "tmp/hf/Kronos-small/.cache/huggingface/.gitignore": {
+    "bytes": 1,
+    "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+   },
+   "tmp/hf/Kronos-small/.cache/huggingface/CACHEDIR.TAG": {
+    "bytes": 191,
+    "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+   },
+   "tmp/hf/Kronos-small/.cache/huggingface/download/.gitattributes.metadata": {
+    "bytes": 101,
+    "sha256": "06de97ecebbb95085c949f7cd5a5861e8adc2ad49b0e35d27e6ca53745b3a02c"
+   },
+   "tmp/hf/Kronos-small/.cache/huggingface/download/README.md.metadata": {
+    "bytes": 100,
+    "sha256": "bb4815de34bcb876bd8d7b7baad00d685c9a57584c605701a593d6c9a96d2f88"
+   },
+   "tmp/hf/Kronos-small/.cache/huggingface/download/config.json.metadata": {
+    "bytes": 101,
+    "sha256": "6f5edb68b14a39c2d5d38a15706364a6d78dcc44435649f62a92a118ffcfe3df"
+   },
+   "tmp/hf/Kronos-small/.cache/huggingface/download/model.safetensors.metadata": {
+    "bytes": 125,
+    "sha256": "3d9ee37eeb26e1d19fd14b4b78f302a37565ba5012965870fcee3a00db38a521"
+   },
+   "tmp/hf/Kronos-small/.cache/huggingface/trees/901c26c1332695a2a8f243eb2f37243a37bea320.json": {
+    "bytes": 634,
+    "sha256": "c5f08878634edc63432dd3d14c8bdc2df86c4315705add6b44df65c074a68c51"
+   },
+   "tmp/hf/Kronos-small/.gitattributes": {
+    "bytes": 1519,
+    "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+   },
+   "tmp/hf/Kronos-small/README.md": {
+    "bytes": 8855,
+    "sha256": "33ba1550110c020dc30da869c91a65749009af7671dff0dce98fc0a914f3fc04"
+   },
+   "tmp/hf/Kronos-small/config.json": {
+    "bytes": 228,
+    "sha256": "5e0f6a605d5f81b5c9b559fe5cf716a1acb041c744e6f41bd05b097b7a685396"
+   },
+   "tmp/hf/Kronos-small/model.safetensors": {
+    "bytes": 98980656,
+    "sha256": "b082dfcbd8e8c142a725c8bbb99781802f38fec81210e13479effb32b3c3e020"
+   },
+   "tmp/timesfm/.gitattributes": {
+    "bytes": 197,
+    "sha256": "abb363a52f26fa4b4fdb868c01aa170f540c1ed6508d26cdd211090c1086453d"
+   },
+   "tmp/timesfm/.github/workflows/main.yml": {
+    "bytes": 687,
+    "sha256": "e8d203a4c5844ef22356a1e45858df2d15b06ed7e7e5814620d5a39f272cfd31"
+   },
+   "tmp/timesfm/.github/workflows/manual_publish.yml": {
+    "bytes": 2614,
+    "sha256": "5acf9e60dfb46d4c8f86197a0fc5f9c648945612e10b49c2c9f646686691caa4"
+   },
+   "tmp/timesfm/.gitignore": {
+    "bytes": 370,
+    "sha256": "b1a35a09e0df5454ed1e7fa6a29bb71109ef07190ab58631b28696c13904330e"
+   },
+   "tmp/timesfm/AGENTS.md": {
+    "bytes": 1261,
+    "sha256": "96ef2f94ddda5471eec31288efa3d3775b65af77c6b1b8f08c5d56a223d1e636"
+   },
+   "tmp/timesfm/LICENSE": {
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   "tmp/timesfm/README.md": {
+    "bytes": 11586,
+    "sha256": "4312675e2c65ce105cb9006e3caba3d3648fc9269b6bc297e3e94e37f76563d8"
+   },
+   "tmp/timesfm/pyproject.toml": {
+    "bytes": 1417,
+    "sha256": "cb4c5bed9bae6684bbd545dae48408c4c92a0953a81fb14cdaffe3872d21450e"
+   },
+   "tmp/timesfm/requirements.txt": {
+    "bytes": 1015,
+    "sha256": "ec64fd59fa06f0a681d9f725bf886a86b10b4c0d94f27866d5e37dc5b2c6e5c4"
+   },
+   "tmp/timesfm/src/timesfm/__init__.py": {
+    "bytes": 3211,
+    "sha256": "f295b451550466807ba09caf815f8822462e383a41954dfc9cb04da6ad40bac9"
+   },
+   "tmp/timesfm/src/timesfm/configs.py": {
+    "bytes": 4151,
+    "sha256": "58cc6a21320651ec6de6b6083b44d04f770e13ce46bd9383d314abb0d54d12c9"
+   },
+   "tmp/timesfm/src/timesfm/flax/__init__.py": {
+    "bytes": 574,
+    "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+   },
+   "tmp/timesfm/src/timesfm/flax/dense.py": {
+    "bytes": 3522,
+    "sha256": "be4703b9e35f717811d472fad6f08e5b3c0708a1fd4eb7a2400349ccc2b6fcf8"
+   },
+   "tmp/timesfm/src/timesfm/flax/normalization.py": {
+    "bytes": 2435,
+    "sha256": "a41800df65ce5ef88f3dbd73cae6668709f418bda9ae33d017cfef06ccf91d68"
+   },
+   "tmp/timesfm/src/timesfm/flax/transformer.py": {
+    "bytes": 11506,
+    "sha256": "2bda8edf59796f051ff7397e9b297c1c396d0240be3b80a849683cba9eef226e"
+   },
+   "tmp/timesfm/src/timesfm/flax/util.py": {
+    "bytes": 3058,
+    "sha256": "c4186fbdb8b0d5f5534e82d5a4bf565d6188cdc40f37af0c20bb16674ea5ecb1"
+   },
+   "tmp/timesfm/src/timesfm/py.typed": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "tmp/timesfm/src/timesfm/timesfm_2p5/timesfm_2p5_base.py": {
+    "bytes": 16051,
+    "sha256": "ca3124b176c98188f90cdc97d1b3722c09e2aa99a2f7c4454c73a6a448ef7d22"
+   },
+   "tmp/timesfm/src/timesfm/timesfm_2p5/timesfm_2p5_flax.py": {
+    "bytes": 20281,
+    "sha256": "ee1931deae19f980349de00a1526200cf095af4df6cc636fd44f7e36c3b948eb"
+   },
+   "tmp/timesfm/src/timesfm/timesfm_2p5/timesfm_2p5_torch.py": {
+    "bytes": 19051,
+    "sha256": "63b93aed9fb5af7c3f676f3f27351adf401011afc152fe084ac384e51abce2dc"
+   },
+   "tmp/timesfm/src/timesfm/torch/__init__.py": {
+    "bytes": 574,
+    "sha256": "43d16544ed887d213dc846a2018cd690e30124f09a358aa1e2285ca74b74050b"
+   },
+   "tmp/timesfm/src/timesfm/torch/dense.py": {
+    "bytes": 3109,
+    "sha256": "28894985384eaa3dda7b1b882d5bb8426d8b274b2d9a01cb14c4651c0584ec1d"
+   },
+   "tmp/timesfm/src/timesfm/torch/normalization.py": {
+    "bytes": 1471,
+    "sha256": "684691b10647da697fad8f03cf168b88054fadcd787a9fff96e8a3fd04a1065a"
+   },
+   "tmp/timesfm/src/timesfm/torch/transformer.py": {
+    "bytes": 11720,
+    "sha256": "744a0e1e41c1262150998fbc621bb7e4bb2fb9c79b0fe46e70dea744511962bb"
+   },
+   "tmp/timesfm/src/timesfm/torch/util.py": {
+    "bytes": 2685,
+    "sha256": "0741de08a97798add6d0826c92efa2a72729565d6ccf4b16d29fa62adc7b02d0"
+   },
+   "tmp/timesfm/src/timesfm/utils/xreg_lib.py": {
+    "bytes": 20908,
+    "sha256": "4518cc9e23072581f5b2d224b463c74ba3e08b8c485d280f7d26f0fd73092a55"
+   },
+   "tmp/timesfm/src/timesfm3/__init__.py": {
+    "bytes": 2473,
+    "sha256": "de9fc49918550b6a42e04bfdff32ee642307c4aaa86feae699b2e4bac76ec4ba"
+   },
+   "tmp/timesfm/src/timesfm3/backward_compat_test.py": {
+    "bytes": 2144,
+    "sha256": "3de9ac9ed0e8f6660abc79a131b68278f70fdc5bb52dd6bb31542e888875cd68"
+   },
+   "tmp/timesfm/src/timesfm3/configs.py": {
+    "bytes": 930,
+    "sha256": "b31286b0a2e0931d4fe43fadd646478d96350d41749a83e3b989ba04888d87d9"
+   },
+   "tmp/timesfm/src/timesfm3/cpm_revin_refine.py": {
+    "bytes": 975,
+    "sha256": "3afb71dbc4294d880c81e564f99f151115fba99d377bb20e33031197e6245d54"
+   },
+   "tmp/timesfm/src/timesfm3/dense.py": {
+    "bytes": 920,
+    "sha256": "4a053452939e2245c3d9ddae59e5a588cdd7e617e4bf95642e4716ee82659404"
+   },
+   "tmp/timesfm/src/timesfm3/evaluator.py": {
+    "bytes": 940,
+    "sha256": "2f0b693dc6fba4e498185284dbf875f712102d7ce5e4b8e9c3899555cbb0ce72"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/__init__.py": {
+    "bytes": 1056,
+    "sha256": "7d05a7426ccde54a3241fcfae0abbab0576d802299a9a4085c8cc892d515d4b2"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/configs.py": {
+    "bytes": 3959,
+    "sha256": "1ee047ad4034f4bd0b8c15fa0018c0c8f69cdf148b6a77357fe11d4ba29ba51a"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/cpm_revin_refine.py": {
+    "bytes": 2708,
+    "sha256": "fb44833e5244a1238bc39eb00cbfb165c240130a759ea676c2eebe1844ad1871"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/dense.py": {
+    "bytes": 2027,
+    "sha256": "c72a60a956401103502da08533f4c74cbe5e6fc65ed63aac13348f9a4722691b"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/model.py": {
+    "bytes": 16775,
+    "sha256": "aaba03fd3c08be76c804b78ab83ae29f8ad117bf9a74edc89df62724e296a742"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/model_parity_test.py": {
+    "bytes": 18630,
+    "sha256": "390877632b6aedbd1f4fcb21c4b197761845a7543b396f7f1dca3a13caa5ad73"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/normalization.py": {
+    "bytes": 1613,
+    "sha256": "606836cc25d9eb2b3197093831b5d033e19ec75043001633bdae038501c8ff44"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/timesfm3_forecaster.py": {
+    "bytes": 13384,
+    "sha256": "d1ea5abc6a988078d9a492369dda1a19fb1d140c3b0b98ecfddb15f4f40b2d8a"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/timesfm3_forecaster_test.py": {
+    "bytes": 15535,
+    "sha256": "7e9a4fe91ba397120e8ec9ca0ef6a2455ff3cc108feac74f31871103fa61b539"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/transformations.py": {
+    "bytes": 1756,
+    "sha256": "a962debfa7751cfd23fb4935ad892e5eca4a9d585b23cc23f69c5851144cf7c5"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/transformer.py": {
+    "bytes": 6696,
+    "sha256": "857090bed33a7917fb09b92bbe5f7e346f19ce9c8b7d05b8f8d710fb4d352a26"
+   },
+   "tmp/timesfm/src/timesfm3/mlx/util.py": {
+    "bytes": 4702,
+    "sha256": "761e718cd8471847b2f50343c535ac32acb9adfabd7c11bd2e686894685415e2"
+   },
+   "tmp/timesfm/src/timesfm3/model.py": {
+    "bytes": 920,
+    "sha256": "d137c1c59a33d225e4fcfc46ec2de8c0ac6d88e69e5872ab2ce996aa581835ba"
+   },
+   "tmp/timesfm/src/timesfm3/normalization.py": {
+    "bytes": 960,
+    "sha256": "4861ad0ab5fd753c8cc5cd1c5b6d11fb72833ae45cf64b5ffeb90d57fca2e7e2"
+   },
+   "tmp/timesfm/src/timesfm3/timesfm3_forecaster.py": {
+    "bytes": 990,
+    "sha256": "4fe7a081c46fe75558a71a6f26446d6d63df20e40d90a35904f25ed5caa6e0c8"
+   },
+   "tmp/timesfm/src/timesfm3/torch/__init__.py": {
+    "bytes": 1118,
+    "sha256": "654fbd7543b2c42cfae91b4fca371f20f2874ca57fef1025a609533c2e480e46"
+   },
+   "tmp/timesfm/src/timesfm3/torch/configs.py": {
+    "bytes": 1933,
+    "sha256": "911e29ab7aa54b34dfa3ca5fe89b2564055b20da87ad490d2c63d64fa4fd3739"
+   },
+   "tmp/timesfm/src/timesfm3/torch/cpm_revin_refine.py": {
+    "bytes": 5344,
+    "sha256": "db0b8075464e9a4954342b4be01132fc2ba83097524f4c5480395569061fcb58"
+   },
+   "tmp/timesfm/src/timesfm3/torch/cpm_revin_refine_test.py": {
+    "bytes": 3892,
+    "sha256": "ef06a32a1358666754e6e28a69a4d3fc51209b71f4bbb0aca47a21278757a0bc"
+   },
+   "tmp/timesfm/src/timesfm3/torch/dense.py": {
+    "bytes": 3975,
+    "sha256": "74d3229d7128f9db3f4c653639d79ac4202dcbc531424394d334d604574ed6bd"
+   },
+   "tmp/timesfm/src/timesfm3/torch/evaluator.py": {
+    "bytes": 9167,
+    "sha256": "293bd6313744028de86af3dd754558bc870862c6e562997348f24c5b3b2bd1b8"
+   },
+   "tmp/timesfm/src/timesfm3/torch/evaluator_test.py": {
+    "bytes": 13634,
+    "sha256": "7a5cdd22e5ccb807d50f550f12b8409ae6c61a5799b85ff68ffb0ff292c785d3"
+   },
+   "tmp/timesfm/src/timesfm3/torch/model.py": {
+    "bytes": 24710,
+    "sha256": "474b8035db514d852e6358c73ebd1ba90dcd25f17d1ecf4e5bb884ca788e7dbf"
+   },
+   "tmp/timesfm/src/timesfm3/torch/model_test.py": {
+    "bytes": 7647,
+    "sha256": "9910094ec4c24e86262e22180f1f2f33a568846c78ac90674021d20cab62e505"
+   },
+   "tmp/timesfm/src/timesfm3/torch/normalization.py": {
+    "bytes": 1530,
+    "sha256": "0b0ae0e34810f9b9d5e2d1bea2dc2a9b12ec908cf61b53c5055c595b9f4bc013"
+   },
+   "tmp/timesfm/src/timesfm3/torch/primitives_test.py": {
+    "bytes": 16022,
+    "sha256": "efee4f5dffb61832da24b9e2e1e1ef81de3e49f01f67c2ff877a2fd24a398118"
+   },
+   "tmp/timesfm/src/timesfm3/torch/timesfm3_forecaster.py": {
+    "bytes": 28007,
+    "sha256": "2057889aebf131a729353667fa20180cdce9335a545e84878752518531154473"
+   },
+   "tmp/timesfm/src/timesfm3/torch/timesfm3_forecaster_test.py": {
+    "bytes": 20742,
+    "sha256": "fb91e6ad8358f663bc94c622b6ff27eabf999dfea7a5e7ed2b0509706024ae5b"
+   },
+   "tmp/timesfm/src/timesfm3/torch/transformations.py": {
+    "bytes": 3006,
+    "sha256": "610e07015d665fd6c4b6e51c7f4365cb97856fe32b33d5e7b070d6e1b0729379"
+   },
+   "tmp/timesfm/src/timesfm3/torch/transformer.py": {
+    "bytes": 21999,
+    "sha256": "45dc35f9791f7a474dc384910a288aca2cc1dec499cb2a0f1a74684b9fda92d6"
+   },
+   "tmp/timesfm/src/timesfm3/torch/transformer_test.py": {
+    "bytes": 10328,
+    "sha256": "6638499d4fb32f925aec78d56e4f3d2eb639c346d6fbff1751f41601b9c2411a"
+   },
+   "tmp/timesfm/src/timesfm3/torch/util.py": {
+    "bytes": 11484,
+    "sha256": "bfa735cf5ca16f23dd42ed6c4cf20263bb14a9e0a3105de32c2e54367faceaa0"
+   },
+   "tmp/timesfm/src/timesfm3/transformations.py": {
+    "bytes": 970,
+    "sha256": "919769af4cb8a8a3777c08549b5e9b0dfde508456d0dfc4b416e7ebe10a1ee2e"
+   },
+   "tmp/timesfm/src/timesfm3/transformer.py": {
+    "bytes": 950,
+    "sha256": "13b4b5029f03f433137f95253b5fd26d25daeeac9274a849dd621ca58c2adeb2"
+   },
+   "tmp/timesfm/src/timesfm3/util.py": {
+    "bytes": 915,
+    "sha256": "fc0f63fbae3b1ff82a84a4988e77b6870b2f021aaf20bac894e399dd5af12c50"
+   },
+   "tmp/timesfm/tests/__init__.py": {
+    "bytes": 21,
+    "sha256": "5a7a2dfaeedd4b99054997e6e72faf0e8f278c24e0e8f2548c40c177535aba2d"
+   },
+   "tmp/timesfm/tests/test_base_utils.py": {
+    "bytes": 7942,
+    "sha256": "fbb09ceaaa3aade60b0edfe78fef352476ac1d70dcd87981de0c9b8276be8936"
+   },
+   "tmp/timesfm/tests/test_configs.py": {
+    "bytes": 6621,
+    "sha256": "5e6be88b62c0052553ce4af602557d7ad8be8f0c9cfb8cb93cb94a69e4afe9f6"
+   },
+   "tmp/timesfm/tests/test_cpm_anchor_selection.py": {
+    "bytes": 2951,
+    "sha256": "4d0d6ac779c1bc154a8c982a5f56d9ce80f0b27186fb357e418359b8e76ceedd"
+   },
+   "tmp/timesfm/tests/test_csv_time_grid.py": {
+    "bytes": 3234,
+    "sha256": "e01ab85bf31416af66680e8f3a6512ca507a4bae0cb1383211a0f98e48be5891"
+   },
+   "tmp/timesfm/tests/test_force_flip_invariance.py": {
+    "bytes": 2970,
+    "sha256": "02daf878ba93374d6c13d2351aa6446b407909606d121d63e3fb850ae5ed05e1"
+   },
+   "tmp/timesfm/tests/test_forecast_inputs.py": {
+    "bytes": 3350,
+    "sha256": "9ff17bcd59cbdf1e32b206d5432495f2d7f88b0975d6f8db5f1187300cb60be2"
+   },
+   "tmp/timesfm/tests/test_forecast_with_covariates.py": {
+    "bytes": 2830,
+    "sha256": "aa29cada440eb9b519cc20f68bdf31666f27b0aca589a8549087b8410aa9dee6"
+   },
+   "tmp/timesfm/tests/test_forecaster_batch_horizon.py": {
+    "bytes": 2073,
+    "sha256": "2f9e53eebd0e0340d1178f560039ab63f016cf1bea654f458840b596295dbe75"
+   },
+   "tmp/timesfm/tests/test_forecaster_output_ranks.py": {
+    "bytes": 2140,
+    "sha256": "5a912bc21e85fcf9cc75def704de3df3b9e2fc6f4777ecc7911ea8173b9aecac"
+   },
+   "tmp/timesfm/tests/test_forecaster_query_validation.py": {
+    "bytes": 3166,
+    "sha256": "84560ed46118dc08434926b21df30d79a5ab6364b7d9e14ab672d770bf3249ff"
+   },
+   "tmp/timesfm/tests/test_input_normalization.py": {
+    "bytes": 1701,
+    "sha256": "858781493be622d2dbe8842b552bac476e7f6799d5ea229388e80db33330aceb"
+   },
+   "tmp/timesfm/tests/test_model_loading.py": {
+    "bytes": 4019,
+    "sha256": "238a24cff052404ed9c72370e861156641ae04e94fb7c870a8959e1efa1f511f"
+   },
+   "tmp/timesfm/tests/test_optional_backend_errors.py": {
+    "bytes": 5747,
+    "sha256": "e555f8913890499b31cccbb43e2db02f9c7083897d44ea14fb697f7129aea8eb"
+   },
+   "tmp/timesfm/tests/test_output_patch_gather.py": {
+    "bytes": 2216,
+    "sha256": "f2e48f391c8dace7b07d9ad6bdd4de09ad1fae8991aa4a4b6bd14b2529e26cb5"
+   },
+   "tmp/timesfm/tests/test_running_stats_allocation.py": {
+    "bytes": 2619,
+    "sha256": "e3ed7b05e40414fbea7a322c639daeac8f37fdeae06db5954891c7f5bb41c662"
+   },
+   "tmp/timesfm/tests/test_stitch_output.py": {
+    "bytes": 2325,
+    "sha256": "0ff5ddb80a96f8fa296bb7603efb57baa9baf300da16860486ce883418fef330"
+   },
+   "tmp/timesfm/tests/test_timesfm3_optional_backend_errors.py": {
+    "bytes": 4814,
+    "sha256": "b554a53c44afdd59c30815d25294f7b5790a2e6017d384bbf1a976b579774876"
+   },
+   "tmp/timesfm/tests/test_torch_layers.py": {
+    "bytes": 8505,
+    "sha256": "4c4a11e38103368d5539ed8413e0d722a540301861bf68c7f3de9ee3e8054e20"
+   },
+   "tmp/timesfm/tests/test_torch_utils.py": {
+    "bytes": 13237,
+    "sha256": "c3a5eee15f0e358cd66a73e0760aa83ca8aad243ba1898ab81033dd0e8ea4993"
+   },
+   "tmp/timesfm/tests/test_xreg_lib.py": {
+    "bytes": 2709,
+    "sha256": "1d64a0fac0f1a5c4f5f893016e8bffff91ca77440ac05ef379aa2c317334f63d"
+   },
+   "tmp/timesfm/timesfm-forecasting/SKILL.md": {
+    "bytes": 18897,
+    "sha256": "cb83b741010d9f14448ca41866bcdf6f66bbaca28f5c3146b39663a1d86c6f18"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/anomaly-detection/detect_anomalies.py": {
+    "bytes": 17032,
+    "sha256": "2320b725adfaf4e45c40a34bd253ce56020c911bb804ceeeb1b9704f5fb61ffb"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/anomaly-detection/output/anomaly_detection.json": {
+    "bytes": 9019,
+    "sha256": "f657f299b1bc0205cd242822bddaac92dc2b08c6a71dc19215cf98294a2dbdbc"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/anomaly-detection/output/anomaly_detection.png": {
+    "bytes": 217028,
+    "sha256": "c4b30e01bb01847c0eabf8367f28cd16368fd28e450c38c1cc089abb18672276"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/covariates-forecasting/demo_covariates.py": {
+    "bytes": 20379,
+    "sha256": "6b37d23e258057b7490b633e0223300437075a5ad5d3afcbe7f995cab662b6db"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/covariates-forecasting/output/covariates_data.png": {
+    "bytes": 458505,
+    "sha256": "24682a190ecae753d5531bce9841040709a64abb044bfb372bab34a6c7c17070"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/covariates-forecasting/output/covariates_metadata.json": {
+    "bytes": 1688,
+    "sha256": "4adce5f580f63db2239afeef1df8d1ecfee506fe1717675ccca07e575a2fc002"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/covariates-forecasting/output/sales_with_covariates.csv": {
+    "bytes": 7399,
+    "sha256": "765621c852fd31ce7803012fd100973f20a1be796d492092df2f0ecb884a9f1c"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/finetuning/README.md": {
+    "bytes": 3430,
+    "sha256": "40323b9dcedbbc2b94c1dd1bfdbb543caa927c23029d0dd57557f73175b38de8"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/finetuning/finetune_lora.py": {
+    "bytes": 15388,
+    "sha256": "99dc82bb7366e44bd576b743bb2c2a5cb7f5c2823b97dd8779a8ebfb0d40a6d4"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/README.md": {
+    "bytes": 5728,
+    "sha256": "ad571f985f065b07927d80c73b00aa57fe0260fb5c80f48d017e66c19cec5536"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/generate_animation_data.py": {
+    "bytes": 5008,
+    "sha256": "457850385191763131554bd035b13a23e2b5a78fea03ae2e9e39a274bed5eaf2"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/generate_gif.py": {
+    "bytes": 6659,
+    "sha256": "5ec2d4323044468c3eb1ad42e5f4e5c5148273564c445b7b19807763f7d4c455"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/generate_html.py": {
+    "bytes": 21161,
+    "sha256": "43ba538c8d7d1632c24f9b014daf3a488483d3fe5bdb2cfec2b44f8eda6ffcf0"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/output/animation_data.json": {
+    "bytes": 133208,
+    "sha256": "d54662e5e1d8cba1be036e397a64df5a868db2d807b82560423302e096f1f060"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/output/forecast_animation.gif": {
+    "bytes": 794231,
+    "sha256": "ca9bbbe3206a0c2c7da26e154a6a5661490f97a024ccb7a833f26fd96bd0e51b"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/output/forecast_output.csv": {
+    "bytes": 1489,
+    "sha256": "a390e2bca50a51a050f08fbe90b8270f034a349b31d330c45e37384638b605e5"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/output/forecast_output.json": {
+    "bytes": 4517,
+    "sha256": "be6dc7c066c634ff69700c7d64bf489e76536eb435bbb38d1b7202a30ba6361d"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/output/forecast_visualization.png": {
+    "bytes": 150626,
+    "sha256": "787e1117bb231b681b4314fcf661f1519dd7ad19ec049be04ed0a33d48861954"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/output/interactive_forecast.html": {
+    "bytes": 153063,
+    "sha256": "8ddfaf1ee3b089048e5b421160a601fb1ad355c7bfff9d8d94f6b3fb367f9658"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/run_example.sh": {
+    "bytes": 1532,
+    "sha256": "d305541a6477d592ccc3c2320fd52524f5501838c281eacd0760621dbb7b5c32"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/run_forecast.py": {
+    "bytes": 5290,
+    "sha256": "e928d4001aa504a4fb15d09efb890430e51cf24d0071dc8f164b2573f6d6f659"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/temperature_anomaly.csv": {
+    "bytes": 591,
+    "sha256": "3a32b67453575fe786983efb9cad4c491b69ee69903cd9d36b58eb04204161a7"
+   },
+   "tmp/timesfm/timesfm-forecasting/examples/global-temperature/visualize_forecast.py": {
+    "bytes": 3334,
+    "sha256": "c7a03828b8efae79e66d74aab0c7ef142691c7d696d7b73c2096ebc4f08da955"
+   },
+   "tmp/timesfm/timesfm-forecasting/references/api_reference.md": {
+    "bytes": 9747,
+    "sha256": "5673892a93ab654239ffb3285e203a01922ba3c916aeb4ac9c8cdf356f3a6c04"
+   },
+   "tmp/timesfm/timesfm-forecasting/references/data_preparation.md": {
+    "bytes": 7205,
+    "sha256": "d7f1209ff1134b71e8f65d3627461a9e81f7daabd3addd93b229fb2f8813526c"
+   },
+   "tmp/timesfm/timesfm-forecasting/references/system_requirements.md": {
+    "bytes": 7071,
+    "sha256": "a3f48ad3c716758165916b1d71fbf3009ee29d261bade72f56fc0262069ec5ee"
+   },
+   "tmp/timesfm/timesfm-forecasting/scripts/check_system.py": {
+    "bytes": 24948,
+    "sha256": "a3ab7fc0f274f9a9e61dc3b124e5da8799df28b3939b08a7643f3f197b358407"
+   },
+   "tmp/timesfm/timesfm-forecasting/scripts/forecast_csv.py": {
+    "bytes": 8963,
+    "sha256": "a154b64b3629387e8ad8eca4361f61b01822dddec427a01877900ce6898ec1f1"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/README.md": {
+    "bytes": 269,
+    "sha256": "755c7c64102b3c086c8e9353369d7dc5e4b1888d2451b1fdf3c639c5239d8481"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/fev_bench/README.md": {
+    "bytes": 175,
+    "sha256": "246a3113dda54ba76e401781091f646918a4b3442bcd19d03133dc3a59f55300"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/fev_bench/fev_bench_results.csv": {
+    "bytes": 69839,
+    "sha256": "0ff232e46df6a7bc504ea288053ddae09aebcfcba9b72d90768615a6ebebcc46"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/fev_bench/fev_bench_timesfm3.ipynb": {
+    "bytes": 25550,
+    "sha256": "ec92b8345a8d734af2a6113584ebc133b38d3bebbd984768144c9719d2a84b75"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/fev_bench/run_fev_bench.py": {
+    "bytes": 1518,
+    "sha256": "4a7c4ad0655f419ebcbd40af1bc7c545b7118e272a57ca6e4c05cc4d8cb146b2"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/gift_eval/README.md": {
+    "bytes": 165,
+    "sha256": "e1dd115e33b5eaa1ff2c20c6019982cc0c3cf3c6fb917dec5815f1439333273a"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/gift_eval/all_results.csv": {
+    "bytes": 24476,
+    "sha256": "7a722ff8e54f32b63947efc9475a3abe53fa756af16933dadbb72c45f95c0df0"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/gift_eval/evaluate_all_gift.py": {
+    "bytes": 16157,
+    "sha256": "261f57746dafc479d348101eb838ea9a9a35d7b933a949f6d04403cc95eacc50"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/gift_eval/gift_eval_timesfm3.ipynb": {
+    "bytes": 21295,
+    "sha256": "2edb7ddce3891b401fc969b4c14ffb6282571a14628827d0bba3cd2c1bc7259f"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/time_bench/README.md": {
+    "bytes": 166,
+    "sha256": "22a0250d8b5a49c91a1529d75d875734a67b85a13a1e2c542bcf92fb45749dcb"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/time_bench/run_time_bench.py": {
+    "bytes": 1610,
+    "sha256": "fcadedebc50d9dd3fa99dedc010ba11a017fb129e69bcb6a4290b001f6e9f82c"
+   },
+   "tmp/timesfm/timesfm3-usage/benchmarks/time_bench/time_bench_timesfm3.ipynb": {
+    "bytes": 15481,
+    "sha256": "54f76b628050466984a3067fae78fd80f105e8142035c6f9a4b5ca580377ed44"
+   },
+   "tmp/timesfm/timesfm3-usage/notebooks/promotion_and_synthetic_parity_demo.ipynb": {
+    "bytes": 9381,
+    "sha256": "3b016686b7d0d0c2d47b4f5c1c3f9c7db76bfd535c2b9f01d5ec63c0f173784e"
+   },
+   "tmp/timesfm/v1/LICENSE": {
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   "tmp/timesfm/v1/README.md": {
+    "bytes": 13885,
+    "sha256": "0aafbc5dc7ac890f8f6b165a6e45d31f877288619399cf7058dc2550ba9c0080"
+   },
+   "tmp/timesfm/v1/TROUBLESHOOTING.md": {
+    "bytes": 4709,
+    "sha256": "283218136d81b26739691756f703a51d797900b85f30c56d124068fa508da04b"
+   },
+   "tmp/timesfm/v1/docs/contributing.md": {
+    "bytes": 1067,
+    "sha256": "5be4be0ded4a8c52ffecaa0312bb6343827a500b1265095fc9fbfca4ab88534d"
+   },
+   "tmp/timesfm/v1/experiments/baselines/__init__.py": {
+    "bytes": 573,
+    "sha256": "1b5dba2434d04d9042e27bb020246cb58a945e8cb5f7eb9d1589288901d6d1f9"
+   },
+   "tmp/timesfm/v1/experiments/baselines/timegpt_pipeline.py": {
+    "bytes": 7880,
+    "sha256": "18dd534b6892c93998e406a2e65cbcc654748bba2ed361d0d293bcfa245c0dd6"
+   },
+   "tmp/timesfm/v1/experiments/extended_benchmarks/README.md": {
+    "bytes": 2667,
+    "sha256": "7bc6f91d0eb76f9d265d46931544676c96ec6f67cd15e55551faf3d2ec7be2cb"
+   },
+   "tmp/timesfm/v1/experiments/extended_benchmarks/run_timegpt.py": {
+    "bytes": 2907,
+    "sha256": "b21c6f7a27ac52a8e2973195d1825004d8dad04d57e89cb4868e6e5d4b1cd05d"
+   },
+   "tmp/timesfm/v1/experiments/extended_benchmarks/run_timesfm.py": {
+    "bytes": 4249,
+    "sha256": "8981d8e0e034ab049e5f7c3fb37d98b0a2ee27d1c5bb01e7c97645e371989469"
+   },
+   "tmp/timesfm/v1/experiments/extended_benchmarks/tfm_extended_new.png": {
+    "bytes": 308621,
+    "sha256": "9a40be725e01c5b9f86475a8a1f790ea64585876e4bda67ae12e3713d6b81d44"
+   },
+   "tmp/timesfm/v1/experiments/extended_benchmarks/tfm_results.png": {
+    "bytes": 336480,
+    "sha256": "e8a5316c11f48fbcc6e3af7d17702ac00c2e14cd6dbb400d935ff88c32a2c283"
+   },
+   "tmp/timesfm/v1/experiments/extended_benchmarks/utils.py": {
+    "bytes": 9710,
+    "sha256": "0c1194216e3cdd85b2f53995b0e085e6c471198f21cee82e17ff164d4c1059c2"
+   },
+   "tmp/timesfm/v1/experiments/long_horizon_benchmarks/README.md": {
+    "bytes": 2372,
+    "sha256": "b7c769b01d18783d7e7dea64fd2cff6cd7ce120a93370c26fb73cf2cf0232c7c"
+   },
+   "tmp/timesfm/v1/experiments/long_horizon_benchmarks/run_eval.py": {
+    "bytes": 7626,
+    "sha256": "72cef37427f0e9d05cd24d3e4ac98ed0a984299f7befebc50056522f6834ffd4"
+   },
+   "tmp/timesfm/v1/experiments/long_horizon_benchmarks/tfm_long_horizon.png": {
+    "bytes": 197577,
+    "sha256": "20b20eb0d552fc90863ab9e03594e1fc2aafc1a2a3365ed282a38fb94c1680ff"
+   },
+   "tmp/timesfm/v1/notebooks/covariates.ipynb": {
+    "bytes": 14988,
+    "sha256": "79b64c4c63fce44aaec77e27bac86823603ced1ec00549a7ec674ef922f42934"
+   },
+   "tmp/timesfm/v1/notebooks/finetuning.ipynb": {
+    "bytes": 18560,
+    "sha256": "525038fdbec49a5b5bc51367d550808605b0bfe5295636739da18f856dd1e770"
+   },
+   "tmp/timesfm/v1/notebooks/finetuning_torch.ipynb": {
+    "bytes": 18590,
+    "sha256": "5765881869d6cdf639c92ac53afdb39fa8eff6f537f82f914713098c523d9724"
+   },
+   "tmp/timesfm/v1/peft/README.md": {
+    "bytes": 2202,
+    "sha256": "329fe5240dc5465e8705dadab0b3c92b46b5cb754d2a624cb56811b7466982be"
+   },
+   "tmp/timesfm/v1/peft/finetune.py": {
+    "bytes": 13525,
+    "sha256": "d0e18e28ae011ae8f011445c8554ea7928c8cfae3cc3ce2a5a0e2c8d9dad893a"
+   },
+   "tmp/timesfm/v1/peft/finetune.sh": {
+    "bytes": 957,
+    "sha256": "b8dd3ad73d8087a3849a072589249f8c1175fa6cd188a8d00f544404062300f9"
+   },
+   "tmp/timesfm/v1/peft/usage.ipynb": {
+    "bytes": 5536,
+    "sha256": "7c594723beae0e9aface28741755414deb83648e07a5c0537991f67b5ddc7084"
+   },
+   "tmp/timesfm/v1/pyproject.toml": {
+    "bytes": 2270,
+    "sha256": "8e93635aff19fa0f7e2641657815b6d8234722f13abac24da3810685d64ad90b"
+   },
+   "tmp/timesfm/v1/src/adapter/__init__.py": {
+    "bytes": 777,
+    "sha256": "7c009c84ab81f79555e8b419c8e1dac6128f010f5e3316770d28f1ad3bba4877"
+   },
+   "tmp/timesfm/v1/src/adapter/dora_layers.py": {
+    "bytes": 6256,
+    "sha256": "4ee8c50e3c8f10e599065150c5b7248de958aa3c7820907bbced93f34b1b1fd8"
+   },
+   "tmp/timesfm/v1/src/adapter/lora_layers.py": {
+    "bytes": 5029,
+    "sha256": "14c8d3ce247cfa6b74fc7840526148c153fc9b332aafec2cf7c45fa6866bf4fd"
+   },
+   "tmp/timesfm/v1/src/adapter/utils.py": {
+    "bytes": 17697,
+    "sha256": "5433286ac6157f9fd84f6a124551a18fce706aaf54758627c2e49d8880ff53b2"
+   },
+   "tmp/timesfm/v1/src/finetuning/__init__.py": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "tmp/timesfm/v1/src/finetuning/finetuning_example.py": {
+    "bytes": 12001,
+    "sha256": "7a531bd1a01c4239a20470ee33068a17ab03293bc256ff825a846ad024e15ec6"
+   },
+   "tmp/timesfm/v1/src/finetuning/finetuning_torch.py": {
+    "bytes": 12456,
+    "sha256": "9cb704e83f742af9d40c3691d8c71968600452609c256796b9f8f1b10f2e8877"
+   },
+   "tmp/timesfm/v1/src/timesfm/__init__.py": {
+    "bytes": 1180,
+    "sha256": "a5d9234dd00365c33138a63cd4b60c88e05f8d6c614d497146de241b6f66e23c"
+   },
+   "tmp/timesfm/v1/src/timesfm/data_loader.py": {
+    "bytes": 8582,
+    "sha256": "6469f6bbd3a13d94e186a3d54a5909e28306256bcd32133c232e56534fac8910"
+   },
+   "tmp/timesfm/v1/src/timesfm/patched_decoder.py": {
+    "bytes": 19100,
+    "sha256": "b95c56da21f4dcc34211e11f8b342a705534b4410af8f20f369db079e6eecc62"
+   },
+   "tmp/timesfm/v1/src/timesfm/pytorch_patched_decoder.py": {
+    "bytes": 26137,
+    "sha256": "b97b986f7307bc54992f6a1b4cc95301b5b6e3b23780ef8ef31bc0d34724e63f"
+   },
+   "tmp/timesfm/v1/src/timesfm/time_features.py": {
+    "bytes": 6285,
+    "sha256": "d904fc57c6814a07d2638718fbfdaa7f436a20cccbe365055b4a2da31f888d9d"
+   },
+   "tmp/timesfm/v1/src/timesfm/timesfm_base.py": {
+    "bytes": 27305,
+    "sha256": "ac8b8ce3435b8e1a592cbc38a395b5a32787c8b75be3690eb76493d6674ebf64"
+   },
+   "tmp/timesfm/v1/src/timesfm/timesfm_jax.py": {
+    "bytes": 12707,
+    "sha256": "84a55608a0278f8d97b005989de487b2147ccbc6ce3148c6c2aec14705e3c4a2"
+   },
+   "tmp/timesfm/v1/src/timesfm/timesfm_torch.py": {
+    "bytes": 6369,
+    "sha256": "aa822d90772c39631dddbc6b93080bdfe769d322e2234925c24771675a69b089"
+   },
+   "tmp/timesfm/v1/src/timesfm/xreg_lib.py": {
+    "bytes": 20728,
+    "sha256": "8a4d966bd2494e4d9b311111d99b3fe377c37df06575777b48d4760f189785dd"
+   },
+   "tmp/timesfm/v1/tests/test_data_loader.py": {
+    "bytes": 1403,
+    "sha256": "a761bc6ec1c6d801067b9fb56460b4baf5d2566c28a04c0650c8a97066b57120"
+   },
+   "tmp/timesfm/v1/tests/test_timesfm.py": {
+    "bytes": 3030,
+    "sha256": "a1aceead96ba957da1239b3da34e101b4fcd9d0ea465712847c2215296fe28b6"
+   }
+  },
+  "links": {
+   "hf_home/hub/models--google--timesfm-2.5-200m-pytorch/blobs/0568758b5e6c310383b96e83c6582ebac80ed3256ab0bdcf2212c118c0e274ba": "../../blobs/95/9535b1f232e9d91e391c12d6d194ddc2239a344948ac9f4b8d2b35ff6ee04dec",
+   "hf_home/hub/models--google--timesfm-2.5-200m-pytorch/snapshots/910b4d31044af4d8b599d23945c1a8227cb22d7a/model.safetensors": "../../blobs/0568758b5e6c310383b96e83c6582ebac80ed3256ab0bdcf2212c118c0e274ba",
+   "hf_home/hub/models--ibm-granite--granite-timeseries-ttm-r2/blobs/9e3a1b9da0ce48fada48665e17f93ee5a506712ea41d7f234ef20b2208ca695b": "../../blobs/f3/f3beab04c1e4c0e46791f0808ffb9da94eceace520b4356541f6606c3eaf8e4b",
+   "hf_home/hub/models--ibm-granite--granite-timeseries-ttm-r2/snapshots/fa4e7dde8ad5fc5f9b4811bfebd27c6ef7eaeb59/config.json": "../../blobs/7216fd30ccfddd5cbbdf5e5678d1f43df61efd17",
+   "hf_home/hub/models--ibm-granite--granite-timeseries-ttm-r2/snapshots/fa4e7dde8ad5fc5f9b4811bfebd27c6ef7eaeb59/model.safetensors": "../../blobs/9e3a1b9da0ce48fada48665e17f93ee5a506712ea41d7f234ef20b2208ca695b"
+  }
+ },
+ "also_checked": [
+  {
+   "t": "2026-12-04",
+   "repo_sha": "df007b76fa168e4eba546af4d8530378ced238ac",
+   "reference": "data/submission/tsfm/tsfm_2026-12-04.csv（Kaggle rp-43f 第 10 版）",
+   "date": "2026-12-04",
+   "m8_sha256": "61b011a285364133430b56e67f18fb29a92125db8b6ab0ca2085e6bf6a4854e3",
+   "result": "三欄 150/150 格一樣，但不是逐位元組一樣：數字欄最大差 4.9e-7（相對 9.5e-5）。原因在輸入，不在程式：Kaggle 當天早上抓的證交所 T86（12-02、12-03）和除權息區間 TWT49U 的位元組和晚上抓的不同，Kaggle 那次 TSM 的最後收盤用了 Yahoo 的 meta 補值（last_close_from_meta），oop 重跑時 Yahoo 的日線已經完整、沒有補。同一天在 oop 用舊版和這版 m8 各跑一次，輸出逐位元組一樣。事後沒辦法重現 Kaggle 那天的輸入，所以不當驗證過的那組。",
+   "wall_s": 196.8,
+   "peak_rss_kb": 5988352
+  }
+ ]
+}

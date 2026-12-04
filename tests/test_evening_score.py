@@ -383,6 +383,8 @@ def evening_run(monkeypatch):
         monkeypatch.setattr(rd, name, lambda *args, _name=name, **kwargs: steps.append(_name))
     monkeypatch.setattr(rd, "commit_data", lambda message: steps.append(("commit", message)) or True)
     monkeypatch.setattr(rd, "push", lambda log: steps.append("push") or True)
+    monkeypatch.setattr(rd, "tsfm_step", lambda *args, **kwargs: None)   # TSFM 打開後不在這份 repo 寫 data/submission/tsfm/
+    monkeypatch.setattr(rd, "tsfm_score", lambda *args, **kwargs: None)
     return steps
 
 

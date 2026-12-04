@@ -8,3 +8,5 @@ data/submission/upload_log.jsonl merge=union
 data/submission/run_*.log merge=union
 # n1 影子跑的起始狀態（人 commit、只讀）：n1 照 sha256.json 核對，換行不能被改
 models/n1/** -text
+# TSFM 的凍結模板和核對清單（m8 照 pins.json 的 sha256 核對模板），換行不能被改
+models/tsfm_rp43/** -text

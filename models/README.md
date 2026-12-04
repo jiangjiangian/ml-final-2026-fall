@@ -9,3 +9,7 @@
 ## n1/
 
 N1 影子跑（只記不交，使用者 2026-11-23）的起始狀態：Kaggle 訓練好的 JS_ONLINE 權重，人 commit、只讀。說明在 `models/n1/README.md`。
+
+## tsfm_rp43/
+
+TSFM 影子跑（只記不交，使用者 2026-12-04）的凍結程式 `rp43f_live_cpu.ipynb` 和核對清單 `pins.json`，人 commit、只讀。權重和 Kaggle 輸入不在這裡，放在 oop 的 `.cache/tsfm/stage/`。說明在 `models/tsfm_rp43/README.md`。

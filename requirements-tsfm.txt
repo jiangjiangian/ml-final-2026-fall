@@ -1,0 +1,89 @@
+# TSFM 影子跑自己的環境 .venv-tsfm（使用者 2026-12-04，src/models/m8_tsfm_rp43.py）。Python 3.12。
+# 版本照 oop ~/tsfm-bench 跑出和 Kaggle rp-43f 逐位元一樣結果的那個環境（requirements-freeze.txt）。
+# 正式的 .venv 用 requirements.txt，不裝 torch；兩個環境不混用。m8 每次跑都核對 models/tsfm_rp43/pins.json 的版本。
+# uni2ts 2.0.0 的 METADATA 要的 torch、numpy、gluonts、jaxtyping 版本和這裡不同，所以用 uv pip sync 照這份檔原樣裝、不解相依：
+#   uv venv --python 3.12 .venv-tsfm
+#   UV_HTTP_TIMEOUT=120 uv pip sync --python .venv-tsfm/bin/python --index-url https://pypi.org/simple \
+#     --extra-index-url https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match requirements-tsfm.txt
+# torch 的 +cpu 輪子在 PyTorch 的 CPU 索引（上面的 --extra-index-url）。這個檔不寫網址，也不寫本機路徑。
+accelerate==1.16.0
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+beautifulsoup4==4.15.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+cloudpickle==3.1.3
+curl-cffi==0.17.0
+datasets==5.2.0
+deprecated==3.0.1
+dill==0.4.1
+einops==0.8.2
+filelock==4.3.2
+frozendict==2.5.1
+fsspec==2026.9.0
+gluonts==0.17.0
+granite-tsfm==0.3.12
+h11==0.16.0
+hf-xet==1.8.0
+httpcore==1.0.9
+httpx==0.29.0
+huggingface-hub==1.33.0
+idna==3.20
+jaxtyping==0.3.11
+jinja2==3.1.6
+joblib==1.6.0
+lightning==2.6.6
+markdown-it-py==4.3.0
+markupsafe==3.0.4
+mdurl==0.1.2
+mpmath==1.3.0
+multiprocess==0.70.19
+multitasking==0.0.13
+networkx==3.7
+numpy==2.1.3
+packaging==26.4
+pandas==2.3.3
+peewee==4.5.3
+platformdirs==4.14.9
+protobuf==7.36.2
+psutil==7.2.2
+pyarrow==26.0.1
+pycparser==3.12
+pydantic==2.14.4
+pydantic-core==2.50.5
+pygments==2.21.0
+python-dateutil==4.0.0
+pytz==2026.6
+pyyaml==6.0.4
+regex==2026.12.2
+requests==2.34.2
+rich==15.0.0
+safetensors==0.8.0
+scikit-learn==1.6.1
+scipy==1.16.3
+setuptools==81.0.0
+shellingham==1.5.4
+soupsieve==4.1.4
+sympy==1.14.0
+threadpoolctl==3.8.0
+tokenizers==0.23.3
+torch==2.11.0+cpu
+tqdm==4.70.1
+transformers==5.20.2
+typer==0.29.3
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+uni2ts==2.0.0
+urllib3==2.8.0
+websockets==17.4
+wrapt==2.5.2
+xxhash==4.1.0
+yfinance==0.2.66
+# 下面三個只給 tests/test_tsfm_model.py（在 .venv-tsfm 跑 pytest），m8 不用，pins.json 不列
+iniconfig==2.3.1
+pluggy==1.7.0
+pytest==9.1.1

@@ -272,6 +272,25 @@ daily_model:                     # run_daily.py 每天交件用哪個模型（�
     start_state: state_2026-11-20_yahoo_gspc   # .cache/n1/ 是空的時候從這份接
     cache_dir: .cache/n1         # 會變的狀態放這裡（Git 不追蹤、不推）；每天的核對檔放 data.submission_dir 的 n1/
     stop_rule: {days: 5, diff: -0.0067}   # 影子跑前 5 個交易日累計 n1 − c2v2d 少於這個數就停（使用者 2026-11-23），傍晚打分的 log 會寫
+  tsfm:                          # TSFM 影子跑（使用者 2026-12-04，src/models/m8_tsfm_rp43.py）：rp-43f 的大型時序模型三欄，只記不交。
+                                 # 不在 MODEL_KINDS，不能填在 kind、fallback、shadow。run_daily.py 收尾時用子程序跑（src/pipeline/tsfm_shadow.py），失敗只記 WARNING
+    enabled: false               # false 就完全不叫，傍晚也不打分。打開的步驟見 deploy/tsfm_setup.md
+    python: .venv-tsfm/bin/python   # TSFM 自己的環境（requirements-tsfm.txt：torch CPU 版等），正式的 .venv 不裝 torch
+    stage_dir: .cache/tsfm/stage # 權重（hf_home）、程式 clone、Kaggle 輸入；跑的時候只讀，Git 不追蹤
+    cache_dir: .cache/tsfm       # 證交所、櫃買回應的重播快取（http/）、每次的暫存（work/，跑完就刪）、last_error.txt
+    template: models/tsfm_rp43/rp43f_live_cpu.ipynb   # 凍結的 rp-43f 程式，每天只換 t 和 commit
+    pins: models/tsfm_rp43/pins.json                  # 範本、權重、輸入的 sha256 和套件版本
+    first_day: "2026-12-07"      # 這天起才算（只擋更早的日子）；打開時只改 enabled 一行
+    last_day: "2026-12-24"       # 12 月的模型凍結到 12-24
+    timeout_seconds: 600         # 子程序最多跑多久，超過就整組砍掉；也不會超過 finish_by 和下一個排程時段（next_slots）
+    min_window_seconds: 260      # 可以跑的時間不到這麼多秒就不開始。oop 實測（2026-12-04，經過父程序、每個主機連線 4 次）207～208 秒，乘 1.25 進位到 10 秒（快取都有時 187～197 秒）
+    start_before: "08:45"        # 台北這個時間以後不再開始
+    finish_by: "08:58"           # 子程序最晚跑到這個時間（台北）
+    next_slots: ["07:10", "07:25", "07:40", "07:55", "08:05", "08:25"]   # 和 n1.next_slots、deploy/crontab.txt 一樣，測試會比
+    slot_margin_seconds: 210     # 和 n1 一樣，留給之後的 commit、push
+    threads: 2                   # OMP、MKL 的執行緒數；2 才和 Kaggle 逐位元一樣
+    exchange_min_interval_seconds: 6.5   # 證交所、櫃買同一個主機兩個請求至少隔幾秒（和 exchange.min_interval_seconds 一樣）
+    exchange_max_requests_per_host: 40   # 一次每個主機最多送幾個請求，超過就停（回傳碼 2）
 
 persist_rule:                    # 持續性規則的設定，照 Kaggle notebook 14 的 persist120
   days: 120                      # 每檔股票往回看幾個有答案的交易日

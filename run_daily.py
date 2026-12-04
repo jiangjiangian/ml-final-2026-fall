@@ -13,9 +13,11 @@
        影子跑（shadow_run）：上傳之後，config 的 daily_model.shadow 列的模型都算一遍，存 shadow_<t>.csv，不上傳。
        組員已經手動交了的日子也做（用第 1 步補爬的特徵表），一天只做一次。
     5. 收尾（wrap_up）：08:25 那次補日韓當天的開盤（只進長表）、step5_merge_raw 合併原始資料、
-       n1 影子跑（run_n1，使用者 2026-11-23：.venv-n1 的子程序，有逾時，失敗只記 WARNING）、推 data/。
+       n1 影子跑（run_n1，使用者 2026-11-23：.venv-n1 的子程序，有逾時，失敗只記 WARNING）、
+       TSFM 影子跑（tsfm_step，使用者 2026-12-04：src/pipeline/tsfm_shadow.py，.venv-tsfm 的子程序，失敗只記 WARNING）、推 data/。
     傍晚打分（--evening，step6_evening_score，使用者 2026-11-17）：16:10、20:00 只下載老師 Live，替當天的影子跑和
     網站上我們那份打分，寫 shadow_scores.csv、site_scores.csv，推 data/。不跑第 1～5 步，不上傳、不重建特徵表。
+    推之前替 TSFM 影子跑打分（tsfm_score，寫 data/submission/tsfm/scores.csv）。
 
 排程（memory/context/02-pipeline.md）：學校的 oop 台北 07:10、07:25、07:40、07:55、08:05、08:25，
 傍晚打分 16:10、20:00（deploy/crontab.txt）。
@@ -515,8 +517,9 @@ def write_submission(cfg: dict, phase: int, t: str, today: str, header: list, st
 
 def wrap_up(args, t: str, today: str, phase, status: str, interrupted: bool, branch_ok: bool, log) -> bool:
     """第 5 步，前面成功或失敗都做。休市日、被中斷和傍晚打分時只推資料（傍晚不補當天開盤：那一步會重建特徵表）。
-    合併原始資料之後、commit 之前跑 n1 影子跑（run_n1），它的核對檔和這次的資料一起推。這次停下了（status 是
-    failed）或 --dry-run 時不跑 n1：停下的早上下一個時段要準時拿到鎖，--dry-run 不能用掉當天的一批。
+    合併原始資料之後、commit 之前跑 n1 影子跑（run_n1）和 TSFM 影子跑（tsfm_step），它們的檔和這次的資料一起推。
+    這次停下了（status 是 failed）或 --dry-run 時兩個都不跑：停下的早上下一個時段要準時拿到鎖，--dry-run 不能用掉
+    當天的一批。傍晚打分時 commit 之前替 TSFM 打分（tsfm_score）。
     回傳資料有沒有推上去（沒有 --sync 時是 True）。"""
     evening = getattr(args, "evening", False)
     extras = not interrupted and status != "closed" and not evening
@@ -526,6 +529,9 @@ def wrap_up(args, t: str, today: str, phase, status: str, interrupted: bool, bra
         merge_raw_data(log)
         if status != "failed" and not getattr(args, "dry_run", False):
             run_n1(t, today, phase, log)
+            tsfm_step(t, today, phase, status, log)
+    if evening and not interrupted:
+        tsfm_score(log)
     if not (args.sync and branch_ok):
         return True
     try:
@@ -713,6 +719,29 @@ def n1_batches(path: Path) -> tuple:
 def clock_on(t: str, hhmm: str) -> datetime:
     hour, minute = (int(x) for x in str(hhmm).split(":"))
     return datetime.combine(date.fromisoformat(t), clock_time(hour, minute), utils.TAIPEI)
+
+
+# ================================================================ TSFM 影子跑（使用者 2026-12-04）
+
+
+def tsfm_step(t: str, today: str, phase, status: str, log) -> None:
+    """TSFM 影子跑（使用者 2026-12-04，只記不交）：邏輯在 src/pipeline/tsfm_shadow.py，這裡才載入（不在 import_src），
+    它壞掉也只記 WARNING。daily_model.tsfm.enabled 是 false 時只多讀一次 config。"""
+    try:
+        from src.pipeline import tsfm_shadow
+        tsfm_shadow.run_step(ROOT, utils.load_config(), t, today, phase, log, now=utils.taipei_now(), branch=BRANCH,
+                             status=status)
+    except Exception as e:
+        log.warning("TSFM 影子跑沒做完（%s）：不影響交件", describe(e))
+
+
+def tsfm_score(log) -> None:
+    """傍晚替 TSFM 影子跑打分（tsfm_shadow.score_step，寫 data/submission/tsfm/scores.csv）。出錯只記 WARNING。"""
+    try:
+        from src.pipeline import tsfm_shadow
+        tsfm_shadow.score_step(ROOT, utils.load_config(), log)
+    except Exception as e:
+        log.warning("TSFM 打分沒做完（%s）：只影響 data/submission/tsfm/scores.csv", describe(e))
 
 
 # ================================================================ 第 0 步：和 GitHub 同步（只用標準函式庫）

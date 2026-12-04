@@ -26,6 +26,8 @@
 
 N1 影子跑（2026-11-23）另外要一個環境 `.venv-n1`（torch CPU 版，`requirements-n1.txt`），裝在同一個 clone 裡，正式的 `.venv` 不動。下載、安裝、測試和上線的步驟在 `deploy/n1_setup.md`。沒有 `.venv-n1` 時排程照常交件，早上每個排程時段在 `run_<t>.log` 記一行 WARNING（一天最多 6 行）。
 
+TSFM 影子跑（程式 2026-12-04 加，`daily_model.tsfm.enabled` 還是 `false`）另外要環境 `.venv-tsfm`（`requirements-tsfm.txt`，用 `uv pip sync` 裝）和 `.cache/tsfm/stage/`（權重和 Kaggle 輸入，從 `~/tsfm-bench` 硬連結過來），都在同一個 clone 裡、Git 不追蹤。安裝、測試和上線的步驟在 `deploy/tsfm_setup.md`。子程序最多用約 6 GB 記憶體（2026-12-04 在 oop 用 `/usr/bin/time -v` 量到最大 6,040,944 KB）、2 個執行緒，一次約 3.5 分鐘，最多 10 分鐘（08:25 那次最晚約 08:40 結束），這段時間手動跑 `run_daily.py` 會拿不到鎖。
+
 ## Mac（備援）
 
 `bash deploy/mac/setup.sh`：另外 clone 到 `~/ml-final-runner`，launchd 每天 08:15、08:25、08:35 跑。網站上已經有今天的提交就直接結束。2026-11-09 還沒裝，現在只有 oop 在跑。

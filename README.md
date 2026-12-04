@@ -159,6 +159,7 @@ ml-final-2026-fall/            （分支 claude/stock-market-challenger）
 ├── run_daily_test.py          舊名字，直接轉到 run_daily.py（oop 裝好的 crontab 還在叫它）
 ├── requirements.txt           套件和鎖定的版本
 ├── requirements-n1.txt        N1 影子跑自己的環境 .venv-n1 的套件（torch CPU 版等，和 Kaggle 一樣的版本）
+├── requirements-tsfm.txt      TSFM 影子跑自己的環境 .venv-tsfm 的套件（torch CPU 版、Kronos、TimesFM 用的版本）
 ├── .env.example               帳號密碼的範例；真的值放 .env（不進 Git）
 ├── configs/
 │   ├── config.yaml            所有設定：網址、Yahoo 代號、特徵、模型、截止時間
@@ -171,6 +172,7 @@ ml-final-2026-fall/            （分支 claude/stock-market-challenger）
 │   │   ├── step4_submit.py         4. 上傳：寫 CSV、上傳、下載回來核對
 │   │   ├── step5_merge_raw.py      5. 合併：data/raw/ → data/merged/ 的兩張表
 │   │   ├── step6_evening_score.py  6. 傍晚打分：老師 Live 的 t 那列 → 影子跑和網站上那份的分數
+│   │   ├── tsfm_shadow.py          TSFM 影子跑在排程這一側：什麼時候開子程序、逾時、傍晚打分（2026-12-04，只用標準函式庫）
 │   │   ├── site_api.py             課程網站的 API（登入、範本、上傳、下載）
 │   │   └── utils.py                共用：讀設定和帳密、台北時間、截止檢查、log
 │   ├── models/                每天交件可以選的模型，照做出來的日期編號
@@ -181,7 +183,8 @@ ml-final-2026-fall/            （分支 claude/stock-market-challenger）
 │   │   ├── m4_c2_tilt.py           C2、C2v2d：排名集成加大盤方向的傾斜（2026-11-15，現在用 c2v2d）
 │   │   ├── m5_overnight_up.py      隔夜大跌全猜漲（2026-11-20，只影子跑，不能交件）
 │   │   ├── m6_rank_inst.py         法人組排名集成（2026-11-20，只影子跑，不能交件）
-│   │   └── m7_n1_js_online.py      N1 影子跑：JS_ONLINE 每天更新、加進 c2v2d（2026-11-23，.venv-n1 的子程序，只記不交）
+│   │   ├── m7_n1_js_online.py      N1 影子跑：JS_ONLINE 每天更新、加進 c2v2d（2026-11-23，.venv-n1 的子程序，只記不交）
+│   │   └── m8_tsfm_rp43.py         TSFM 影子跑：跑凍結的 rp-43f 程式算三欄（2026-12-04，.venv-tsfm 的子程序，只記不交）
 │   └── twfm/                  RP 40 研究用：Kronos 這類時序基礎模型在台股的微調套件（說明在 src/twfm/README.md），正式流程不 import
 ├── data/
 │   ├── raw/                   爬蟲寫的，和來源一模一樣
@@ -210,6 +213,7 @@ ml-final-2026-fall/            （分支 claude/stock-market-challenger）
 │       ├── shadow_scores.csv           影子跑每天每個模型的官方分數（當天傍晚就有）
 │       ├── site_scores.csv             網站上我們那份每天的分數、名次、累計名次（2026-11-18 起）
 │       ├── n1/                         N1 影子跑：n1_YYYY-MM-DD.csv 每檔的猜法，inputs_YYYY-MM-DD.npz 當天用的輸入（2026-11-23 起）
+│       ├── tsfm/                       TSFM 影子跑：tsfm_YYYY-MM-DD.csv 三欄的猜法，inputs_YYYY-MM-DD.json、runs.csv、scores.csv（2026-12-02 起）
 │       ├── run_YYYY-MM-DD.log          執行紀錄，失敗時先看這個
 │       ├── upload_log.jsonl            上傳紀錄
 │       └── backup/                     上傳前先下載網站上那一份
@@ -227,6 +231,7 @@ ml-final-2026-fall/            （分支 claude/stock-market-challenger）
 ├── deploy/
 │   ├── runner_setup.sh        排程主機（學校的 oop）的安裝
 │   ├── n1_setup.md            N1 影子跑的環境 .venv-n1：下載套件、在 oop 安裝、測試、重現檢查、試跑、上線
+│   ├── tsfm_setup.md          TSFM 影子跑的環境 .venv-tsfm 和 stage：在 oop 安裝、測試、試跑、打開、停止
 │   ├── crontab.txt            排程的時間
 │   ├── mac/                   Mac 備援（還沒裝）
 │   └── gcp_setup.sh           GCP 主機的安裝（備用）
@@ -268,10 +273,14 @@ ml-final-2026-fall/            （分支 claude/stock-market-challenger）
 │   ├── test_merge_raw.py      合併表
 │   ├── test_n1_shadow.py      N1 影子跑在正式環境這一側：什麼時候叫子程序、出事時照常收尾、打分、gspc 不進特徵表
 │   ├── test_n1_model.py       N1 影子跑本身（.venv-n1 跑）：和 Kaggle UB 04 逐位元一樣、每天的步驟、只寫自己的檔
+│   ├── test_tsfm_shadow.py    TSFM 影子跑在排程這一側：什麼時候開子程序、逾時整組砍掉、出事時照常收尾、打分
+│   ├── test_tsfm_child.py     TSFM 子程序不用 torch 的部分：換值、輸出檢查、runs.csv、重播快取和請求間隔
+│   ├── test_tsfm_model.py     TSFM 子程序本身（.venv-tsfm 跑）：stage、套件版本、和 Kaggle 的輸出一樣
 │   ├── fixtures/              凍結的參考資料，不要改：data-collection/ 是舊分支的對照資料，n1/ 是 Kaggle UB 04 的輸出
 │   └── data_exchange/         證交所、櫃買真回應剪小的版本
 ├── models/                    放訓練好的模型檔；交件的模型每天重訓、不存檔
-│   └── n1/ub04_v5/            N1 影子跑的起始狀態（Kaggle UB 04 第 5 版的 JS_ONLINE 權重），只讀；每天更新的狀態在 .cache/n1/（不進 Git）
+│   ├── n1/ub04_v5/            N1 影子跑的起始狀態（Kaggle UB 04 第 5 版的 JS_ONLINE 權重），只讀；每天更新的狀態在 .cache/n1/（不進 Git）
+│   └── tsfm_rp43/             TSFM 影子跑凍結的 rp-43f 程式（rp43f_live_cpu.ipynb）和 pins.json；權重和輸入在 .cache/tsfm/stage/（不進 Git）
 ├── .claude/                   Claude Code 的專案設定和輸出風格
 ├── .gitignore                 哪些檔案不進 Git
 └── .gitattributes             data/raw/、tests/fixtures/、models/n1/ 不改換行；upload_log.jsonl 用 union 合併

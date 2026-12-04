@@ -188,6 +188,38 @@ s.pivot(index="date", columns="model", values="score").cumsum()   # 每個模型
 - `n1_<t>.csv` 有問題（少欄、pred 不是 0／1）時只記 WARNING，其他影子模型和網站上那份照常打分。
 - 5 天後在 Kaggle 核對：讀 `shadow_<t>.csv` 要用 `pd.read_csv(..., float_precision="round_trip")`，和 n1 讀的方法一樣，N1 的分數才會逐位元一樣（預設讀法可能差最後一位）。
 
+## TSFM 影子跑（程式 2026-12-04 加，還沒打開）
+
+使用者 2026-12-04 同意在 oop 上做，只記不交。程式和設定已經在 repo，`configs/config.yaml` 的 `daily_model.tsfm.enabled` 還是 `false`，所以排程現在完全不跑它。打開的步驟在 `deploy/tsfm_setup.md`。研究的經過在 `memory/projects/22-ml-research-pipeline.md` 的 `RP 43`。
+
+### 算什麼
+
+用大型時序模型（TSFM，Kronos、TimesFM 這類事先在大量時間序列上訓練好的模型）的 rp-43f 版本，每天算三欄。三欄都只用商業授權安全的三個成員，不含 Moirai：
+
+- `TSFM_ONLY_NOM_WF_25`：只用大模型的選股分數，每天固定 25 漲 25 跌。
+- `TSFM_ONLY_POSTERIOR_NOM_WF`：只用大模型，大盤期望加選股，每天自己決定猜幾檔漲（0～50 檔）。
+- `H3_CONVICTION_K_NOM_WF`：c2v2d 和大模型合起來，照把握度決定猜幾檔漲（0～50 檔）。
+
+模型程式凍結在 `models/tsfm_rp43/rp43f_live_cpu.ipynb`，每天只換 t 和 commit 兩個值，`pins.json` 記它和權重、輸入的 sha256。
+
+### 什麼時候跑
+
+- `run_daily.py` 收尾時，n1 之後、commit 之前（`tsfm_step`，邏輯在 `src/pipeline/tsfm_shadow.py`）。輸出和這次的資料同一個 commit 推上去，沒有第二次 push。
+- 要全部成立：`enabled`；Phase 2、t 是今天；`first_day` ≤ t ≤ `last_day`（12 月的模型凍結到 12-24）；不是休市、被中斷、傍晚打分、這次沒有停下、沒加 `--dry-run`；這次的結果是 `already_submitted`（網站上已經有那天的檔，這次沒有上傳也沒有重交）；台北 08:45 前；`tsfm_<t>.csv` 還沒有（一天一次）。
+- `shadow_<t>.csv` 要已經推上 GitHub，而且工作目錄的檔和那個 commit 一樣。那個 commit 是給模型的 `repo_sha`，H3 讀的 c2v2d 分數就是它。07:10 那次寫的 `shadow_<t>.csv` 要等收尾推上去，所以實際上是下一個時段（通常 07:25）算，大約 07:30 有結果。
+- 之後還可能重做時先不算：排程交的那份資料不完整（`complete_<t>.json` 的 `complete` 是 `false`、還沒重交過），而且 08:44 前還有排程時段。重做會重寫 `shadow_<t>.csv`。
+- 用自己的環境 `.venv-tsfm`（`requirements-tsfm.txt`）開子程序，執行緒固定 2 個（2 才和 Kaggle 逐位元一樣），Hugging Face 不連網，最多 600 秒、最晚 08:58，也不超過「到下一個時段的秒數減 210 秒」（和 n1 一樣的算法）。可以跑的時間不到 `min_window_seconds`（260 秒：2026-12-04 在 oop 經過父程序跑、每個主機連線 4 次是 207～208 秒，乘 1.25）就不開始，下一個時段再算。逾時整組砍掉。`run_daily` 自己被砍掉時，子程序過了逾時再 30 秒、或發現父程序不在了，會自己整組結束。
+- 子程序的回傳碼：0 寫好了；2 輸入還沒好；3 範本、pins、stage 或套件版本對不上；4 另一個 TSFM 子程序還在跑；5 輸出沒通過檢查；其他是當掉。不是 0 都只記一行 WARNING，交件、重交、推資料照常。
+- 證交所、櫃買的回應存在 `.cache/tsfm/http/` 重播，新的請求同一個主機至少隔 6.5 秒、一次最多 40 個，轉址（3xx）不跟。Yahoo 由模型程式自己每 2 秒最多一個請求。
+
+### 檔案
+
+- `data/submission/tsfm/tsfm_<t>.csv`：50 檔。三欄的 0／1，加上各成員的分數、大盤期望、H3 的猜漲檔數 `k_H3` 這些中間值。
+- `data/submission/tsfm/inputs_<t>.json`：這次的 t、`repo_sha`、抓了哪些日子、輸入檔和權重的 sha256、套件版本、開始時間 `run_start_utc`、`no_label_read`（沒讀答案的聲明）。
+- `data/submission/tsfm/runs.csv`：每天一列。oop 寫的列比 Kaggle 的多兩欄 `runner`（`oop` 或 `kaggle`）、`wall_s`（秒數），舊的列這兩欄空白。`made_before_open` 是開始時間在 t 的 09:00 前。
+- `data/submission/tsfm/scores.csv`：傍晚打分（`tsfm_score`，只在 `enabled` 時）。每天三欄、`all_down`（全猜跌）、`c2v2d` 各一列，`score` 是官方算法 mean((2·pred − 1)·r)。有答案的股票不到 45 檔的日子先不打。
+- `.cache/tsfm/`（Git 不追蹤，只在 oop）：`stage/`（權重、程式 clone、Kaggle 輸入，跑的時候只讀）、`http/`（重播快取）、`work/`（每次的暫存，跑完就刪）、`last_error.txt`。由 FinMind 資料算出的面板只放在 stage，不進 repo。
+
 ## 換模型
 
 改 `kind` 和 `fallback` 兩行，例如換回持續性規則：

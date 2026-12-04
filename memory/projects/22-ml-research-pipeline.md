@@ -4469,3 +4469,45 @@ RP 41 的主要欄和 RP 43 的欄在這 294 天可以直接比（c2v2d 兩邊�
 - 主機完全斷網時的行為沒測；離線那次交易所和 Yahoo 仍然連得到。
 - Yahoo 補值只看過一檔、一天。
 - 記憶體峰值是主機閒置時量的。
+
+## 大模型影子跑併進學校主機排程：核准的設計（2026-12-04）
+
+### 使用者的決定
+
+- 2026-12-04 09:46：接法選「併進 `run_daily.py`」（和 N1 影子跑一樣），不另開排程。
+- 2026-12-04 傍晚：看過設計後回「照這個做」。每天上傳的仍是 `c2v2d`，要不要換成大模型、換哪一欄還沒決定。
+- 下面幾項是 Claude 代選的預設，列在設計裡給使用者看過，他沒有改：跑到 2026-12-24；當天沒有 `shadow_<t>.csv` 就略過（事後用 Kaggle 補算）；分數只寫 `data/submission/tsfm/scores.csv`；主機上線後 Mac 的 Kaggle 工作只比對 5 個交易日就停；CPU 單精度是正式路徑；repo 只放產生好的 notebook 程式格和產生紀錄；權重和輸入放在排程資料夾底下 Git 不追蹤的 `.cache/tsfm/`。
+
+### 流程
+
+- 位置：`run_daily.py` 的 `wrap_up`，接在 `run_n1` 之後、這次執行唯一的 commit 和 push 之前。結果跟著同一個 commit 推，不多推一次。
+- 什麼時候跑：`shadow_<t>.csv` 已經在 origin 的某個 commit 裡、本機檔案和那個 commit 相同、之後不會再重交、剩下的時間至少 `min_window_seconds`。通常是交件後的下一個時段（07:25），約 07:30 有結果。一天只算一次。
+- 怎麼跑：子程序 `python -m src.models.m8_tsfm_rp43`，用自己的環境 `.venv-tsfm`，執行 repo 裡凍結的 rp-43f live CPU 程式格（`models/tsfm_rp43/`），兩個執行緒。失敗只記 WARNING，不影響交件。
+- 傍晚：`--evening` 的執行在 commit 前算 `data/submission/tsfm/scores.csv`。
+- 開關：`configs/config.yaml` 的 `daily_model.tsfm.enabled`，先以 false 推上去。
+
+### 審查要求一定要做的
+
+- 交易所請求：過去的交易日用重放快取，新的請求同一個主機至少隔 6.5 秒，每次執行每個主機有請求上限。空的或錯誤的回應不存。
+- 範本從現在的 `gen_rp43f.py` 重新產生，在主機上用正式的子程序重驗後才釘雜湊。
+- `.venv-tsfm` 用 `uv pip sync` 照 `requirements-tsfm.txt` 裝。
+- 每次執行用新的工作資料夾，權重和輸入只讀，鎖放在 stage 資料夾。
+- 主程式那邊的邏輯放在 `src/pipeline/tsfm_shadow.py`，用到時才 import，設定用 `.get()` 讀，不能讓例外跑進 `wrap_up`。
+- 開關打開前，先讓 Mac 的 Kaggle 工作不再寫 `runs.csv` 和 `scores.csv`。
+
+### 上線步驟
+
+1. 在乾淨的 worktree 實作，Mac 只做靜態檢查。
+2. 在主機的測試區（`~/tsfm-test/`，不在排程資料夾裡）跑全部測試和整天重放，對 repo 裡 Kaggle 算的 `tsfm_<t>.csv`。
+3. 推程式（開關關著）。
+4. 在排程資料夾裝 `.venv-tsfm` 和 stage，09:00 之後手動檢查一次，輸出到暫存資料夾。
+5. 推一行開關。之後 5 個交易日 Mac 的 Kaggle 工作只比對。
+
+實作規格全文在 session 的 scratchpad `tsfm_oop/SPEC.md`，細節和審查的失敗情境在 `inventory/oop_integration_design.json`。這兩份不在 repo 裡，做完後把定版的內容寫進 `deploy/tsfm_setup.md`。
+
+### 還不清楚的事
+
+- 主機版的子程序還沒寫，重放快取加 6.5 秒間隔後一次要跑多久沒量過，`min_window_seconds` 先填 300。
+- 交易所的限流門檻不知道。大模型用到正式流程沒用的端點（`T86`、`MI_MARGN`、櫃買的法人和融資）。
+- 和 07 點多的正式流程接著跑時的記憶體和時間沒量過。
+- 主機斷網、uv 快取是空的時候沒測過。

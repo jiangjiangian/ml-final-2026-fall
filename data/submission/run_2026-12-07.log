@@ -1,0 +1,27 @@
+2026-12-07 07:11:06,746 finpred.run_daily INFO 開始：Phase 2，t = 2026-12-07，--sync（執行代號 dd92a562）
+2026-12-07 07:11:06,747 finpred.run_daily WARNING git pull 第 3 次才成功
+2026-12-07 07:11:07,974 finpred.crawler INFO Training：本機的檔案和上次一樣，不下載
+2026-12-07 07:11:07,981 finpred.crawler WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-07 07:11:08,153 finpred.crawler WARNING 140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError）；180 秒後再抓
+2026-12-07 07:14:08,160 finpred.crawler WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-07 07:14:08,161 finpred.crawler WARNING 140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError）；180 秒後再抓
+2026-12-07 07:17:08,167 finpred.crawler WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-07 07:18:19,752 finpred.crawler WARNING CNN 這一步失敗（/index/fearandgreed/graphdata/2026-11-07：連線失敗（ConnectionError）），沿用舊檔；這些欄不在模型裡
+2026-12-07 07:18:36,711 finpred.crawler INFO 2026-12-04 twse_valuation：91 檔
+2026-12-07 07:18:36,711 finpred.crawler INFO 2026-12-04 twse_quotes：91 檔
+2026-12-07 07:18:36,712 finpred.crawler INFO 2026-12-04 tpex_valuation：9 檔
+2026-12-07 07:18:36,712 finpred.crawler INFO 2026-12-04 tpex_quotes：9 檔
+2026-12-07 07:18:39,662 finpred.crawler INFO twse_valuation：檔案裡 1682 天（2020-01-02～2026-12-04），這次新寫 1 天、no_data 0 天、失敗 0 天、請求 1 次
+2026-12-07 07:18:39,662 finpred.crawler INFO twse_quotes：檔案裡 1682 天（2020-01-02～2026-12-04），這次新寫 1 天、no_data 0 天、失敗 0 天、請求 1 次
+2026-12-07 07:18:39,663 finpred.crawler INFO tpex_valuation：檔案裡 1682 天（2020-01-02～2026-12-04），這次新寫 1 天、no_data 0 天、失敗 0 天、請求 1 次
+2026-12-07 07:18:39,663 finpred.crawler INFO tpex_quotes：檔案裡 1682 天（2020-01-02～2026-12-04），這次新寫 1 天、no_data 0 天、失敗 0 天、請求 1 次
+2026-12-07 07:18:39,919 finpred.crawler INFO 爬蟲完成：ok
+2026-12-07 07:18:39,920 finpred.run_daily INFO 爬蟲 完成（453 秒）
+2026-12-07 07:18:50,902 finpred.features WARNING t 那列的 ['fear_greed_lag1', 'fear_greed_chg_lag1'] 空白（只進長表的欄，原因見 fear_greed_values、vixtwn_values）
+2026-12-07 07:18:52,262 finpred.features INFO 特徵表：168300 列、1683 天，最後一天 2026-12-07；寫了 ['2026-12']；清理紀錄 {'bad_tick': 2, 'bond_holiday': 26, 'placeholder': 29, 'split': 1, 'dividend': 6}
+2026-12-07 07:18:52,658 finpred.run_daily INFO 特徵 完成（13 秒）
+2026-12-07 07:19:12,869 finpred.run_daily INFO 讀特徵 完成（20 秒）
+2026-12-07 07:20:05,998 finpred.run_daily INFO 模型 完成（53 秒）
+2026-12-07 07:20:05,999 finpred.run_daily INFO 模型 c2v2d：大盤方向 p = 0.632，傾斜 +0.529，和 rank_ensemble 換了 4 組，狀態缺 0 個，重訓日 2026-12-01
+2026-12-07 07:20:06,002 finpred.run_daily INFO 寫好 data/submission/submission_2026-12-07.csv：50 檔 × 1 天，模型 c2v2d，猜漲 0.500
+2026-12-07 07:20:06,010 finpred.run_daily INFO 另存 data/submission/scores_2026-12-07.csv（每檔的分數，只給研究用）

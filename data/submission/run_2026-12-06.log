@@ -20,3 +20,7 @@
 2026-12-06 16:11:05,849 finpred.run_daily WARNING git pull 第 3 次才成功
 2026-12-06 16:11:06,482 finpred.run_daily INFO 2026-12-06 不在網站的交易日清單：不打分
 2026-12-06 16:11:06,484 finpred.run_daily INFO 結束：closed
+2026-12-06 20:00:36,181 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-06，--sync（執行代號 2d7e9a3e）
+2026-12-06 20:00:36,182 finpred.run_daily WARNING git pull 第 2 次才成功
+2026-12-06 20:00:36,750 finpred.run_daily INFO 2026-12-06 不在網站的交易日清單：不打分
+2026-12-06 20:00:36,752 finpred.run_daily INFO 結束：closed

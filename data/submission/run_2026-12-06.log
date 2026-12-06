@@ -16,3 +16,7 @@
 2026-12-06 08:25:05,468 finpred.run_daily INFO 開始：Phase 2，t = 2026-12-06，--sync（執行代號 0a153374）
 2026-12-06 08:25:05,835 finpred.run_daily INFO 2026-12-06 不在網站的交易日清單，休市：不爬、不上傳，結束
 2026-12-06 08:25:05,836 finpred.run_daily INFO 結束：closed
+2026-12-06 16:11:05,848 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-06，--sync（執行代號 46690da2）
+2026-12-06 16:11:05,849 finpred.run_daily WARNING git pull 第 3 次才成功
+2026-12-06 16:11:06,482 finpred.run_daily INFO 2026-12-06 不在網站的交易日清單：不打分
+2026-12-06 16:11:06,484 finpred.run_daily INFO 結束：closed

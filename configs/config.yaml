@@ -274,7 +274,7 @@ daily_model:                     # run_daily.py 每天交件用哪個模型（�
     stop_rule: {days: 5, diff: -0.0067}   # 影子跑前 5 個交易日累計 n1 − c2v2d 少於這個數就停（使用者 2026-11-23），傍晚打分的 log 會寫
   tsfm:                          # TSFM 影子跑（使用者 2026-12-04，src/models/m8_tsfm_rp43.py）：rp-43f 的大型時序模型三欄，只記不交。
                                  # 不在 MODEL_KINDS，不能填在 kind、fallback、shadow。run_daily.py 收尾時用子程序跑（src/pipeline/tsfm_shadow.py），失敗只記 WARNING
-    enabled: false               # false 就完全不叫，傍晚也不打分。打開的步驟見 deploy/tsfm_setup.md
+    enabled: true                # false 就完全不叫，傍晚也不打分。打開的步驟見 deploy/tsfm_setup.md
     python: .venv-tsfm/bin/python   # TSFM 自己的環境（requirements-tsfm.txt：torch CPU 版等），正式的 .venv 不裝 torch
     stage_dir: .cache/tsfm/stage # 權重（hf_home）、程式 clone、Kaggle 輸入；跑的時候只讀，Git 不追蹤
     cache_dir: .cache/tsfm       # 證交所、櫃買回應的重播快取（http/）、每次的暫存（work/，跑完就刪）、last_error.txt

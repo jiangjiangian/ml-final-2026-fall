@@ -28,3 +28,15 @@
 2026-12-08 07:21:08,901 finpred.run_daily INFO 模型 c2：大盤方向 p = 0.471，傾斜 -0.117，和 rank_ensemble 換了 0 組，狀態缺 0 個，重訓日 2026-12-01
 2026-12-08 07:21:08,904 finpred.run_daily INFO 寫好 data/submission/submission_2026-12-08.csv：50 檔 × 1 天，模型 c2，猜漲 0.500
 2026-12-08 07:21:08,909 finpred.run_daily INFO 另存 data/submission/scores_2026-12-08.csv（每檔的分數，只給研究用）
+2026-12-08 07:21:19,262 finpred.run_daily INFO 上傳送出，網站回 200
+2026-12-08 07:21:19,494 finpred.run_daily INFO 核對完成：網站上的版本 deab6f3e-7649-433a-8d69-84b22dabe897 和送出的逐格一樣（上傳時間 2026-12-07T23:21:19.251Z，分數 None）
+2026-12-08 07:21:19,497 finpred.run_daily INFO 交件紀錄 data/submission/complete_2026-12-08.json：資料完整
+2026-12-08 07:22:05,092 finpred.run_daily INFO 影子跑寫好 data/submission/shadow_2026-12-08.csv：猜漲的檔數 c2v2d 25、c2 25、rank_ensemble 25、persist 25、online_lr 8、overnight_up 25、rank_inst 25；和 c2v2d 猜得不同的檔數 c2 6、rank_ensemble 6、persist 26、online_lr 23、overnight_up 6、rank_inst 10（不上傳）
+2026-12-08 07:22:05,093 finpred.run_daily INFO 影子跑 完成（46 秒）
+2026-12-08 07:22:17,692 finpred.run_daily INFO 影子跑 2026-12-07 的官方分數：c2v2d -0.00137、c2 +0.00149、rank_ensemble +0.00501、persist +0.00734、online_lr -0.01968、overnight_up -0.02314、rank_inst +0.00564、n1 -0.00178、js_n1 -0.01119（答案來自 features；每天的分數在 data/submission/shadow_scores.csv）
+2026-12-08 07:22:17,701 finpred.run_daily INFO n1 影子跑前 5 天（2026-11-24～2026-12-01）累計 n1 − c2v2d = +0.01367，停止線 -0.0067：沒有低於停止線；到 2026-12-07 共 9 天累計 +0.01763
+2026-12-08 07:22:17,709 finpred.run_daily INFO 結束：done
+2026-12-08 07:22:34,186 finpred.merge_raw INFO 合併表：個股 168867 列、市場 1808 列；寫了 3 個檔 ['stock/2026-12.csv.gz', 'market.csv.gz', 'manifest.json']
+2026-12-08 07:22:34,187 finpred.run_daily INFO 合併原始資料 完成（16 秒）
+2026-12-08 07:22:34,229 finpred.run_daily INFO n1：可以跑的時間只有 0 秒（到下一個排程時段 07:25，扣掉留給 commit、push 的 210 秒），不到 30 秒，這次不算
+2026-12-08 07:22:34,271 finpred.run_daily INFO TSFM：這次的結果是 done，不是 already_submitted，下一個時段再算

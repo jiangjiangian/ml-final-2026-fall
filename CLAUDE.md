@@ -8,7 +8,7 @@
 
 - 主程式：排程跑 `run_daily.py`（`run_daily_test.py` 只轉過去）。每天的流程照順序在 `src/pipeline/step1_crawler.py`～`step5_merge_raw.py`（加 `step6_evening_score.py`、`site_api.py`、`utils.py`），模型在 `src/models/m1_online_lr.py`～`m6_rank_inst.py`，`models/` 只放訓練好的模型檔。
 - 每天交的模型：`configs/config.yaml` 的 `daily_model.kind` 是 `c2`（`src/models/m4_c2_tilt.py`，使用者 2026-12-08 決定；11-16～12-07 是 `c2v2d`，它留在影子跑），`fallback` 是 `[rank_ensemble, persist, online_lr]`，算不出來時照順序換。換模型改 `kind` 和 `fallback` 兩行（`memory/reference/05-daily-model.md`）。
-- 影子跑：`daily_model.shadow` 的模型交件後都算一遍，存 `data/submission/shadow_<t>.csv`，不上傳。
+- 影子跑：`daily_model.shadow` 的模型交件後都算一遍，存 `data/submission/shadow_<t>.csv`，不上傳。 TSFM 影子跑（`daily_model.tsfm`，使用者 2026-12-04，2026-12-08 起開著、到 12-24）：交件後的時段用 `.venv-tsfm` 的子程序算大模型三欄，存 `data/submission/tsfm/`，只記不交；步驟、要看的 log、怎麼停在 `deploy/tsfm_setup.md`。
 - 排程：只有學校的 oop.cs.nccu.edu.tw。台北 07:10、07:25、07:40、07:55、08:05 交件，08:25 只補日韓當天的開盤，16:10、20:00 傍晚打分（`run_daily.py --sync --evening`，不上傳）。使用者 Mac 的備援沒有裝。
 - 上傳：`submit.enabled` 是 true，`submit.phase` 決定交 Phase 1 還是 2。排程交的那份資料不完整時，之後的時段補齊後預測變了就重交，一天最多多交一次。`submit.require_push_before_post: false`，裝第二台排程前改回 true。2026-11-16 起請組員別再先手動交。
 - 資料：特徵表 110 欄、模型欄 55 欄（2026-11-12 的數字）。長表裡給組員研究的欄都不進 `model_columns`。`data/merged/` 是給組員的原始資料合併表，不碰 `data/processed/`。

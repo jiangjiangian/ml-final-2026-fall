@@ -4579,6 +4579,7 @@ RP 41 的主要欄和 RP 43 的欄在這 294 天可以直接比（c2v2d 兩邊�
 
 1. 2026-12-05 09:00 之後：看 07:10 那次 pull 之後的 log 沒有錯誤，在排程資料夾跑 `--verify-stage`，通過就推開關（只改 `enabled` 一行）。
    - 2026-12-07 補記：12-05 09:13 的 session 排程沒觸發，12-07 07:42 才進來。08:48 `ssh nccuoop` 連不上（`banner exchange: … Operation timed out`，推測 VPN 沒連），所以 `--verify-stage` 沒做、開關沒推。從分支看：`37b0a73` 之後排程照常 commit，12-05～12-07 的 `run_<t>.log` 沒有 Traceback 或 ImportError、沒有 TSFM 的句子，12-07 07:20 照常上傳 `c2v2d`。12-07 的影子跑由 Kaggle 算（`230892d`，07:43 起跑，開盤前；猜漲 25、27、25 檔）。VPN 連上後照這一步做，oop 的第一份順延到推開關後的下一個交易日 07:25。
+   - 2026-12-08 補記：使用者重連 VPN 後（02:16）檢查排程資料夾：停在 `495d794`（含 `37b0a73`）、`git status` 是空的、`cron.log` 和 12-05～12-07 的 `run_<t>.log` 沒有 Traceback 或 TSFM 的句子；用它自己的程式跑 `--verify-stage` 回傳 0、`problems` 空的。開關 `f24450f`（02:17 推，只改 `enabled` 一行）。同一晚每天交的模型也換成 `c2`（`d4cf3fe`，見「12-06 的檢討和換成 `c2`」）。oop 的第一份預計 12-08 07:25。
 2. 2026-12-07（一）07:25 那次是第一份，照 `deploy/tsfm_setup.md` 第 7 節看。Mac 的 Kaggle 工作那天起比對 5 個交易日後停。
 3. 5 個交易日都對之後刪 oop 的 `~/tsfm-bench`（先跑 `--verify-stage`）和 `~/tsfm-test`。
 

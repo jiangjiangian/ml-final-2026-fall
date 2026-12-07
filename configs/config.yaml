@@ -252,9 +252,9 @@ online_lr:                       # 組員的方法（notebooks/teammate/02_featu
   clip_z: 5                      # 標準化後截在 ±5
   threshold: 0.5                 # 機率 > 這個猜 1
 
-daily_model:                     # run_daily.py 每天交件用哪個模型（使用者 2026-11-12 早上換成 persist，晚上換成 rank_ensemble；2026-11-15 換成 c2v2d）
-  kind: c2v2d                    # c2v2d、c2 = 排名集成再依大盤方向換高低 β（src/models/m4_c2_tilt.py）；rank_ensemble = 排名集成（src/models/m3_rank_ensemble.py）；persist = 持續性規則（src/models/m2_persist_rule.py）；online_lr = 組員的邏輯迴歸。換模型改 kind 和下面的 fallback 兩行
-  fallback: [c2, rank_ensemble, persist, online_lr] # kind 算不出來時照順序改用這些，當天照樣交件；填一個名字也可以；none 是停下不交
+daily_model:                     # run_daily.py 每天交件用哪個模型（使用者 2026-11-12 早上換成 persist，晚上換成 rank_ensemble；2026-11-15 換成 c2v2d；2026-12-08 換成 c2）
+  kind: c2                       # c2v2d、c2 = 排名集成再依大盤方向換高低 β（src/models/m4_c2_tilt.py）；rank_ensemble = 排名集成（src/models/m3_rank_ensemble.py）；persist = 持續性規則（src/models/m2_persist_rule.py）；online_lr = 組員的邏輯迴歸。換模型改 kind 和下面的 fallback 兩行
+  fallback: [rank_ensemble, persist, online_lr] # kind 算不出來時照順序改用這些，當天照樣交件；填一個名字也可以；none 是停下不交
   shadow: [c2v2d, c2, rank_ensemble, persist, online_lr, overnight_up, rank_inst] # 影子跑（使用者 2026-11-16）：交件後這些模型都預測 t，存 data/submission/shadow_<t>.csv，不上傳；組員先交的日子也做。[] 是不做
   n1:                            # N1 影子跑（使用者 2026-11-23，src/models/m7_n1_js_online.py）：c2v2d 的排名集成加 JS_ONLINE 當第四成員，只記不交。
                                  # 不在 MODEL_KINDS，不能填在 kind、fallback、shadow。run_daily.py 收尾時用子程序跑，失敗只記 WARNING

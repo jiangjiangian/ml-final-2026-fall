@@ -141,7 +141,7 @@ python -m src.pipeline.step5_merge_raw            # 5. data/raw/ → data/merged
 
 ### 2026-11-15 晚上換成 C2v2d
 
-使用者 2026-11-15 晚上在 MT session 直接決定（原本選「影子跑」，同一晚改掉）：`daily_model.kind: c2v2d`、`fallback: [c2, rank_ensemble, persist, online_lr]`，11-16 07:10 起生效；12-06 看情況再決定要不要改成 `c2`。
+使用者 2026-11-15 晚上在 MT session 直接決定（原本選「影子跑」，同一晚改掉）：`daily_model.kind: c2v2d`、`fallback: [c2, rank_ensemble, persist, online_lr]`，11-16 07:10 起生效；12-06 看情況再決定要不要改成 `c2`。 2026-12-08 使用者決定改成 `c2`：`kind: c2`、`fallback: [rank_ensemble, persist, online_lr]`，12-08 07:10 起生效。
 
 - 模型：`src/c2_tilt.py`（commit `748db97`），`rank_ensemble` 的三個模型再依方向模型的 p 換高低 β。說明和回測在 `memory/reference/05-daily-model.md`。
 - 驗證：Kaggle `c2-tilt-production-code-check` version 2 full（用 `748db97` clone repo）。p 和 notebook 44 差 1.5e-12（1,155 天），11 月係數和組員一樣，24 個測試過，重放 10-12～11-13 每天 25 檔猜漲，11-13 原版和實際交的 100% 一樣。事先寫的「p 和組員一樣」那條沒過：11-11 是油、金的收盤 07:10 後被修正，11-12 是組員的長表檔沒更新，兩個原因都查過；換的組數和分數的差來自組員的原版排名和正式的不同。β 的程式和 notebook 44 逐行一樣。

@@ -31,7 +31,7 @@
 | `m1_online_lr.py` | `online_lr` | 2026-11-05 | 第四個備援（11-07～11-11 交件用） |
 | `m2_persist_rule.py` | `persist` | 2026-11-12 | 第三個備援（11-12 交件用） |
 | `m3_rank_ensemble.py` | `rank_ensemble` | 2026-11-12 | 第二個備援（11-13 交件用），也是 C2 的底 |
-| `m4_c2_tilt.py` | `c2v2d`、`c2` | 2026-11-15 | 主模型 `c2v2d`，第一個備援 `c2`（11-16 起） |
+| `m4_c2_tilt.py` | `c2v2d`、`c2` | 2026-11-15 | 主模型 `c2`（2026-12-08 起；11-16～12-07 是 `c2v2d`，它留在影子跑） |
 | `m5_overnight_up.py` | `overnight_up` | 2026-11-20 | 只影子跑、不交件：前一晚美股大跌就全猜漲，其他日子照排名集成 |
 | `m6_rank_inst.py` | `rank_inst` | 2026-11-20 | 只影子跑、不交件：排名集成的 41 欄加法人買賣超 23 欄；早上法人資料沒到就傍晚補算 |
 | `m7_n1_js_online.py` | 沒有（不在 `MODEL_KINDS`） | 2026-11-23 | N1 影子跑：Kaggle 訓練好的 JS_ONLINE 每天更新一步，加進 c2v2d 的排名集成；在 `.venv-n1` 用子程序跑，只記不交 |
@@ -180,7 +180,7 @@ ml-final-2026-fall/            （分支 claude/stock-market-challenger）
 │   │   ├── m1_online_lr.py         組員的邏輯迴歸（2026-11-05）
 │   │   ├── m2_persist_rule.py      持續性規則（2026-11-12）
 │   │   ├── m3_rank_ensemble.py     排名集成（2026-11-12）
-│   │   ├── m4_c2_tilt.py           C2、C2v2d：排名集成加大盤方向的傾斜（2026-11-15，現在用 c2v2d）
+│   │   ├── m4_c2_tilt.py           C2、C2v2d：排名集成加大盤方向的傾斜（2026-11-15，2026-12-08 起用 c2）
 │   │   ├── m5_overnight_up.py      隔夜大跌全猜漲（2026-11-20，只影子跑，不能交件）
 │   │   ├── m6_rank_inst.py         法人組排名集成（2026-11-20，只影子跑，不能交件）
 │   │   ├── m7_n1_js_online.py      N1 影子跑：JS_ONLINE 每天更新、加進 c2v2d（2026-11-23，.venv-n1 的子程序，只記不交）

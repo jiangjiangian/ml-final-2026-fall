@@ -1,6 +1,6 @@
 # 每天交件的模型
 
-`configs/config.yaml` 的 `daily_model` 選模型（名字和檔案的對照在 `src/models/__init__.py`，選和換備援的程式在 `src/pipeline/step3_train_predict.py`）：`kind` 是主模型，`fallback` 是它算不出來時照順序改用的備援。改完 push，oop 下一次執行就生效。2026-11-12 早上起用 `persist`；同一天晚上使用者決定換成 `rank_ensemble`。2026-11-15 晚上使用者決定換成 `c2v2d`，備援是 `[c2, rank_ensemble, persist, online_lr]`，11-16 07:10 起生效；12-06 再看要不要改成 `c2`。決定的經過和驗證在 `memory/context/02-pipeline.md` 的「每天交件的模型」。
+`configs/config.yaml` 的 `daily_model` 選模型（名字和檔案的對照在 `src/models/__init__.py`，選和換備援的程式在 `src/pipeline/step3_train_predict.py`）：`kind` 是主模型，`fallback` 是它算不出來時照順序改用的備援。改完 push，oop 下一次執行就生效。2026-11-12 早上起用 `persist`；同一天晚上使用者決定換成 `rank_ensemble`。2026-11-15 晚上使用者決定換成 `c2v2d`，備援是 `[c2, rank_ensemble, persist, online_lr]`，11-16 07:10 起生效；12-06 再看要不要改成 `c2`。決定的經過和驗證在 `memory/context/02-pipeline.md` 的「每天交件的模型」。 2026-12-08 使用者決定換成 `c2`，備援是 `[rank_ensemble, persist, online_lr]`，`c2v2d` 留在影子跑（組員 11-15 提議「12/6 之後改用 c2 再看狀況」；數字在 `memory/projects/22-ml-research-pipeline.md` 的「12-06 的檢討和換成 c2」）。
 
 ## c2v2d：排名集成加上大盤方向的傾斜（現在用的）
 
@@ -38,7 +38,7 @@
 
 排程交好之後，`data/submission/complete_<t>.json` 記下那份用的資料完不完整。不完整有兩種：
 
-- 用了備援：模型不是 `daily_model.kind`（現在是 `c2v2d`）。
+- 用了備援：模型不是 `daily_model.kind`（現在是 `c2`）。
 - 方向模型的狀態有缺：預測表的 `missing_states` 大於 0。yfinance、期交所的序列沒抓到時會這樣，缺的狀態補成訓練期的平均。
 
 不進模型的序列（CNN、VIXTWN、證交所、`stoxx50e`、`kospi` 等）沒抓到，預測不會變，不算不完整。檔案的欄：`model`、`missing_states`、`complete`、`reasons`（不完整的原因）、`site_id`（網站上那份的 id）、`redo`（重做了幾次）等。

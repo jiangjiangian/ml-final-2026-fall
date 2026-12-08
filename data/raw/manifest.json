@@ -34,8 +34,8 @@
     "fallback_from": [
       "140.112.31.182:8444：/login：連線失敗（ConnectionError）"
     ],
-    "zip_sha256": "c278fa253d92447a012d26d571baa1b3d8954786279d753636fd3c5d7c798e35",
-    "files_sha256": "308759ef77ee2eec41ccb48d260924dc9c9fa388318132296ad205107d8855ae",
+    "zip_sha256": "c825c1ffab5a67efb7fad8c1d59f86fab8dd7cd496e293d8ebe15d8eca007de0",
+    "files_sha256": "9b7cbedf3ca3209985d3bd8749e16727ce77a1f99ea62a216098e6ecae453f95",
     "date_max": "2026-12-08",
     "has_t_row": true,
     "prev_day": "2026-12-07",
@@ -44,7 +44,7 @@
     "prev_day_missing_stocks": [],
     "evening_refresh": {
       "t": "2026-12-08",
-      "time": "2026-12-08 16:10",
+      "time": "2026-12-08 20:01",
       "source": "fin-pred-daily.jiangxuehaokeai.chatgpt.site/data.zip"
     }
   },

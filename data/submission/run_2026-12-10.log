@@ -1,0 +1,4 @@
+2026-12-10 07:10:04,133 finpred.run_daily ERROR 停下：StopRun: git pull、fetch 都失敗，不像是連不上網路：Unable to negotiate with 20.27.177.113 port 22: no matching host key type found. Their offer: ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512,rsa-sha2-256 fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exi
+2026-12-10 07:10:04,134 finpred.run_daily INFO 結束：failed
+2026-12-10 07:10:04,547 finpred.merge_raw INFO 合併表：來源沒變，不重算
+2026-12-10 07:10:04,547 finpred.run_daily INFO 合併原始資料 完成（0 秒）

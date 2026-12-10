@@ -1,0 +1,624 @@
+{
+ "mode": "live",
+ "t": "2026-12-11",
+ "i": "2026-12-10",
+ "repo_sha": "9bc3bfd862db50ab24ba7ea7befdd582e61a81c7",
+ "official_path": "cpu",
+ "us_last_date": {
+  "^SOX": "2026-12-10",
+  "^IXIC": "2026-12-10",
+  "^GSPC": "2026-12-10",
+  "TSM": "2026-12-10",
+  "^VIX": "2026-12-10"
+ },
+ "us_overlap_check": {
+  "^SOX": {
+   "rows": 5,
+   "fetched_rows": 12,
+   "max_rel_diff": 0.0
+  },
+  "^IXIC": {
+   "rows": 5,
+   "fetched_rows": 12,
+   "max_rel_diff": 0.0
+  },
+  "^GSPC": {
+   "rows": 5,
+   "fetched_rows": 12,
+   "max_rel_diff": 0.0
+  },
+  "TSM": {
+   "rows": 5,
+   "fetched_rows": 12,
+   "max_rel_diff": 0.0
+  },
+  "^VIX": {
+   "rows": 6,
+   "fetched_rows": 13,
+   "max_rel_diff": 0.0
+  }
+ },
+ "fetched_days": [
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10"
+ ],
+ "holidays_skipped": [],
+ "day_counts": {
+  "2026-12-02": {
+   "twse": 1088,
+   "tpex": 898,
+   "inst": 1851,
+   "margin": 1869
+  },
+  "2026-12-03": {
+   "twse": 1087,
+   "tpex": 898,
+   "inst": 1827,
+   "margin": 1869
+  },
+  "2026-12-04": {
+   "twse": 1087,
+   "tpex": 898,
+   "inst": 1833,
+   "margin": 1869
+  },
+  "2026-12-07": {
+   "twse": 1087,
+   "tpex": 898,
+   "inst": 1816,
+   "margin": 1869
+  },
+  "2026-12-08": {
+   "twse": 1087,
+   "tpex": 898,
+   "inst": 1828,
+   "margin": 1870
+  },
+  "2026-12-09": {
+   "twse": 1087,
+   "tpex": 898,
+   "inst": 1809,
+   "margin": 1870
+  },
+  "2026-12-10": {
+   "twse": 1085,
+   "tpex": 898,
+   "inst": 1812,
+   "margin": 1870
+  }
+ },
+ "c2_inputs": {
+  "source": "https://raw.githubusercontent.com/jiangjiangian/ml-final-2026-fall/9bc3bfd862db50ab24ba7ea7befdd582e61a81c7/data/submission/shadow_2026-12-11.csv",
+  "error": null,
+  "c2v2d_blank_day": false,
+  "missing_columns": [],
+  "p_up_source": "p_up_c2v2d",
+  "file_stocks_equal_top50": true,
+  "rows": 50,
+  "o_sig": -2.0215329659808767,
+  "p_up": 0.7351538486978068,
+  "stocks_with_c2": 50
+ },
+ "m_cov_t": 0.0007427035441641034,
+ "target_not_in_universe": [],
+ "flags": [],
+ "files": {
+  "dec_bundle/manifest.json": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/manifest.json",
+   "bytes": 29085,
+   "sha256": "fc9091a77ec932727d384b8eccc7ca0bc29afd3f12b3dc48621ba27dd9442351"
+  },
+  "dec_bundle/g_oof.json": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/g_oof.json",
+   "bytes": 295,
+   "sha256": "bdc636a376fa325c27b8f730ba6fdb1d2aa52a0a654585e28bbd4d4481cf9d5a"
+  },
+  "dec_bundle/heads/A1_r_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A1_r_F20261201.pt",
+   "bytes": 1369597,
+   "sha256": "4c5a80fcc128f93c0e505d9078eca38235e5d42311dbd7414a1298d539c3fc28"
+  },
+  "dec_bundle/heads/A1_z_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A1_z_F20261201.pt",
+   "bytes": 1363453,
+   "sha256": "72b943848d6b10d495b1da539be7459b51f76da8dab345cb947869fb8a7b4bcb"
+  },
+  "dec_bundle/heads/A2b_r_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A2b_r_F20261201.pt",
+   "bytes": 3466767,
+   "sha256": "a542a4cdd8f3612bcb70a631619dfbf3b1e83e555ab18ba9835ae01483450e45"
+  },
+  "dec_bundle/heads/A2b_z_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A2b_z_F20261201.pt",
+   "bytes": 3460623,
+   "sha256": "c64ab37f2190a004fb2be1e5f383e19ad8fb0f7e7ee936468c58a0c77abf429f"
+  },
+  "dec_bundle/heads/A3_r_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A3_r_F20261201.pt",
+   "bytes": 974333,
+   "sha256": "f7156f3a81a4b74f7f4b34507e9a7b2fdf2666cdd553339d38cee4e6423b5f7c"
+  },
+  "dec_bundle/heads/A3_z_F20261201.pt": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/heads/A3_z_F20261201.pt",
+   "bytes": 968189,
+   "sha256": "b87381f136daa55a8b40e932a1393bc4025eda969a1bd848877d9104924d001c"
+  },
+  "dec_bundle/m_cov_coef.json": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/m_cov_coef.json",
+   "bytes": 1158,
+   "sha256": "9f693f515181cee7170e40178fd39623065e7a1ee112815a20db54a7947837ab"
+  },
+  "dec_bundle/posterior_F20261201.json": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/posterior_F20261201.json",
+   "bytes": 4151,
+   "sha256": "751f5683f32f2658355c8e874039751cd67dfff9899ea890643c2a2c2d6e08cd"
+  },
+  "dec_bundle/ref_preds_20261201.parquet": {
+   "path": "notebooks/modelnovice/rp-43e-save-december-heads/rp43e/dec_bundle/ref_preds_20261201.parquet",
+   "bytes": 9819,
+   "sha256": "5881c67fc0f4311486159ea8eed3d494d933085c0ce47be2f992a8d33f8f56a7"
+  },
+  "rp43a/manifest.json": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/manifest.json",
+   "bytes": 2315,
+   "sha256": "25c5e3a94778052162433eccf4ad09394b0eeec5e21187cdd79d174c0904ceeb"
+  },
+  "rp43a/twfm_data/panel.parquet": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/panel.parquet",
+   "bytes": 192686281,
+   "sha256": "e5049b03377e5f9fed33a7264cabefc5d3ab8ff0b2c0d528aad1b1e47126d258"
+  },
+  "rp43a/twfm_data/inst_daily.parquet": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/inst_daily.parquet",
+   "bytes": 26181464,
+   "sha256": "dd4b4221e8c46b72a4db4621a504298a833b171501cf6060f23af44cba60ba5d"
+  },
+  "rp43a/twfm_data/margin_daily.parquet": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/margin_daily.parquet",
+   "bytes": 13578502,
+   "sha256": "8bbcc6cba0436727698b620ce4a7f907aaeacf7dcd48c3e776b1180cca795057"
+  },
+  "rp43a/twfm_data/us_daily.parquet": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/us_daily.parquet",
+   "bytes": 162163,
+   "sha256": "478b27becc59cbb88eef7d97099bd6ef5596595a7b5cad41bbdb93e8adc6cbe7"
+  },
+  "rp43a/twfm_data/calendar.csv": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/twfm_data/calendar.csv",
+   "bytes": 66390,
+   "sha256": "04d490312f52e0af34d5342f3eb9ab11bd094b79d1580bbf6fc5ad8cb3432785"
+  },
+  "rp43a/us_daily_ext.parquet": {
+   "path": "notebooks/modelnovice/rp-43a-extend-data-through-2026-11-30/rp43a/us_daily_ext.parquet",
+   "bytes": 178609,
+   "sha256": "247904c7834237d04dd31fcde771334fe7847f2f533351a8467a29fe8ca46f25"
+  },
+  "rp43b/manifest.json": {
+   "path": "notebooks/modelnovice/rp-43b-extend-frozen-tsfm-cache/rp43b/manifest.json",
+   "bytes": 1279,
+   "sha256": "cbede44066628b94ff00e114d5156d71c8f8ee7e7205b9332835225b54e55aef"
+  },
+  "github/shadow_csv": {
+   "path": "<work>/working/rp43f/inputs/shadow_2026-12-11.csv",
+   "bytes": 11713,
+   "sha256": "d3ede70d97e129c2dea65d22233286f5eb3019ee7b2234e7b2a1457a79de5435"
+  }
+ },
+ "fetches": [
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261202&type=ALLBUT0999&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 250234,
+   "sha256": "2353ea602a6ed3dcdb58a8e857f2202c1a69e71f2eeff9908b1b3dcc25cb9595"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/12/02&type=EW&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 146822,
+   "sha256": "efcb468d95e0ea77b8d2bffaf4fdb580599f4d18778505e1a8327ef4f37976d3"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/fund/T86?response=json&date=20261202&selectType=ALLBUT0999",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 197472,
+   "sha256": "cbaf6d4904698921423ee5c2994c59367d82538ad3892f78aebc6eaae6381fa9"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=2026/12/02&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 144784,
+   "sha256": "0031931afde263ef4aa1e54a6c931beca3defb5e8fbb296de24cb0926a4ce257"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261202&selectType=ALL",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 130132,
+   "sha256": "10ad7514730a596e21d5fedc0987f2c02079b12c69f0e88ccdb81e9b8efe77d1"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/margin/balance?date=2026/12/02&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 107523,
+   "sha256": "8932a19e8023b4ad1487bd4b6f73625a0f45279b841b2d326e3b344859dbbb47"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261203&type=ALLBUT0999&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 247289,
+   "sha256": "e85d45630c0aaf181943b91a8048fcf58c5c0babfce346b34fa8b1d5d43bb9e4"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/12/03&type=EW&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 146701,
+   "sha256": "deebdb8afbd24e3b797fd1435902921aa29b6d578ca1008c633de6062dc3b6d5"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/fund/T86?response=json&date=20261203&selectType=ALLBUT0999",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 194310,
+   "sha256": "399c3d019e943916706c7218f66b96135f85b4136bb5c4e3263cf6b8cd7f0448"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=2026/12/03&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 140236,
+   "sha256": "b6f4bda580f9c967689956d699d40101fd82dd09f7b0986012a05fff07eb4b47"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261203&selectType=ALL",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 130063,
+   "sha256": "f468f6ad90f731fea7d1af3803e8b1dddaf8a2eb92cb7da118e4a65a97db878c"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/margin/balance?date=2026/12/03&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 107471,
+   "sha256": "1f60ebb4d6db0764a0f69e1ec2bdb2472801fb0f7fecd69654ca9a3a5ce99cd1"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261204&type=ALLBUT0999&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 249403,
+   "sha256": "d58e77c71276f689d02c83ea6e315cc61a03818e971f90cd901e7dbe71de1e6d"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/12/04&type=EW&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 146696,
+   "sha256": "4ef8c94a9e97025e7aa94cdaf1cd67993418856f835def8410607de891d021cf"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/fund/T86?response=json&date=20261204&selectType=ALLBUT0999",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 194853,
+   "sha256": "7064243eac4d18945bd03726954b261aa3ca7bb0c454d195acc4d102694b2edb"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=2026/12/04&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 142931,
+   "sha256": "bc34a152e2fdb099fc7ab2454065312a3ea2fa655127391f4921173cc13d493c"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261204&selectType=ALL",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 130024,
+   "sha256": "7d0b883e0655b2cae5c76c6f0a7852a3527efd8d22490794bb1f5638955b88b7"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/margin/balance?date=2026/12/04&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 107470,
+   "sha256": "40b3b00c78971a14057153f4e4b329bed9abadaf440a86f747aa8673706becc1"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261207&type=ALLBUT0999&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 250701,
+   "sha256": "9beb85f7397180714d14e52bedbac7fd19cc44e26044aeeeaff79f84ac33a23f"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/12/07&type=EW&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 146366,
+   "sha256": "3c7dfa706224ee76ff363aa2e3413d11b10866131323eaeeded97a439eeef77f"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/fund/T86?response=json&date=20261207&selectType=ALLBUT0999",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 195676,
+   "sha256": "c0e8e3c025de5a52b9391acaf804d819ad1c7cf7af70f12946b81e9f6fb0dde9"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=2026/12/07&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 141151,
+   "sha256": "a08694791c85890404cbc4bf7ead286500f9ac34b6a81792d7b2323a60632d97"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261207&selectType=ALL",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 129810,
+   "sha256": "a8a584af2e4d1f218d065eb1060a8964859a6227fd9f6fa0227ed4b712d93693"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/margin/balance?date=2026/12/07&response=json",
+   "utc": "2026-12-10T23:25:16Z",
+   "bytes": 107356,
+   "sha256": "0552ec1f7448f0b905a9acae5e1ccddc399dead8af5a4fee07f19a52e2a90465"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261208&type=ALLBUT0999&response=json",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 246498,
+   "sha256": "eff2ee56d213c4557b8c39c84af4beef5719da68a78282fe66dd2ba2398f45cb"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/12/08&type=EW&response=json",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 146325,
+   "sha256": "216b9671c83ed812e288bad9f6a8e139bc1b473686b66e6edb5702743e5005c1"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/fund/T86?response=json&date=20261208&selectType=ALLBUT0999",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 193146,
+   "sha256": "7d7ee33815dda8b5c5ce5c37abbd3327fb27f2571fe93480766f7603ebd8f723"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=2026/12/08&response=json",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 140159,
+   "sha256": "ddf211d29c6a532e2da17202108479abf17b8ce9c4106365225c3869d7f3fe37"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261208&selectType=ALL",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 129828,
+   "sha256": "72a26ede580ccd9d2a8cdd5b3a92beae29ea0ce0e45d11f61101e9600db8f312"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/margin/balance?date=2026/12/08&response=json",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 107358,
+   "sha256": "5640f8a172edcfcfab4f9c7ee4ed3d239089f1ac62e2be2608f2520566b23687"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261209&type=ALLBUT0999&response=json",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 248403,
+   "sha256": "eb63b482fa0169041881a9f62edf5e57d569c6fd41711ceb9cc60feddf0abde2"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/12/09&type=EW&response=json",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 146092,
+   "sha256": "9c529ae3275c69f690b81b0ddbff16387e9490b858a56d74c22d8ef9567149aa"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/fund/T86?response=json&date=20261209&selectType=ALLBUT0999",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 195571,
+   "sha256": "50cca6f5cef3e93811842d1472456409703c956badb0907eef54c2d8a7ea8f9b"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=2026/12/09&response=json",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 137560,
+   "sha256": "80dbac809d230e958fe4cdb8b224b771021c2a141d068db8a39c16123a94f356"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261209&selectType=ALL",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 130047,
+   "sha256": "3782c08f4868fd2cd2900f706ff44219bed5a66c6525d04a5465f04e7c782575"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/margin/balance?date=2026/12/09&response=json",
+   "utc": "2026-12-10T23:25:17Z",
+   "bytes": 107347,
+   "sha256": "e4123cea6ba186ceb7567e7d34b588a62a315ae31def9c78d3199308f8ff6775"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261210&type=ALLBUT0999&response=json",
+   "utc": "2026-12-10T23:25:24Z",
+   "bytes": 247071,
+   "sha256": "3bb31086b5e4bbb3da632933ab4f7cc9c735c2a193cda5dc175b4ad579709749"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/otc?date=2026/12/10&type=EW&response=json",
+   "utc": "2026-12-10T23:25:30Z",
+   "bytes": 146688,
+   "sha256": "68e4e675599571d4d80c249cb50fb9d612ffc771fa2508ea57b7c546fd921c55"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/fund/T86?response=json&date=20261210&selectType=ALLBUT0999",
+   "utc": "2026-12-10T23:25:30Z",
+   "bytes": 191721,
+   "sha256": "61f51a175bd54bd71f9a3f993bb4f24fc1a53a41793cf1c21f85c9e5d65b5fde"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/insti/dailyTrade?type=Daily&sect=EW&date=2026/12/10&response=json",
+   "utc": "2026-12-10T23:25:37Z",
+   "bytes": 138429,
+   "sha256": "ff5686827ffb596cfd1a8eddc9ad5793f8a8fcc445b75aad671d915ed6b8456c"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?response=json&date=20261210&selectType=ALL",
+   "utc": "2026-12-10T23:25:37Z",
+   "bytes": 130353,
+   "sha256": "84af286196120949d0b5ec190cf4840ba00918fb63107e169365f26026c9cfbc"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/margin/balance?date=2026/12/10&response=json",
+   "utc": "2026-12-10T23:25:44Z",
+   "bytes": 107518,
+   "sha256": "3d5802f4dde25245f298979f2ec64f007ac76e0a2897f2768b82fa9dc58697e7"
+  },
+  {
+   "url": "https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20261202&endDate=20261210&response=json",
+   "utc": "2026-12-10T23:25:44Z",
+   "bytes": 5140,
+   "sha256": "3244d335b64e938e707bb2dbcbb3cddd01a552f43cdecc44aa8162c2c19a02a4"
+  },
+  {
+   "url": "https://www.tpex.org.tw/www/zh-tw/bulletin/exDailyQ?startDate=2026/12/02&endDate=2026/12/10&response=json",
+   "utc": "2026-12-10T23:25:51Z",
+   "bytes": 2604,
+   "sha256": "cf1f269d84a1be9255340b6e0952996a761ba97d4a027e461b48524aec0c06c4"
+  },
+  {
+   "url": "yfinance:^SOX",
+   "utc": "2026-12-10T23:26:07Z",
+   "rows": 12,
+   "last_close_from_meta": null
+  },
+  {
+   "url": "yfinance:^IXIC",
+   "utc": "2026-12-10T23:26:13Z",
+   "rows": 12,
+   "last_close_from_meta": null
+  },
+  {
+   "url": "yfinance:^GSPC",
+   "utc": "2026-12-10T23:26:19Z",
+   "rows": 12,
+   "last_close_from_meta": null
+  },
+  {
+   "url": "yfinance:TSM",
+   "utc": "2026-12-10T23:26:25Z",
+   "rows": 12,
+   "last_close_from_meta": null
+  },
+  {
+   "url": "yfinance:^VIX",
+   "utc": "2026-12-10T23:26:30Z",
+   "rows": 13,
+   "last_close_from_meta": null
+  },
+  {
+   "url": "yfinance:pacing",
+   "utc": "2026-12-10T23:26:30Z",
+   "requests": 12,
+   "min_gap_s": 2.057976361364126
+  },
+  {
+   "url": "https://raw.githubusercontent.com/jiangjiangian/ml-final-2026-fall/9bc3bfd862db50ab24ba7ea7befdd582e61a81c7/data/submission/shadow_2026-12-11.csv",
+   "utc": "2026-12-10T23:28:21Z",
+   "bytes": 11713,
+   "sha256": "d3ede70d97e129c2dea65d22233286f5eb3019ee7b2234e7b2a1457a79de5435"
+  }
+ ],
+ "lib_versions": {
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cpu",
+  "cuda": null,
+  "python": "3.12.16",
+  "uni2ts": "2.0.0",
+  "lightning": "2.6.6",
+  "gluonts": "0.17.0",
+  "jaxtyping": "0.3.11",
+  "granite-tsfm": "0.3.12",
+  "transformers": "5.20.2",
+  "huggingface_hub": "1.33.0",
+  "safetensors": "0.8.0",
+  "yfinance": "0.2.66"
+ },
+ "devices": {
+  "gpu": null,
+  "cpu_count": 16,
+  "torch_threads": 2,
+  "cpu_model": "Intel(R) Xeon(R) CPU E5-2620 v4 @ 2.10GHz"
+ },
+ "head_sha256": {
+  "A1_z": "72b943848d6b10d495b1da539be7459b51f76da8dab345cb947869fb8a7b4bcb",
+  "A1_r": "4c5a80fcc128f93c0e505d9078eca38235e5d42311dbd7414a1298d539c3fc28",
+  "A2b_z": "c64ab37f2190a004fb2be1e5f383e19ad8fb0f7e7ee936468c58a0c77abf429f",
+  "A2b_r": "a542a4cdd8f3612bcb70a631619dfbf3b1e83e555ab18ba9835ae01483450e45",
+  "A3_z": "b87381f136daa55a8b40e932a1393bc4025eda969a1bd848877d9104924d001c",
+  "A3_r": "f7156f3a81a4b74f7f4b34507e9a7b2fdf2666cdd553339d38cee4e6423b5f7c"
+ },
+ "param_sha256": {
+  "posterior_F20261201.json": "751f5683f32f2658355c8e874039751cd67dfff9899ea890643c2a2c2d6e08cd",
+  "g_oof.json": "bdc636a376fa325c27b8f730ba6fdb1d2aa52a0a654585e28bbd4d4481cf9d5a",
+  "m_cov_coef.json": "9f693f515181cee7170e40178fd39623065e7a1ee112815a20db54a7947837ab"
+ },
+ "g_oof": 0.5,
+ "embeddings_sha256": {
+  "cpu_A1": "dfae09242aec84e6d0986de16126b6aac018b6e9c9691dc1319c836e08a88848",
+  "cpu_A2b": "41599b4724bfb9dc8e02950e2478fd4074d9b2ed0e60859a77026fe986bcae82",
+  "cpu_A3": "a2d63e4e9c09e07df1c000846d952b647082f779eee4db6d5db1bf07aec32e14"
+ },
+ "hand_vs_posterior_wf": {
+  "TSFM_ONLY_NOM": {
+   "raw_alpha": 2.168404344971009e-19,
+   "posterior_score": 2.168404344971009e-19,
+   "m_hat": 0.0,
+   "p_comb": 0.0
+  },
+  "NOM": {
+   "raw_alpha": 2.168404344971009e-19,
+   "posterior_score": 2.168404344971009e-19,
+   "m_hat": 0.0,
+   "p_comb": 0.0
+  }
+ },
+ "k": {
+  "cpu": {
+   "TSFM_ONLY_NOM_WF_25": 25,
+   "TSFM_ONLY_POSTERIOR_NOM_WF": 41,
+   "H3_CONVICTION_K_NOM_WF": 26
+  }
+ },
+ "decision_margins": {
+  "cpu": {
+   "raw_alpha_ton_gap_25th_26th": 4.6870719045651434e-05,
+   "raw_alpha_nom_gap_at_k_H3": 0.0005140103305564712,
+   "k_H3": 26,
+   "fifty_frac": 26.242262334915832,
+   "fifty_frac_dist_to_half": 0.25773766508416784,
+   "p_comb_nom": 0.5554481337299465,
+   "p_comb_for_k_minus_1": 0.5223174011525122,
+   "p_comb_for_k_plus_1": 0.5669522034575368,
+   "p_comb_dist_to_k_step": 0.011504069727590327,
+   "min_abs_posterior_score_ton": 3.2828279310031204e-05,
+   "min_abs_posterior_score_ton_stock": "4904",
+   "m_hat_ton": 0.0016120206192294538
+  }
+ },
+ "us_fetch_start": "2026-11-24",
+ "us_days_before_t": {
+  "^SOX": 1,
+  "^IXIC": 1,
+  "^GSPC": 1,
+  "TSM": 1,
+  "^VIX": 1
+ },
+ "holiday_check": {
+  "known_closed": [
+   "2026-12-25",
+   "2027-01-01"
+  ],
+  "schedule_used": false,
+  "unexplained": []
+ },
+ "asof_cut": null,
+ "run_start_utc": "2026-12-10 23:25:11.118539+00:00",
+ "known_gaps": [
+  "A target stock with a row on i but suspended on t is embedded and ranked over 50 here; research had no sample for it and ranked over 49 (cannot be known before 09:00).",
+  "On a c2v2d TiltError day H3 uses c2_cent 0 (shadow csv has no c2 s41/beta_rank); research used production's c2 fallback.",
+  "GPU fp16 embeddings are batch dependent: research embedded many days per batch, this run embeds 50 windows."
+ ],
+ "no_label_read": "no label, no r and no exchange row dated t or later is read (panel/inst/margin/US filtered < t at load)"
+}

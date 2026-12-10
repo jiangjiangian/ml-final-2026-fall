@@ -5184,7 +5184,7 @@ RP 41 的數字在 `modelnovice/rp-41f-ensemble-oof-and-freeze` 的輸出（`val
 - 和事先寫的預期比：相關猜錯（0.72 對 0.35～0.55），所以 `R4-EW2` 沒有多；「stacking 和等權差不多、ensemble selection 不會比較好」猜對。
 - 四輪 19 個候選沒有一個贏 `RB0`。可以加的東西如果和 `RB0` 不相關、單獨有 g，合起來大約是 √(13.4² + g²)：g = 4 只多 0.6，要到 25 得再找到一個單獨 21、又不相關的訊號。靠集成方法到不了。
 
-## `RP 44g` 事先登記（2026-12-11 01:58）：第五輪，依隔夜美股換高低 β 的傾斜（conditional blending）
+## `RP 44g` 事先登記（2026-12-11 01:53）：第五輪，依隔夜美股換高低 β 的傾斜（conditional blending）
 
 在任何 `rp-44g` 的程式跑之前寫好。已經看過的是前四輪的結果。
 
@@ -5224,3 +5224,19 @@ RP 41 的數字在 `modelnovice/rp-41f-ensemble-oof-and-freeze` 的輸出（`val
 - `S3` 單獨 +2～+5。`R5-TILT` 多 +0.3～+1.0，t 大概 1 上下，過不了檢定的機率比較高。
 - `TAB+TILT` 比 `TAB` 多 +0.5～+2；還是輸 `RB0`。
 - `RB0` 的頭已經吃大盤共變數，可能已經學到一部分 δ；如果是這樣，`R5-TILT` 的增益會比 `TAB+TILT` 小。
+
+### 跑之前補的細節（2026-12-11 02:05，還沒有任何 `rp-44g` 的執行）
+
+- 標題的時間原本寫 01:58，比實際早了 5 分鐘，改成 commit `4ed793d` 的 01:53。
+- 「不傾斜的日子」原本寫 `us_stale_days` > 0，寫錯了：那一欄是 t 和美股那一場相隔的日曆天數，平常就是 1（週一是 3），照原文會每天都不傾斜。改成：t 用到的那一場美股，日期早於前一個台股交易日（前一個交易日開盤前就知道了，沒有新資訊）就不傾斜。O_t 不是有限的數或等於 0 也不傾斜。
+- `S3` 在不傾斜的日子訊號全是 0，選股會掉到「照股票代號」的規則，等於隨便選 25 檔；診斷另外照「美股跌、美股漲、不傾斜」三組報告。
+- β 的視窗核對過是 60 列（`DataConfig.beta_window`）。`beta_i` 在 `twfm` 裡已經每天轉成常態分數、缺值補 0；這裡只在評分的股票裡再取一次名次。
+- 健全檢查的門檻：有傾斜的天數至少占評分天數的 80%；`beta_i` 缺值的格子不超過 5%；傾斜日 `us_ixic_ret` 的正負號要和我從 `us_daily` 重算的一致；延遲探針的 `us_ixic_ret`、`us_stale_days` 兩欄要逐位元相同，`beta_i` 沿用第四輪的容忍（全部不超過 1e-4、第一個評估日不超過 0.02）。
+- 沒有訓練任何東西。訓練樣本還是會建，只是為了讓共變數表和延遲探針涵蓋的日期和第四輪相同。
+- 候選名稱：`R5_TILT`（登記）、`S3`、`R5_TILT_C015`、`R5_TILT_C060`、`TAB`、`TAB_TILT`、`ZONLY`、`ZONLY_TILT`、`ALL_DOWN`。`TAB_TILT` 和 `ZONLY_TILT` 另外和自己的基底配對比較。
+
+### `rp-44g` 的程式
+
+- 產生器：`notebooks/kaggle/2026-11-23_v1_research-pipeline/rp-43-tools/gen_rp44g.py`（939 行，從 `gen_rp44f.py` 用文字替換產生，模型的格子全部拿掉）。五折的 `registry.json` 相同，sha256 `29859e32ba1d3b7f3baf76e4e486cc916d9e7e1ba95fbdafe160dd66551c85ae`。
+- 每折的 kernel：`modelnovice/rp-44g-fold-<Y>`，來源是 `rp-44d` 的六個上游加 `rp-44d-fold-<Y>`、`rp-44f-fold-<Y>`。26 個程式格，每格最多 38 行。
+- 輸出：`rp44g/` 的 `daily_scores.parquet`、`picks.parquet`、`report.json`、`sanity.json`。

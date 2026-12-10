@@ -61,10 +61,12 @@
 
 ### T3r 第三輪（登記在 22 的「`RP 44e` 事先登記」，m = 6；使用者 2026-12-10 晚上問 boosting 和 simple baseline）
 
-- [~] T3r.0 `rp-44e`：頭換成 ridge、logistic、LightGBM、XGBoost、CatBoost，加均勻 blending；同樣五折，Kaggle CPU。
+- [~] T3r.0 `rp-44e`：頭換成 ridge、logistic、LightGBM、XGBoost、CatBoost，加均勻 blending；同樣五折，Kaggle CPU。程式審查過（指紋 `cd990496…`），2024 折 smoke 12 個健全檢查全過（279 秒），23:41 推正式五折，一折估 76 分鐘以內。
 - [ ] T3r.1 合併四折算 Holm 表，記進 22 和候選紀錄。
 
 ### 之後幾輪的候選（還沒登記）
+
+- [ ] 簡單基準的階梯（使用者 12-10 晚）：四折同一批日子加 `rank_ensemble`、`c2v2d` 的參考列。紀錄裡 `X_price` 有 2022～2026 的逐年分數，2020～2021 有沒有現成的逐日分數還沒查。
 
 - [ ] 月份區塊 subagging、ridge 線性成員。
 - [ ] 時間衰減的樣本權重。

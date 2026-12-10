@@ -16,7 +16,7 @@
 - 一定用大模型。要抓得到近期的分布和漂移。
 - 用 validation 挑模型，test 只觀察結果（他先說錯成「用 test 來調」，同一晚更正）。這是時間序列往前預測的題目：每一天的預測只能用那天以前的資料訓練出來的模型（walk-forward），驗證期的預測也要是樣本外。
 - 所有模型在同一個期間、同一批日子比。
-- 考慮 blending 和 bagging（林軒田課程的 aggregation），小心過度配適。
+- 考慮 blending 和 bagging（林軒田課程的 aggregation），小心過度配適。同一晚再問 boosting（XGBoost、CatBoost、GBDT、AdaBoost）和 logistic 這類簡單基準，要試更多模型做集成。
 - 和 agent 用英文，和使用者用中文；回報用表格，照 `i-have-adhd` skill 的寫法。
 
 ## 規矩
@@ -56,6 +56,11 @@
 - [~] T2r.0 `rp-44d`：五本筆記本（Y = 2020～2023 四折加 2024 對照），Kaggle CPU。
 - [ ] T2r.1 `R2-BAG3`、`R2-WIN5`、`R2-DECAY`、`R2-W50x3`、`R2-ZONLY`，加資料量的學習曲線（最近 1、3、5 年）。
 - [ ] T2r.2 合併四折算 Holm 表，記進 22 和候選紀錄。
+
+### T3r 第三輪（登記在 22 的「`RP 44e` 事先登記」，m = 6；使用者 2026-12-10 晚上問 boosting 和 simple baseline）
+
+- [~] T3r.0 `rp-44e`：頭換成 ridge、logistic、LightGBM、XGBoost、CatBoost，加均勻 blending；同樣五折，Kaggle CPU。
+- [ ] T3r.1 合併四折算 Holm 表，記進 22 和候選紀錄。
 
 ### 之後幾輪的候選（還沒登記）
 

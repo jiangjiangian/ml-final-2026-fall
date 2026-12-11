@@ -18,13 +18,13 @@
   2. 互相審：`critique/claude-on-antigravity.md`、`critique/antigravity-on-claude.md`。這一階段 Claude 才補上「這個想法以前測過沒有、結果多少」。
   3. 合成 `DESIGN.md`，兩邊談不攏的列給使用者決定。
   4. 使用者確認設計後才寫程式，實驗在 Kaggle 跑。
-- Antigravity：用命令列，不用使用者開視窗。在那個資料夾裡跑 `~/.gemini/bin/agy --print "<prompt>" --mode accept-edits --effort high --print-timeout 45m`，`agy models` 列得到可用的模型。2026-12-11 11:25 測過會回應。
+- Antigravity：用命令列，不用使用者開視窗。在那個資料夾裡跑 `~/.gemini/bin/agy --print "<prompt>" --mode accept-edits --effort high --print-timeout 45m`，`agy models` 列得到可用的模型。2026-12-11 10:56 測過會回應。
 - Claude：workflow 用 `Plan` 型 agent（不載入 `CLAUDE.md`，只讀題目）。三個起點（計分規則、開盤前的資訊、樣本和雜訊）各寫一份，各被一個 agent 審一次，再合成一份。
 
 ## 狀態
 
-- 2026-12-11 11:40：第一版題目把正式期寫成「不知道到哪天」，因為讀的是 Mac 主資料夾的舊版 `01-competition.md`（落後 origin 260 個 commit）。改正後兩邊重跑。
-- 2026-12-11 11:45：兩邊的獨立提案在跑。
+- 2026-12-11 10:58：第一版題目把正式期寫成「不知道到哪天」，因為讀的是 Mac 主資料夾的舊版 `01-competition.md`（落後 origin 260 個 commit）。改正後兩邊重跑。
+- 2026-12-11 10:59：兩邊的獨立提案在跑。
 
 ## 還沒決定
 

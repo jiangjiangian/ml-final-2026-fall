@@ -51,6 +51,7 @@
 | 時序大模型遷移學習和領域適應的研究（使用者 2026-11-28 用 `/deep-research` 交辦：微調 Kronos 這類大模型合不合理、要多少資料、input 樣式、符不符合題目、兩種 shift 怎麼處理、暴力美學的正反證據、李宏毅的遷移學習和領域適應課程、對抗式學習；關鍵數字回原文核對過，建議照已登記的 RP 40 走） | `memory/projects/24-tsfm-transfer-learning-research.md` |
 | 大模型優化 TO（使用者 2026-12-10 傍晚交辦：持續優化大模型、自己迭代，目標每天平均 25；validation 挑模型、test 只觀察、walk-forward；Kaggle RP 44 起）：先讀狀態檔的清單和候選紀錄，數字記在 22 | `memory/projects/25-tsfm-optimization-state.md` |
 | 從零重新設計 Z（使用者 2026-12-11 交辦：Claude 和 Antigravity 在空白資料夾 `/Users/ian/Desktop/ml-final-zero` 從零設計，不沿用舊模型和舊特徵；題目只放比賽規則和排行榜的數字）：要求、做法、Antigravity 命令列的用法、狀態 | `memory/projects/26-zero-redesign.md` |
+| c2 消融和權重 blending AB、同情境完整計畫 FS（使用者 2026-12-12 交辦：c2 或 c2v2d × ridge、kernel ridge、LightGBM、online_lr 的組合，加林軒田的 linear blending α、stacking、bagging、AdaBoost；FS 從特徵篩選和每個模型的重訓頻率做起，背景 workflow 做 FS01～FS05；Kaggle AB 01 起）：使用者的決定、事先登記、期間、決賽名單 | `memory/projects/27-c2-ablation-blending.md` |
 
 `README.md` 給組員看，只放四樣（使用者 2026-11-12）：流程（爬蟲 → 特徵 → 模型 → 上傳）、組員怎麼拿資料、特徵表的摘要和連結、檔案樹。其他細節寫在 `memory/reference/`，用組員看得懂的寫法，README 只放連結；特徵欄有增減或定義改了，改 `memory/reference/02-feature-table.md`。新增、搬動或刪除檔案時，改 `README.md` 的檔案樹；`memory/` 多了或少了檔案時，也改上面的表。`memory/` 裡的路徑都從 repo 根目錄算。
 

@@ -70,6 +70,14 @@
 - bagging 在簡單的順序裡和平均權重同級（它就是平均權重，只是成員換成 bagging 版）。
 - stacking 的 LightGBM 只用登記的四個參數，狀態用訓練窗標準化後的值；訓練窗不到 60 天時用平均權重（只發生在 2021 年初的暖身期）。
 
+### AB 01、AB 02 的結果（2026-12-12 17:25，P1 數字出來之前）
+
+- AB 01（Kaggle `modelnovice/ab-01-member-panel` v2，1,616 秒）：142,051 列、71 次重訓、3 個種子。面板從 2021-02-01 開始，登記寫 2021-01-04：2021 年 1 月有答案的交易日不到 250 天，第一次能重訓是 2 月。只少了權重暖身的一個月，P1 以後不受影響。
+- 核對全過：正式函式重算的預測差 ridge 2.8e-6、kernel ridge 4.4e-5、LightGBM 0，p 差 0。和 SD 01 共同的 692 天：c2 每天 Top50 分數 692 天都一樣（平均差 1e-17）；rank_ensemble 690 天一樣（平均差 −3.9e-7）；c2v2d 690 天一樣（−3.0e-6）。
+- 缺值：online_lr 0、β 0；p_c2、p_c2v2d 2.46%（2021 年 2、3 月方向模型的訓練日太少，`TiltError`），落在權重暖身期。
+- AB 02（`modelnovice/ab-02-extra-members` v2，4,027 秒）：142,051 列、71 次重訓、bagging 10 份、20 天一段。
+- log 裡的 432 次 `X does not have valid feature names` 是 LightGBM 用欄名訓練、用 numpy 預測的提醒，不影響數字。AB 03 起關掉。
+
 ### P2 和 T（AB 03 v2，名單 commit 之後）
 
 - P2 只算決賽名單。對 F0 的每天差：Hansen SPA、Romano-Wolf（stationary bootstrap 平均 block 20、10,000 次）。護欄：Other50 的差同號；2023 下半年和 2024 兩段的差都 > −1 個標準誤。

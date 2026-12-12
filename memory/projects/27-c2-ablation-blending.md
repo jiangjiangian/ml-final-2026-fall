@@ -62,6 +62,14 @@
 - 簡單的順序：成員少的先；平均 < Hedge < NNLS λ 0.5 < NNLS λ 0 < NNLS 加傾斜 < stacking；不傾斜 < 固定傾斜 < c2 < c2v2d；γ = 2 < 其他。
 - 名單和 P1 的數字寫進這份、commit，之後 AB 03 v2 才算 P2。
 
+### 實作上的釐清（2026-12-12 16:50，AB 03 的獨立審查之後、P1 數字出來之前）
+
+- F4、F8 的候選包含 E 組的正式參照（c2、c2v2d、rank_ensemble、online_lr 單獨），只排除 AdaBoost 和全部猜跌。正式參照被挑中時就是和 F0～F2 重複，照規則拿掉不補。
+- F5 的「1 個標準誤」用 F4 對正式 c2 每天差的 bootstrap 標準誤：P1 平均 ≥ F4 平均 − 這個標準誤的格子裡挑最簡單的。
+- 重複：名字相同，或 P1 的 Top50 每天分數完全一樣（例如 `A|RKL|none` 和正式 rank_ensemble）。
+- bagging 在簡單的順序裡和平均權重同級（它就是平均權重，只是成員換成 bagging 版）。
+- stacking 的 LightGBM 只用登記的四個參數，狀態用訓練窗標準化後的值；訓練窗不到 60 天時用平均權重（只發生在 2021 年初的暖身期）。
+
 ### P2 和 T（AB 03 v2，名單 commit 之後）
 
 - P2 只算決賽名單。對 F0 的每天差：Hansen SPA、Romano-Wolf（stationary bootstrap 平均 block 20、10,000 次）。護欄：Other50 的差同號；2023 下半年和 2024 兩段的差都 > −1 個標準誤。

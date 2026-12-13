@@ -95,3 +95,6 @@
 2026-12-09 20:01:05,523 finpred.run_daily ERROR git pull --rebase 失敗（第 1 次）：Unable to negotiate with 20.27.163.208 port 22: no matching host key type found. Their offer: ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512,rsa-sha2-256 fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists.
 2026-12-09 20:01:20,903 finpred.run_daily ERROR git pull --rebase 失敗（第 2 次）：Unable to negotiate with 20.27.163.208 port 22: no matching host key type found. Their offer: ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512,rsa-sha2-256 fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists.
 2026-12-09 20:01:20,903 finpred.run_daily ERROR 資料推不上去，下次執行會再推
+2026-12-13 16:16:49,424 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-09，--sync（執行代號 9c9fea59）
+2026-12-13 16:16:52,577 finpred.run_daily ERROR 停下：TransientError: /api/auth/login：HTTP 429
+2026-12-13 16:16:52,578 finpred.run_daily INFO 結束：failed

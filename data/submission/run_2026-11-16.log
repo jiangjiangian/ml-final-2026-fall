@@ -28,3 +28,8 @@
 2026-11-16 08:25:05,805 finpred.run_daily_test INFO 結束：already_submitted
 2026-11-16 08:25:06,203 finpred.merge_raw INFO 合併表：來源沒變，不重算
 2026-11-16 08:25:06,204 finpred.run_daily_test INFO 合併原始資料 完成（0 秒）
+2026-12-13 16:10:40,765 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-11-16，--sync（執行代號 e3123264）
+2026-12-13 16:10:41,200 finpred.run_daily WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-13 16:10:41,812 finpred.run_daily INFO 老師 Live 的 2026-11-16 那列填好了（100 檔），寫進 data/raw/teacher/live/
+2026-12-13 16:10:41,838 finpred.run_daily INFO 2026-11-16 傍晚打分：全猜 0 +0.04577；網站上我們 +0.01133（other，和 影子跑的哪個模型都不 一樣）；當天第 77／126 名；累計 -0.00436，第 110／126 名（全部強制繳交的 12 隊以外第 98 名）
+2026-12-13 16:10:41,840 finpred.run_daily INFO 結束：scored

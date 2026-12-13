@@ -43,8 +43,8 @@
     "prev_day_never_filled": false,
     "prev_day_missing_stocks": [],
     "evening_refresh": {
-      "t": "2026-12-04",
-      "time": "2026-12-13 16:16",
+      "t": "2026-12-09",
+      "time": "2026-12-13 16:27",
       "source": "fin-pred-daily.jiangxuehaokeai.chatgpt.site/data.zip"
     }
   },

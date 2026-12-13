@@ -39,3 +39,10 @@
 2026-12-14 07:25:06,533 finpred.merge_raw INFO 合併表：來源沒變，不重算
 2026-12-14 07:25:06,533 finpred.run_daily INFO 合併原始資料 完成（0 秒）
 2026-12-14 07:28:45,233 finpred.run_daily INFO TSFM 完成（219 秒）：bef4e717d28b0e00620fe8c738882f9c9d8dd895a1ffcb576716", "flags": [], "torch_threads": 2, "exchange": {"www.twse.com.tw": {"live": 4, "replay": 21, "min_gap_s": 6.566, "slept_s": 6.5}, "www.tpex.org.tw": {"live": 4, "replay": 21, "min_gap_s": 6.5, "slept_s": 25.781}}, "pending": 6, "shadow_served": 1}
+2026-12-14 07:40:06,248 finpred.run_daily INFO 開始：Phase 2，t = 2026-12-14，--sync（執行代號 dcaaf29e）
+2026-12-14 07:40:06,661 finpred.run_daily INFO 網站上已經有這次的提交（submission_2026-12-14.csv，2026-12-13T23:16:52.122Z 交），不上傳
+2026-12-14 07:40:06,663 finpred.run_daily INFO 2026-12-14 的資料之前已經爬過，不重爬
+2026-12-14 07:40:06,663 finpred.run_daily INFO 影子跑：data/submission/shadow_2026-12-14.csv 已經有了，不重算
+2026-12-14 07:40:06,665 finpred.run_daily INFO 結束：already_submitted
+2026-12-14 07:40:07,073 finpred.merge_raw INFO 合併表：來源沒變，不重算
+2026-12-14 07:40:07,074 finpred.run_daily INFO 合併原始資料 完成（0 秒）

@@ -1,0 +1,12 @@
+{
+ "t": "2026-12-15",
+ "run_id": "d2185535",
+ "time": "2026-12-15T07:21:14+08:00",
+ "model": "c2v2d",
+ "missing_states": 0,
+ "complete": true,
+ "reasons": [],
+ "site_id": "cbd43980-c27d-4320-8e35-c3e76b00d45f",
+ "sha256": "e1c7e00044ed071b2bbe0ad7db8afdac95efa5fc3a42a3484ba4326ae4e8e3ea",
+ "redo": 0
+}

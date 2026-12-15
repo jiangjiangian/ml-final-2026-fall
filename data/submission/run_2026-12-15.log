@@ -87,3 +87,7 @@
 2026-12-15 16:11:06,946 finpred.run_daily WARNING 老師 Live 下載失敗（140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError））：這次不打分，下一次排程再試
 2026-12-15 16:11:06,947 finpred.run_daily INFO 結束：no_answer_yet
 2026-12-15 16:11:07,052 finpred.run_daily INFO TSFM 打分：9 天，寫好 tsfm/scores.csv
+2026-12-15 20:00:05,580 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-15，--sync（執行代號 42f61038）
+2026-12-15 20:00:06,393 finpred.run_daily WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-15 20:00:06,732 finpred.run_daily WARNING 老師 Live 下載失敗（140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError））：這次不打分，下一次排程再試
+2026-12-15 20:00:06,734 finpred.run_daily INFO 結束：no_answer_yet

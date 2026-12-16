@@ -79,3 +79,8 @@
 2026-12-16 16:10:09,110 finpred.run_daily ERROR 停下：TransientError: /api/auth/login：連線失敗（ConnectionError）
 2026-12-16 16:10:09,111 finpred.run_daily INFO 結束：failed
 2026-12-16 16:10:09,222 finpred.run_daily INFO TSFM 打分：10 天，寫好 tsfm/scores.csv
+2026-12-16 20:01:06,098 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-16，--sync（執行代號 1b9b9171）
+2026-12-16 20:01:06,099 finpred.run_daily WARNING git pull 第 3 次才成功
+2026-12-16 20:01:06,853 finpred.run_daily WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-16 20:01:07,153 finpred.run_daily WARNING 老師 Live 下載失敗（140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError））：這次不打分，下一次排程再試
+2026-12-16 20:01:07,154 finpred.run_daily INFO 結束：no_answer_yet

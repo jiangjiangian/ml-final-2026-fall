@@ -75,3 +75,7 @@
 2026-12-16 08:25:25,911 finpred.run_daily INFO 特徵（補上當天開盤） 完成（14 秒）
 2026-12-16 08:25:26,284 finpred.merge_raw INFO 合併表：來源沒變，不重算
 2026-12-16 08:25:26,284 finpred.run_daily INFO 合併原始資料 完成（0 秒）
+2026-12-16 16:10:05,840 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-16，--sync（執行代號 56124cda）
+2026-12-16 16:10:09,110 finpred.run_daily ERROR 停下：TransientError: /api/auth/login：連線失敗（ConnectionError）
+2026-12-16 16:10:09,111 finpred.run_daily INFO 結束：failed
+2026-12-16 16:10:09,222 finpred.run_daily INFO TSFM 打分：10 天，寫好 tsfm/scores.csv

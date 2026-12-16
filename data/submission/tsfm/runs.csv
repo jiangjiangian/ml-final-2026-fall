@@ -10,3 +10,4 @@ t,i,run_start_utc,made_before_open,kernel_version,mode,path,repo_sha,k_fixed25,k
 2026-12-14,2026-12-11,2026-12-13T23:25:10Z,True,,live,cpu_fp32_fallback,d877b3b1cfb1f40e54469ebdc5aff44963fcb039,25,8,22,,oop,218.1
 2026-12-15,2026-12-14,2026-12-14T23:25:19Z,True,,live,cpu_fp32_fallback,d3f667e1cb5797c10474878fcfa5c939a339c2f1,25,25,25,,oop,219.5
 2026-12-16,2026-12-15,2026-12-15T23:25:10Z,True,,live,cpu_fp32_fallback,60b1b669085ecbb2d5a3501df893616a10db1f4f,25,24,24,,oop,219.2
+2026-12-17,2026-12-16,2026-12-16T23:25:10Z,True,,live,cpu_fp32_fallback,273839b2df1d38f84c0cc5d08bfe45294895fbb6,25,11,22,,oop,222.3

@@ -34,14 +34,19 @@
     "fallback_from": [
       "140.112.31.182:8444：/login：連線失敗（ConnectionError）"
     ],
-    "zip_sha256": "a6b34b5fbced7dfa5c6554e88327d56519832bd9522fdf49114107176c82e730",
-    "files_sha256": "4d8c21ede70fe56ae695732e40615bd84648cebb4e4793bbccfa758315d9aeb0",
+    "zip_sha256": "d31b8e00fea794a88e5e01c01fc11229c8060be2cec74160ea7196d78f7d12db",
+    "files_sha256": "a915455d401afc1f05e57eaab64f94a08329ae9ebbf73363a1103177e899329f",
     "date_max": "2026-12-17",
     "has_t_row": true,
     "prev_day": "2026-12-16",
     "prev_day_planned": "2026-12-16",
     "prev_day_never_filled": false,
-    "prev_day_missing_stocks": []
+    "prev_day_missing_stocks": [],
+    "evening_refresh": {
+      "t": "2026-12-17",
+      "time": "2026-12-17 20:01",
+      "source": "fin-pred-daily.jiangxuehaokeai.chatgpt.site/data.zip"
+    }
   },
   "yfinance": {
     "sox": {

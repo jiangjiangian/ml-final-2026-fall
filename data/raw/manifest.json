@@ -34,8 +34,8 @@
       "140.112.31.182:8444：/login：連線失敗（ConnectionError）"
     ],
     "error": null,
-    "zip_sha256": "74986e33c456cd7f6f2ca32d6e3c20c62f92a87a0419a033c4072d0ba1f6edaa",
-    "files_sha256": "f502ce2a1f3a41b2260c0a2b20f61d71eb8a6541ef0a1c498958bdd141ce7973",
+    "zip_sha256": "ac351fdfba91680c36e261869c8eb7aedb4b78fa66ab428d6b06cb384eb40d6b",
+    "files_sha256": "9766b783919836f876b20730eed8b9413c4e317caf5790927f60c35d436aca8e",
     "date_max": "2026-12-18",
     "has_t_row": true,
     "prev_day": "2026-12-17",
@@ -44,7 +44,7 @@
     "prev_day_missing_stocks": [],
     "evening_refresh": {
       "t": "2026-12-18",
-      "time": "2026-12-18 16:11",
+      "time": "2026-12-18 20:01",
       "source": "fin-pred-daily.jiangxuehaokeai.chatgpt.site/data.zip"
     }
   },

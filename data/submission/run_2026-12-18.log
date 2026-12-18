@@ -85,3 +85,11 @@
 2026-12-18 16:11:09,298 finpred.run_daily INFO 2026-12-18 傍晚打分：全猜 0 +0.01951；網站上我們 （沒有）（submission_2026-12-18.csv，和 c2v2d/c2 一樣）；當天第 None／None 名；累計 -0.02112，第 110／126 名（全部強制繳交的 12 隊以外第 98 名）
 2026-12-18 16:11:09,300 finpred.run_daily INFO 結束：scored_waiting_site
 2026-12-18 16:11:09,410 finpred.run_daily INFO TSFM 打分：13 天，寫好 tsfm/scores.csv
+2026-12-18 20:01:05,993 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-18，--sync（執行代號 825a61b4）
+2026-12-18 20:01:05,993 finpred.run_daily WARNING git pull 第 3 次才成功
+2026-12-18 20:01:06,791 finpred.run_daily WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-18 20:01:08,471 finpred.run_daily INFO 老師 Live 的 2026-12-18 那列填好了（100 檔），寫進 data/raw/teacher/live/
+2026-12-18 20:01:09,705 finpred.run_daily INFO 影子跑 2026-12-18 的官方分數：c2v2d +0.01473、c2 +0.01473、rank_ensemble +0.01668、persist +0.00343、online_lr +0.01951、overnight_up +0.01668、rank_inst +0.01671、n1 +0.01069、js_n1 +0.00841（答案來自 live；每天的分數在 data/submission/shadow_scores.csv）
+2026-12-18 20:01:09,716 finpred.run_daily INFO n1 影子跑前 5 天（2026-11-24～2026-12-01）累計 n1 − c2v2d = +0.01367，停止線 -0.0067：沒有低於停止線；到 2026-12-18 共 18 天累計 +0.01538
+2026-12-18 20:01:09,735 finpred.run_daily INFO 2026-12-18 傍晚打分：全猜 0 +0.01951；網站上我們 +0.01473（submission_2026-12-18.csv，和 c2v2d/c2 一樣）；當天第 57／126 名；累計 -0.00638，第 111／126 名（全部強制繳交的 12 隊以外第 99 名）
+2026-12-18 20:01:09,738 finpred.run_daily INFO 結束：scored

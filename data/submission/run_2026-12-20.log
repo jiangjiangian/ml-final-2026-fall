@@ -1,0 +1,3 @@
+2026-12-20 07:10:05,747 finpred.run_daily INFO 開始：Phase 2，t = 2026-12-20，--sync（執行代號 ab59c853）
+2026-12-20 07:10:06,486 finpred.run_daily INFO 2026-12-20 不在網站的交易日清單，休市：不爬、不上傳，結束
+2026-12-20 07:10:06,489 finpred.run_daily INFO 結束：closed

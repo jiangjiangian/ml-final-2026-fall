@@ -243,5 +243,10 @@
     "tradingDate": "2026-12-21",
     "enabled": 1,
     "isCompetition": 1
+  },
+  {
+    "tradingDate": "2026-12-22",
+    "enabled": 1,
+    "isCompetition": 1
   }
 ]

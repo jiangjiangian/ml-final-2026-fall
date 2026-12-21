@@ -1,21 +1,19 @@
 {
   "run": {
-    "started_at": "2026-12-22T07:11:07+08:00",
+    "started_at": "2026-12-22T07:25:05+08:00",
     "target_date": "2026-12-22",
     "mode": "daily",
-    "status": "stale",
+    "status": "ok",
     "prev_day": "2026-12-21",
     "no_bar_i": [
       "stoxx50e",
-      "kospi",
-      "tx_day",
-      "tx_night"
+      "kospi"
     ],
-    "finished_at": "2026-12-22T07:13:55+08:00",
+    "finished_at": "2026-12-22T07:27:17+08:00",
     "yahoo_requests": 26,
     "yahoo_redirects": 0,
     "site_requests": 6,
-    "taifex_requests": 3
+    "taifex_requests": 1
   },
   "teacher": {
     "status": "ok",
@@ -75,7 +73,7 @@
       },
       "rows": 1752,
       "date_max": "2026-12-21",
-      "sha256": "f1f7bbc70541e50b20f4139112fde555aca9d3010ff73f8ea406c0ce499404be",
+      "sha256": "575c7efbac2883130706994d6225c46cae5778309a61852c48c2381c40d8b2fa",
       "has_bar_i": true
     },
     "nvda": {
@@ -91,7 +89,7 @@
       },
       "rows": 1752,
       "date_max": "2026-12-21",
-      "sha256": "5c1752eb0b65aac3a0a8f4b34eee01079003f4f698083a500683ce6f7a183d47",
+      "sha256": "96cbcbeafb98f3d908c663aefc1bc4b5acac2798514e94917cff901f433f48a1",
       "has_bar_i": true
     },
     "usd_twd": {
@@ -123,7 +121,7 @@
       },
       "rows": 1754,
       "date_max": "2026-12-21",
-      "sha256": "1e44176660b7c34b18a63fd224cb3d5b26f1b9610901ccf2b8052764e2186294",
+      "sha256": "62e21b8c55b5124322eba80680407283b3f1ca3cbc70c6f9fca4fd83a9a93bd2",
       "has_bar_i": true
     },
     "us10y": {
@@ -171,7 +169,7 @@
       },
       "rows": 1693,
       "date_max": "2026-12-21",
-      "sha256": "7185c585dde42eee3484ee1bb65326c7a0b1dd752fd9c5592fab0d1c879e670b",
+      "sha256": "b69f96b8b067fcba715e1b67f181d159ec35b241aeea97043df17b5fbaa95f0b",
       "has_bar_i": true
     },
     "etf_0052": {
@@ -187,7 +185,7 @@
       },
       "rows": 1693,
       "date_max": "2026-12-21",
-      "sha256": "2317258a0cd8abb551fd6deccad28ec8c245df3ad8f7884b64f732828a0736a1",
+      "sha256": "ec58cd9bb185583bbb408a92cdd774532da673160d78fdf3b7ec7bd1775f5e8f",
       "has_bar_i": true
     },
     "etf_0055": {
@@ -203,7 +201,7 @@
       },
       "rows": 1693,
       "date_max": "2026-12-21",
-      "sha256": "5c1aaf334383f222c51c85a2c75384b415ace2a6960a533c219e86addbc00def",
+      "sha256": "08c344e81ce7ee2a404c5cd2ffd9a77bd5f118d2d7b498dc60f1cd14840b91b6",
       "has_bar_i": true
     },
     "etf_006201": {
@@ -219,7 +217,7 @@
       },
       "rows": 1693,
       "date_max": "2026-12-21",
-      "sha256": "1efc87187182c051776fa238fb361a51513b691c7722111e7902cea7b58a1632",
+      "sha256": "357a47fb53f81b40a5dadbdbcc415314fcfc55ac79bb76cbd373909b091f657c",
       "has_bar_i": true
     },
     "dji": {
@@ -331,7 +329,7 @@
       },
       "rows": 1754,
       "date_max": "2026-12-21",
-      "sha256": "e2b339d47160a186571b42f1a0899207499339b1a9064fe67283259c0e022d43",
+      "sha256": "39dc14848e013a6af4b538cd788759d450881d55843c34b3e2e1190a2815e6d7",
       "end": "2026-12-21T17:30:00-05:00",
       "has_bar_i": true
     },
@@ -348,7 +346,7 @@
       },
       "rows": 1755,
       "date_max": "2026-12-21",
-      "sha256": "e1d31c7b40d3eefb9a5d0ebc221ea437e196db6fe3c09995561c171864cad611",
+      "sha256": "d97c6a7fc4f1a1b771885194baedeefd5cf46a13488b9f7959ac92bb6ba7f1f1",
       "end": "2026-12-21T17:30:00-05:00",
       "has_bar_i": true
     },
@@ -391,8 +389,8 @@
       "attempts": 1,
       "error": null,
       "status": "ok",
-      "fetched_rows": 144,
-      "start": "2026-12-12",
+      "fetched_rows": 120,
+      "start": "2026-12-15",
       "rows": 17414,
       "first": "2024-01-22T08:00:00+08:00",
       "last": "2026-12-22T05:00:00+08:00",
@@ -420,39 +418,44 @@
   "taifex": {
     "source": "www.taifex.com.tw/cht/3/futDataDown",
     "file": "taifex/tx.csv",
-    "status": "failed",
-    "requests": 3,
-    "error": "/cht/3/futDataDown：連線失敗（ConnectionError）",
+    "status": "ok",
+    "requests": 1,
+    "error": null,
     "start": "2026-12-14",
-    "kept_previous_file": true,
-    "rows": 20226,
-    "date_max": "2026-12-21",
-    "sha256": "505ad4e97ec3086dbb7106f11d4f679e8d21047c214754c2eea2a5194d51122c",
-    "has_day_i": false,
-    "has_night_t": false
+    "dropped": {
+      "day_on_or_after_t": 0,
+      "night_after_t": 0,
+      "night_t_not_ready": 0
+    },
+    "kept_previous_file": false,
+    "rows": 20238,
+    "date_max": "2026-12-22",
+    "sha256": "d83a8ad547724832447e0997a4a8e72d6c3ffff89dc2649a2bc6b6669d310739",
+    "has_day_i": true,
+    "has_night_t": true
   },
   "vixtwn": {
-    "status": "failed",
-    "error": "i 所在的月份 202612 沒抓到（/file/taifex/Dailydownload/vix/log2data/202612new.txt：連線失敗（ConnectionError））",
+    "status": "ok",
+    "error": null,
     "file": "taifex/vixtwn.csv",
     "requests": 1,
     "months": [
       "202612"
     ],
     "missing_months": [],
-    "failed_months": {
-      "202612": "/file/taifex/Dailydownload/vix/log2data/202612new.txt：連線失敗（ConnectionError）"
-    },
-    "new_dates": [],
+    "failed_months": {},
+    "new_dates": [
+      "2026-12-21"
+    ],
     "changed_dates": [],
     "vanished_dates": [],
-    "rows": 95,
+    "rows": 96,
     "last_dates": [
-      "2026-12-17",
-      "2026-12-18"
+      "2026-12-18",
+      "2026-12-21"
     ],
-    "has_prev_day": false,
-    "sha256": "eaffc8cf1333d5b452ff5d0b5052f978630d41ba079fb60bd0b5367108b45e19"
+    "has_prev_day": true,
+    "sha256": "9217813c6fdefb32520226eba3cac0d12e04dd620d541778aed89a90edbf0c0c"
   },
   "cnn": {
     "status": "failed",
@@ -491,8 +494,8 @@
       "2026-12-08"
     ],
     "requests": {
-      "twse": 2,
-      "tpex": 2
+      "twse": 0,
+      "tpex": 0
     },
     "sources": {
       "twse_valuation": {
@@ -500,12 +503,10 @@
         "ran": true,
         "has_prev_day": true,
         "missing_dates": [],
-        "new_dates": [
-          "2026-12-21"
-        ],
+        "new_dates": [],
         "no_data": {},
         "failures": [],
-        "requests": 1,
+        "requests": 0,
         "blocked": false,
         "stopped": null,
         "last_date": "2026-12-21",
@@ -516,12 +517,10 @@
         "ran": true,
         "has_prev_day": true,
         "missing_dates": [],
-        "new_dates": [
-          "2026-12-21"
-        ],
+        "new_dates": [],
         "no_data": {},
         "failures": [],
-        "requests": 1,
+        "requests": 0,
         "blocked": false,
         "stopped": null,
         "last_date": "2026-12-21",
@@ -532,12 +531,10 @@
         "ran": true,
         "has_prev_day": true,
         "missing_dates": [],
-        "new_dates": [
-          "2026-12-21"
-        ],
+        "new_dates": [],
         "no_data": {},
         "failures": [],
-        "requests": 1,
+        "requests": 0,
         "blocked": false,
         "stopped": null,
         "last_date": "2026-12-21",
@@ -548,12 +545,10 @@
         "ran": true,
         "has_prev_day": true,
         "missing_dates": [],
-        "new_dates": [
-          "2026-12-21"
-        ],
+        "new_dates": [],
         "no_data": {},
         "failures": [],
-        "requests": 1,
+        "requests": 0,
         "blocked": false,
         "stopped": null,
         "last_date": "2026-12-21",

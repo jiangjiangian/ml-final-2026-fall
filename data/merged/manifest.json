@@ -343,11 +343,11 @@
     "gold": "2026-12-22",
     "vix": "2026-12-22",
     "kospi": "2026-12-21",
-    "tx_day": "2026-12-21",
-    "tx_night": "2026-12-22",
-    "vixtwn": "2026-12-21",
+    "tx_day": "2026-12-22",
+    "tx_night": "2026-12-23",
+    "vixtwn": "2026-12-22",
     "fear_greed": "2026-11-26",
     "stock": "2026-12-23"
   },
-  "source_digest": "5357b741111c24cbbbeff2e0c930ae6bf0b081e1df65cced2126a9878a8912d6"
+  "source_digest": "b2823e1190b98ac9c0b640ebbda6e401548b78085cd014c2721fe870ad3bf49c"
 }

@@ -1,0 +1,14 @@
+{
+ "t": "2026-12-23",
+ "run_id": "72a09a89",
+ "time": "2026-12-23T07:18:31+08:00",
+ "model": "c2v2d",
+ "missing_states": 1,
+ "complete": false,
+ "reasons": [
+  "方向模型的狀態缺 1 個"
+ ],
+ "site_id": "59beb5d2-ff92-4ac6-b77c-632635a3757d",
+ "sha256": "5975f9e828c4ca34f026c70e833f3dabe49b96ee086c083bc4a93047ce40610b",
+ "redo": 0
+}

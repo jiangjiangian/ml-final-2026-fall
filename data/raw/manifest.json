@@ -1,19 +1,21 @@
 {
   "run": {
-    "started_at": "2026-12-22T07:25:05+08:00",
-    "target_date": "2026-12-22",
+    "started_at": "2026-12-23T07:11:07+08:00",
+    "target_date": "2026-12-23",
     "mode": "daily",
-    "status": "ok",
-    "prev_day": "2026-12-21",
+    "status": "stale",
+    "prev_day": "2026-12-22",
     "no_bar_i": [
       "stoxx50e",
-      "kospi"
+      "kospi",
+      "tx_day",
+      "tx_night"
     ],
-    "finished_at": "2026-12-22T07:27:17+08:00",
+    "finished_at": "2026-12-23T07:16:56+08:00",
     "yahoo_requests": 26,
     "yahoo_redirects": 0,
-    "site_requests": 6,
-    "taifex_requests": 1
+    "site_requests": 8,
+    "taifex_requests": 3
   },
   "teacher": {
     "status": "ok",
@@ -24,22 +26,22 @@
   "phase2_days": {
     "status": "ok",
     "file": "phase2_days.json",
-    "days": 50
+    "days": 51
   },
   "teacher_live": {
     "status": "ok",
     "source": "fin-pred-daily.jiangxuehaokeai.chatgpt.site/data.zip",
-    "attempts": 1,
+    "attempts": 2,
+    "error": null,
     "fallback_from": [
       "140.112.31.182:8444：/login：連線失敗（ConnectionError）"
     ],
-    "error": null,
-    "zip_sha256": "93b0880b1bbdbfea3f42dff7c9850fa7e95910c344ef5486509dcd2df96f5865",
-    "files_sha256": "9ba1608f694461abf20f1f8f18e350ede9aa38f2012e573d1a692614f5603566",
-    "date_max": "2026-12-22",
+    "zip_sha256": "fb4d5fa882dddca997a7d335b617be5138c421e76a50d97de674983e39100e14",
+    "files_sha256": "8f2680f7408ae3ac9fe92df671d7667b9a6575c9987aef050e324f67bfb8a965",
+    "date_max": "2026-12-23",
     "has_t_row": true,
-    "prev_day": "2026-12-21",
-    "prev_day_planned": "2026-12-21",
+    "prev_day": "2026-12-22",
+    "prev_day_planned": "2026-12-22",
     "prev_day_never_filled": false,
     "prev_day_missing_stocks": []
   },
@@ -55,9 +57,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1752,
-      "date_max": "2026-12-21",
-      "sha256": "75e0fd4017f330f07ec0f5f8305c21dc0ac1f64275c61949d13c2816c6f29b75",
+      "rows": 1753,
+      "date_max": "2026-12-22",
+      "sha256": "0282d6e5d59a3cc564aad037fe9b18b8f5e54b63777bff335d69d2313a43b7d2",
       "has_bar_i": true
     },
     "tsm_adr": {
@@ -71,9 +73,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1752,
-      "date_max": "2026-12-21",
-      "sha256": "575c7efbac2883130706994d6225c46cae5778309a61852c48c2381c40d8b2fa",
+      "rows": 1753,
+      "date_max": "2026-12-22",
+      "sha256": "95b492d727bb1d18a3defc96331844c2c20ec95b514ce4e9c7c9dae327a9f807",
       "has_bar_i": true
     },
     "nvda": {
@@ -87,9 +89,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1752,
-      "date_max": "2026-12-21",
-      "sha256": "96cbcbeafb98f3d908c663aefc1bc4b5acac2798514e94917cff901f433f48a1",
+      "rows": 1753,
+      "date_max": "2026-12-22",
+      "sha256": "8ba7a082ddbcbf2392a7870ecb40bffc61a093ff73ed484b960f3975f4f29b85",
       "has_bar_i": true
     },
     "usd_twd": {
@@ -103,9 +105,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1814,
-      "date_max": "2026-12-21",
-      "sha256": "7a4d55f27fb8fe5ca38d8bc0d038e76b2096fa5bf05fd41d3b7f60bacc04f1b3",
+      "rows": 1815,
+      "date_max": "2026-12-22",
+      "sha256": "a2420d2cbc36cdcd0c2aed551b6fb6aa7fd343fd987de69bf2971af6b822544c",
       "has_bar_i": true
     },
     "dxy": {
@@ -119,9 +121,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1754,
-      "date_max": "2026-12-21",
-      "sha256": "62e21b8c55b5124322eba80680407283b3f1ca3cbc70c6f9fca4fd83a9a93bd2",
+      "rows": 1755,
+      "date_max": "2026-12-22",
+      "sha256": "a0d4ba8fb931b6d5acc42b97cc202b8d9375ce121ad7f40123d405f93c2ce15a",
       "has_bar_i": true
     },
     "us10y": {
@@ -135,9 +137,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1752,
-      "date_max": "2026-12-21",
-      "sha256": "ee734c93153a1256c85f4d2e0f7bbb4b5f3b889c5cb4be90a18d896c5a089dcf",
+      "rows": 1753,
+      "date_max": "2026-12-22",
+      "sha256": "a7c8fe2f1940ac56fcc1b5f8eee564c1d553ff615245e22456541d8b20e44ab4",
       "has_bar_i": true
     },
     "us13w": {
@@ -151,9 +153,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1752,
-      "date_max": "2026-12-21",
-      "sha256": "1b2ca7f061d498a1cd339a69a3e5ec95c9ca5a8f462110038ec7337bd55c2b03",
+      "rows": 1753,
+      "date_max": "2026-12-22",
+      "sha256": "d193a0833e8db8cd3f48c6b4a84d844382015a10822ddcea165bdc4bb6c11ead",
       "has_bar_i": true
     },
     "etf_0050": {
@@ -168,8 +170,8 @@
         "low_volume_last_bar_kept": false
       },
       "rows": 1693,
-      "date_max": "2026-12-21",
-      "sha256": "b69f96b8b067fcba715e1b67f181d159ec35b241aeea97043df17b5fbaa95f0b",
+      "date_max": "2026-12-22",
+      "sha256": "368f137256f885a52017da5ca7a150e8cecb019e5bd609dd56eb8f138dec402a",
       "has_bar_i": true
     },
     "etf_0052": {
@@ -184,8 +186,8 @@
         "low_volume_last_bar_kept": false
       },
       "rows": 1693,
-      "date_max": "2026-12-21",
-      "sha256": "ec58cd9bb185583bbb408a92cdd774532da673160d78fdf3b7ec7bd1775f5e8f",
+      "date_max": "2026-12-22",
+      "sha256": "e375dd217a2d78b6d2a6e1c2f650ee7cd92c9c886a99b5a48419e8c9bde1b83e",
       "has_bar_i": true
     },
     "etf_0055": {
@@ -200,8 +202,8 @@
         "low_volume_last_bar_kept": false
       },
       "rows": 1693,
-      "date_max": "2026-12-21",
-      "sha256": "08c344e81ce7ee2a404c5cd2ffd9a77bd5f118d2d7b498dc60f1cd14840b91b6",
+      "date_max": "2026-12-22",
+      "sha256": "72b049de9a16ff7b9dd6f357be0d90ea7e0036e170fe20e68c0b5a3582a0e4d3",
       "has_bar_i": true
     },
     "etf_006201": {
@@ -216,8 +218,8 @@
         "low_volume_last_bar_kept": false
       },
       "rows": 1693,
-      "date_max": "2026-12-21",
-      "sha256": "357a47fb53f81b40a5dadbdbcc415314fcfc55ac79bb76cbd373909b091f657c",
+      "date_max": "2026-12-22",
+      "sha256": "ac2ef124d2b61c07f6305e0dc6234215ed8ad1a67440e4f6499a99c654ae6c3f",
       "has_bar_i": true
     },
     "dji": {
@@ -231,9 +233,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1752,
-      "date_max": "2026-12-21",
-      "sha256": "79bebff31e3338ae1c43d2c4567b863de102eab7bc7baccb8eaf0f594f180a7b",
+      "rows": 1753,
+      "date_max": "2026-12-22",
+      "sha256": "0c7272956be55533904bc1d8c1724c244d335f2146a70eb1e6934a5bd234beba",
       "has_bar_i": true
     },
     "n225": {
@@ -247,9 +249,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1700,
-      "date_max": "2026-12-21",
-      "sha256": "dc62bf0450e98cda220508846b4c3dbe735ebb8f45a89eafb65c09ef8375029a",
+      "rows": 1701,
+      "date_max": "2026-12-22",
+      "sha256": "7d6087fcc7bb507f34ff35cf8a32be6beca11b0e3956f4a06aeb7701e1d03d80",
       "has_bar_i": true
     },
     "hsi": {
@@ -263,9 +265,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1716,
-      "date_max": "2026-12-21",
-      "sha256": "cb3ca1da664e1924dd21498eef798a777cdb24d508477aa0ca0d6272d01f8348",
+      "rows": 1717,
+      "date_max": "2026-12-22",
+      "sha256": "b60693862db93346ebbc2657d27fe03d9b96bd50ba09688661b1b9257c63c91e",
       "has_bar_i": true
     },
     "sse": {
@@ -279,9 +281,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1689,
-      "date_max": "2026-12-21",
-      "sha256": "d71fca3484b1c92dc6dab3223445e0a2eb9776f40b8d1f244f2d9e0d0ad5c2f3",
+      "rows": 1690,
+      "date_max": "2026-12-22",
+      "sha256": "d6ba76fdef6620028c3d726bfb477129da1081e702a983d93c168716a7c648f7",
       "has_bar_i": true
     },
     "stoxx50e": {
@@ -295,9 +297,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1755,
-      "date_max": "2026-12-18",
-      "sha256": "b05c3c90d964e721162eed798fb4ac29e928fa2a686514cca1c67667c6932fcd",
+      "rows": 1756,
+      "date_max": "2026-12-21",
+      "sha256": "af76398947ada2894c1bbfe4f34464aed4317a9f62ac60ed715fb8276d80f43a",
       "has_bar_i": false
     },
     "gdaxi": {
@@ -311,9 +313,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1777,
-      "date_max": "2026-12-21",
-      "sha256": "232988ff88f5910d98c60d488666acdf34749566d1cf67fbf38252bf0948f6fd",
+      "rows": 1778,
+      "date_max": "2026-12-22",
+      "sha256": "cd5ebe28b9989aacb033f24cb31720fb96283b609d85f936b8c43be61570e472",
       "has_bar_i": true
     },
     "wti": {
@@ -327,10 +329,10 @@
         "weekend": 0,
         "low_volume_last_bar_kept": true
       },
-      "rows": 1754,
-      "date_max": "2026-12-21",
-      "sha256": "39dc14848e013a6af4b538cd788759d450881d55843c34b3e2e1190a2815e6d7",
-      "end": "2026-12-21T17:30:00-05:00",
+      "rows": 1755,
+      "date_max": "2026-12-22",
+      "sha256": "db899d7a957b70f102def18257a0b9ff883de1d591e437a94c33c52f20eb725a",
+      "end": "2026-12-22T17:30:00-05:00",
       "has_bar_i": true
     },
     "gold": {
@@ -344,10 +346,10 @@
         "weekend": 0,
         "low_volume_last_bar_kept": true
       },
-      "rows": 1755,
-      "date_max": "2026-12-21",
-      "sha256": "d97c6a7fc4f1a1b771885194baedeefd5cf46a13488b9f7959ac92bb6ba7f1f1",
-      "end": "2026-12-21T17:30:00-05:00",
+      "rows": 1756,
+      "date_max": "2026-12-22",
+      "sha256": "8301e7548ba743a8f56da2c7c21751353d951555bf20eb6aaff432dcf8955f54",
+      "end": "2026-12-22T17:30:00-05:00",
       "has_bar_i": true
     },
     "vix": {
@@ -361,9 +363,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1755,
-      "date_max": "2026-12-21",
-      "sha256": "68a5f8c230daf4a60a36da8b4cc03312466be3685f67aa45124572f1a183cee7",
+      "rows": 1756,
+      "date_max": "2026-12-22",
+      "sha256": "1f62c7b09f1a0684b38bde7262599587e2599aa467854054163c5d314e3d159e",
       "has_bar_i": true
     },
     "kospi": {
@@ -377,9 +379,9 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1708,
-      "date_max": "2026-12-18",
-      "sha256": "45467c67684f3c7b29414f68984c550ee644867e1da10e019bd78f2f16f820ce",
+      "rows": 1709,
+      "date_max": "2026-12-21",
+      "sha256": "e8563e4924d0cc442f65ff403245f6ea3353db35922bc922d0b3d476641748b0",
       "has_bar_i": false
     },
     "usd_twd_1h": {
@@ -389,12 +391,12 @@
       "attempts": 1,
       "error": null,
       "status": "ok",
-      "fetched_rows": 120,
+      "fetched_rows": 144,
       "start": "2026-12-15",
-      "rows": 17414,
+      "rows": 17438,
       "first": "2024-01-22T08:00:00+08:00",
-      "last": "2026-12-22T05:00:00+08:00",
-      "sha256": "e60c51bb6ba2059620e3639a6b910138326832a801808036e46ea1f868e9e76b",
+      "last": "2026-12-23T05:00:00+08:00",
+      "sha256": "9a2bac570b2751f07d01dcecae3f1eda713286751f2f9cb359578bbceb5dc3cd",
       "has_value_t": true
     }
   },
@@ -410,43 +412,38 @@
         "weekend": 0,
         "low_volume_last_bar_kept": false
       },
-      "rows": 1752,
-      "date_max": "2026-12-21",
-      "sha256": "9c13f9fcc4630ec32574e803314c94440d0164a2090c0d1485559c4306e901c3"
+      "rows": 1753,
+      "date_max": "2026-12-22",
+      "sha256": "16e99dbcc493a7aeb3907a63458ef2571bd41f64bc57ef7a7d10ac08faccc671"
     }
   },
   "taifex": {
     "source": "www.taifex.com.tw/cht/3/futDataDown",
     "file": "taifex/tx.csv",
-    "status": "ok",
-    "requests": 1,
-    "error": null,
-    "start": "2026-12-14",
-    "dropped": {
-      "day_on_or_after_t": 0,
-      "night_after_t": 0,
-      "night_t_not_ready": 0
-    },
-    "kept_previous_file": false,
+    "status": "failed",
+    "requests": 3,
+    "error": "/cht/3/futDataDown：連線失敗（ConnectionError）",
+    "start": "2026-12-15",
+    "kept_previous_file": true,
     "rows": 20238,
     "date_max": "2026-12-22",
     "sha256": "d83a8ad547724832447e0997a4a8e72d6c3ffff89dc2649a2bc6b6669d310739",
-    "has_day_i": true,
-    "has_night_t": true
+    "has_day_i": false,
+    "has_night_t": false
   },
   "vixtwn": {
-    "status": "ok",
-    "error": null,
+    "status": "failed",
+    "error": "i 所在的月份 202612 沒抓到（/file/taifex/Dailydownload/vix/log2data/202612new.txt：連線失敗（ConnectionError））",
     "file": "taifex/vixtwn.csv",
     "requests": 1,
     "months": [
       "202612"
     ],
     "missing_months": [],
-    "failed_months": {},
-    "new_dates": [
-      "2026-12-21"
-    ],
+    "failed_months": {
+      "202612": "/file/taifex/Dailydownload/vix/log2data/202612new.txt：連線失敗（ConnectionError）"
+    },
+    "new_dates": [],
     "changed_dates": [],
     "vanished_dates": [],
     "rows": 96,
@@ -454,15 +451,15 @@
       "2026-12-18",
       "2026-12-21"
     ],
-    "has_prev_day": true,
+    "has_prev_day": false,
     "sha256": "9217813c6fdefb32520226eba3cac0d12e04dd620d541778aed89a90edbf0c0c"
   },
   "cnn": {
     "status": "failed",
-    "error": "/index/fearandgreed/graphdata/2020-10-26：連線失敗（ConnectionError）",
+    "error": "/index/fearandgreed/graphdata/2020-10-27：連線失敗（ConnectionError）",
     "file": "cnn/fear_greed.csv",
     "requests": 1,
-    "start": "2020-10-26",
+    "start": "2020-10-27",
     "cache": null,
     "rows": 1463,
     "last_dates": [
@@ -475,13 +472,14 @@
   "exchange": {
     "status": "ok",
     "error": null,
-    "prev_day": "2026-12-21",
+    "prev_day": "2026-12-22",
     "markets": [
       "twse",
       "tpex"
     ],
     "locked": [],
     "dates": [
+      "2026-12-22",
       "2026-12-21",
       "2026-12-18",
       "2026-12-17",
@@ -490,12 +488,11 @@
       "2026-12-14",
       "2026-12-11",
       "2026-12-10",
-      "2026-12-09",
-      "2026-12-08"
+      "2026-12-09"
     ],
     "requests": {
-      "twse": 0,
-      "tpex": 0
+      "twse": 2,
+      "tpex": 2
     },
     "sources": {
       "twse_valuation": {
@@ -503,82 +500,65 @@
         "ran": true,
         "has_prev_day": true,
         "missing_dates": [],
-        "new_dates": [],
+        "new_dates": [
+          "2026-12-22"
+        ],
         "no_data": {},
         "failures": [],
-        "requests": 0,
+        "requests": 1,
         "blocked": false,
         "stopped": null,
-        "last_date": "2026-12-21",
-        "sha256": "e32186f7c3f45be5f7ce9166ed1f416cda41d9724edc6c1a2e2cc33275e91451"
+        "last_date": "2026-12-22",
+        "sha256": "31b865164fdf343117f101b4fb6a7da812e15689fd08b70714cb634b125d65d5"
       },
       "twse_quotes": {
         "file": "twse/quotes.csv",
         "ran": true,
         "has_prev_day": true,
         "missing_dates": [],
-        "new_dates": [],
+        "new_dates": [
+          "2026-12-22"
+        ],
         "no_data": {},
         "failures": [],
-        "requests": 0,
+        "requests": 1,
         "blocked": false,
         "stopped": null,
-        "last_date": "2026-12-21",
-        "sha256": "f110a147f3211f59fcbdfc1916b913e8d82780f78f85c54530da5cfe1083da69"
+        "last_date": "2026-12-22",
+        "sha256": "b795dd3fe3d6288c229d6f2b9f4d79b36b7812ed1ac518ca123827c1205996af"
       },
       "tpex_valuation": {
         "file": "tpex/valuation.csv",
         "ran": true,
         "has_prev_day": true,
         "missing_dates": [],
-        "new_dates": [],
+        "new_dates": [
+          "2026-12-22"
+        ],
         "no_data": {},
         "failures": [],
-        "requests": 0,
+        "requests": 1,
         "blocked": false,
         "stopped": null,
-        "last_date": "2026-12-21",
-        "sha256": "d3e9528e5b0e485dfdc1d5ca362eaf3ade79a12356a5f502d8f48b4e7f0c8d19"
+        "last_date": "2026-12-22",
+        "sha256": "d792b7fea44da15f18f7e5ccb8b19c1b20e56ee4e82c5fe311fdbd000a8d4943"
       },
       "tpex_quotes": {
         "file": "tpex/quotes.csv",
         "ran": true,
         "has_prev_day": true,
         "missing_dates": [],
-        "new_dates": [],
+        "new_dates": [
+          "2026-12-22"
+        ],
         "no_data": {},
         "failures": [],
-        "requests": 0,
+        "requests": 1,
         "blocked": false,
         "stopped": null,
-        "last_date": "2026-12-21",
-        "sha256": "700f60fb4e75607c5979ffc68a8360e5751fb04adb5823cc6ffa80038b4d729e"
+        "last_date": "2026-12-22",
+        "sha256": "32c5fff7c3d316248401363cc13edeccefc898d8d93da817eb9d077afcdc9ddb"
       }
     }
-  },
-  "open_today": {
-    "status": "ok",
-    "started_at": "2026-12-22T08:25:06+08:00",
-    "written": [
-      "kospi",
-      "n225"
-    ],
-    "series": {
-      "kospi": {
-        "status": "ok",
-        "attempts": 1,
-        "first_bar": "2026-12-22T09:00+09:00",
-        "open": 5261.6298828125,
-        "prev_close": 5290.34
-      },
-      "n225": {
-        "status": "ok",
-        "attempts": 1,
-        "first_bar": "2026-12-22T09:00+09:00",
-        "open": 61397.1484375,
-        "prev_close": 61438.76
-      }
-    },
-    "finished_at": "2026-12-22T08:25:11+08:00"
   }
 }

@@ -1,8 +1,8 @@
 {
-  "target_date": "2026-12-23",
-  "last_date": "2026-12-23",
-  "rows": 169500,
-  "dates": 1695,
+  "target_date": "2026-12-24",
+  "last_date": "2026-12-24",
+  "rows": 169600,
+  "dates": 1696,
   "months": [
     "2020-01",
     "2020-02",
@@ -261,7 +261,7 @@
   "cleaning_counts": {
     "bad_tick": 2,
     "bond_holiday": 26,
-    "empty_close": 8,
+    "empty_close": 7,
     "placeholder": 29,
     "split": 1,
     "dividend": 6
@@ -580,13 +580,13 @@
     {
       "series": "etf_0050",
       "rule": "empty_close",
-      "date": "2026-12-22",
-      "open": 91.94999694824219,
-      "high": 92.75,
-      "low": 90.3499984741211,
+      "date": "2026-12-23",
+      "open": 89.94999694824219,
+      "high": 90.19999694824219,
+      "low": 87.05000305175781,
       "close": null,
       "adj_close": null,
-      "volume": 98636303.0
+      "volume": 180960103.0
     },
     {
       "series": "etf_0050",
@@ -596,7 +596,7 @@
       "high": 33.162498474121094,
       "low": 33.162498474121094,
       "close": 33.162498474121094,
-      "adj_close": 30.95209503173828,
+      "adj_close": 30.952096939086914,
       "volume": 0.0
     },
     {
@@ -607,7 +607,7 @@
       "high": 47.86249923706055,
       "low": 47.86249923706055,
       "close": 47.86249923706055,
-      "adj_close": 45.947601318359375,
+      "adj_close": 45.94759750366211,
       "volume": 312000.0
     },
     {
@@ -679,13 +679,13 @@
     {
       "series": "etf_0052",
       "rule": "empty_close",
-      "date": "2026-12-22",
-      "open": 53.75,
-      "high": 54.349998474121094,
-      "low": 52.849998474121094,
+      "date": "2026-12-23",
+      "open": 52.599998474121094,
+      "high": 52.70000076293945,
+      "low": 50.849998474121094,
       "close": null,
       "adj_close": null,
-      "volume": 13908012.0
+      "volume": 14035599.0
     },
     {
       "series": "etf_0052",
@@ -801,15 +801,15 @@
       "series": "etf_0052",
       "rule": "dividend",
       "date": "2023-04-21",
-      "yahoo_fraction": 0.005383167859268845,
-      "rescaled_fraction": 0.03768217501488191
+      "yahoo_fraction": 0.005383242144293754,
+      "rescaled_fraction": 0.03768269501005628
     },
     {
       "series": "etf_0052",
       "rule": "dividend",
       "date": "2022-04-20",
-      "yahoo_fraction": 0.01208559170223622,
-      "rescaled_fraction": 0.08459914191565354
+      "yahoo_fraction": 0.012085728338066981,
+      "rescaled_fraction": 0.08460009836646887
     },
     {
       "series": "etf_0052",
@@ -822,19 +822,19 @@
       "series": "etf_0052",
       "rule": "dividend",
       "date": "2020-04-22",
-      "yahoo_fraction": 0.0042350510375132044,
-      "rescaled_fraction": 0.02964535726259243
+      "yahoo_fraction": 0.004235048735072189,
+      "rescaled_fraction": 0.02964534114550532
     },
     {
       "series": "etf_0055",
       "rule": "empty_close",
-      "date": "2026-12-22",
-      "open": 38.900001525878906,
-      "high": 38.900001525878906,
-      "low": 38.27000045776367,
+      "date": "2026-12-23",
+      "open": 38.20000076293945,
+      "high": 38.689998626708984,
+      "low": 37.5,
       "close": null,
       "adj_close": null,
-      "volume": 787050.0
+      "volume": 1179368.0
     },
     {
       "series": "etf_0055",
@@ -868,17 +868,6 @@
       "close": 51.900001525878906,
       "adj_close": 48.91724395751953,
       "volume": 0.0
-    },
-    {
-      "series": "etf_006201",
-      "rule": "empty_close",
-      "date": "2026-12-22",
-      "open": 30.799999237060547,
-      "high": 31.899999618530273,
-      "low": 30.399999618530273,
-      "close": null,
-      "adj_close": null,
-      "volume": 814443.0
     },
     {
       "series": "etf_006201",
@@ -993,10 +982,10 @@
     {
       "series": "n225",
       "rule": "empty_close",
-      "date": "2026-12-22",
-      "open": 61397.1484375,
-      "high": 61653.91015625,
-      "low": 60973.578125,
+      "date": "2026-12-23",
+      "open": 60842.48828125,
+      "high": 60903.51953125,
+      "low": 60182.4609375,
       "close": null,
       "adj_close": null,
       "volume": 0.0
@@ -1004,10 +993,10 @@
     {
       "series": "hsi",
       "rule": "empty_close",
-      "date": "2026-12-22",
-      "open": 22196.640625,
-      "high": 22342.330078125,
-      "low": 22154.740234375,
+      "date": "2026-12-23",
+      "open": 22422.9296875,
+      "high": 22858.2109375,
+      "low": 22422.9296875,
       "close": null,
       "adj_close": null,
       "volume": 0.0
@@ -1015,21 +1004,21 @@
     {
       "series": "sse",
       "rule": "empty_close",
-      "date": "2026-12-22",
-      "open": 3620.390869140625,
-      "high": 3627.822509765625,
-      "low": 3595.259033203125,
+      "date": "2026-12-23",
+      "open": 3592.744873046875,
+      "high": 3606.909912109375,
+      "low": 3568.3671875,
       "close": null,
       "adj_close": null,
-      "volume": 2284763236.0
+      "volume": 898857536.0
     },
     {
       "series": "gdaxi",
       "rule": "empty_close",
-      "date": "2026-12-22",
-      "open": 25971.279296875,
-      "high": 26069.0,
-      "low": 25842.73046875,
+      "date": "2026-12-23",
+      "open": 26165.75,
+      "high": 26419.689453125,
+      "low": 26116.009765625,
       "close": null,
       "adj_close": null,
       "volume": 0.0

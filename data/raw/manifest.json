@@ -555,5 +555,30 @@
         "sha256": "32c5fff7c3d316248401363cc13edeccefc898d8d93da817eb9d077afcdc9ddb"
       }
     }
+  },
+  "open_today": {
+    "status": "ok",
+    "started_at": "2026-12-23T08:25:06+08:00",
+    "written": [
+      "kospi",
+      "n225"
+    ],
+    "series": {
+      "kospi": {
+        "status": "ok",
+        "attempts": 1,
+        "first_bar": "2026-12-23T09:00+09:00",
+        "open": 5200.64013671875,
+        "prev_close": 5173.41
+      },
+      "n225": {
+        "status": "ok",
+        "attempts": 1,
+        "first_bar": "2026-12-23T09:00+09:00",
+        "open": 60842.48828125,
+        "prev_close": 61013.6
+      }
+    },
+    "finished_at": "2026-12-23T08:25:12+08:00"
   }
 }

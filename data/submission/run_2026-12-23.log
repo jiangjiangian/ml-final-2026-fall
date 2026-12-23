@@ -104,3 +104,9 @@
 2026-12-23 08:25:26,582 finpred.run_daily INFO 特徵（補上當天開盤） 完成（14 秒）
 2026-12-23 08:25:26,952 finpred.merge_raw INFO 合併表：來源沒變，不重算
 2026-12-23 08:25:26,952 finpred.run_daily INFO 合併原始資料 完成（0 秒）
+2026-12-23 16:11:06,189 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-23，--sync（執行代號 de2fdabf）
+2026-12-23 16:11:06,189 finpred.run_daily WARNING git pull 第 3 次才成功
+2026-12-23 16:11:07,019 finpred.run_daily WARNING Live 140.112.31.182:8444 出錯（/login：連線失敗（ConnectionError）），改用 fin-pred-daily.jiangxuehaokeai.chatgpt.site
+2026-12-23 16:11:07,411 finpred.run_daily WARNING 老師 Live 下載失敗（140.112.31.182:8444：/login：連線失敗（ConnectionError）；fin-pred-daily.jiangxuehaokeai.chatgpt.site：/login：連線失敗（ConnectionError））：這次不打分，下一次排程再試
+2026-12-23 16:11:07,413 finpred.run_daily INFO 結束：no_answer_yet
+2026-12-23 16:11:07,534 finpred.run_daily INFO TSFM 打分：15 天，寫好 tsfm/scores.csv

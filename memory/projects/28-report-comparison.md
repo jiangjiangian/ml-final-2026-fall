@@ -104,6 +104,15 @@
 - C2 的 Ridge 預測和特徵的每日等級相關：`p_gap_rel20`、`o_gap_mean20` −0.55，`p_e_up60` +0.54，`c_atr_pct` −0.53，β −0.49，`p_e_mean120` +0.48。
 - 三個寫作 skill（使用者指定）：academic-humanizer 0.3.3（本機的規則相同）、ml-paper-writing、scientific-visualization（後兩個沒安裝，讀 GitHub 指定 commit 的 `SKILL.md`）。
 
+## 全報告共用的資料（2026-12-24 晚上）
+
+- duet 要整份報告的資料（A～H）。放在私人的 Part 4 artifact（同一個網址，多 9 個檔），本機在 `notebooks/teammate/exports/report-data_20261224/`，產生程式是 `notebooks/teammate/report/make_daily_csv.py`、`make_actual_uploads.py`。文字答案在 `answers_B_to_H.md`。
+- `daily_scores.csv`：每天一列，五個期間，6 個模型加每月重訓的 C2、C2V2d。驗證期的每天重訓版也有（C2 +0.109、C2V2d +0.120）。
+- `actual_uploads.csv`：正式期 29 天實際上傳的模型和分數，11-16～12-23 加總和網站總分相同（+1.1775%）。
+- 一般 Logistic（只關掉每天更新）：驗證期 +0.034、長期回測 +0.074、Phase 1 +0.068、正式期 +0.666，平均每天只猜 6～9 檔漲。
+- 每天重訓版的解讀（441 天）：平均每天換 2.05 檔，106 天沒換；預測上漲日比 C2 多 +0.041、下跌日 +0.016。
+- 比賽 12-24 結束（依我們的紀錄，網站沒公布）。這個 session 的兩個影子跑排程 12-24 晚上刪掉；oop 的排程沒動。
+
 ## 檔案
 
 RP 48～50 的 Kaggle：`rp-48-online-logistic-uploaded-version`、`rp-49-phase1-and-formal-phase2`、`rp-50-online-logistic-report`、`rp-51-refit-frequency-phase1`、`rp-52-coefficients-for-section4`。

@@ -52,6 +52,7 @@
 | 大模型優化 TO（使用者 2026-12-10 傍晚交辦：持續優化大模型、自己迭代，目標每天平均 25；validation 挑模型、test 只觀察、walk-forward；Kaggle RP 44 起）：先讀狀態檔的清單和候選紀錄，數字記在 22 | `memory/projects/25-tsfm-optimization-state.md` |
 | 從零重新設計 Z（使用者 2026-12-11 交辦：Claude 和 Antigravity 在空白資料夾 `/Users/ian/Desktop/ml-final-zero` 從零設計，不沿用舊模型和舊特徵；題目只放比賽規則和排行榜的數字）：要求、做法、Antigravity 命令列的用法、狀態 | `memory/projects/26-zero-redesign.md` |
 | c2 消融和權重 blending AB、同情境完整計畫 FS（使用者 2026-12-12 交辦：c2 或 c2v2d × ridge、kernel ridge、LightGBM、online_lr 的組合，加林軒田的 linear blending α、stacking、bagging、AdaBoost；FS 從特徵篩選和每個模型的重訓頻率做起，背景 workflow 做 FS01～FS05；Kaggle AB 01 起）：使用者的決定、事先登記、期間、決賽名單 | `memory/projects/27-c2-ablation-blending.md` |
+| 期末報告的模型比較 RP 45～47（使用者 2026-12-24 交辦：Online Logistic、C2（報告的 C2 是 `rank_ensemble`）、C2V2d、組員的 FM29、全猜 0 在同一組 train、validate、test 的分數和猜對比例，加第四部分要的係數、重要度、訓練時間）：名稱對照、時段、結果表、要問組員的事 | `memory/projects/28-report-comparison.md` |
 
 `README.md` 給組員看，只放四樣（使用者 2026-11-12）：流程（爬蟲 → 特徵 → 模型 → 上傳）、組員怎麼拿資料、特徵表的摘要和連結、檔案樹。其他細節寫在 `memory/reference/`，用組員看得懂的寫法，README 只放連結；特徵欄有增減或定義改了，改 `memory/reference/02-feature-table.md`。新增、搬動或刪除檔案時，改 `README.md` 的檔案樹；`memory/` 多了或少了檔案時，也改上面的表。`memory/` 裡的路徑都從 repo 根目錄算。
 

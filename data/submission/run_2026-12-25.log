@@ -1,0 +1,4 @@
+2026-12-25 20:00:18,047 finpred.run_daily INFO 開始傍晚打分：Phase 2，t = 2026-12-25，--sync（執行代號 b03e51b2）
+2026-12-25 20:00:19,130 finpred.run_daily INFO 2026-12-25 不在網站的交易日清單：不打分
+2026-12-25 20:00:19,132 finpred.run_daily INFO 結束：closed
+2026-12-25 20:00:19,738 finpred.run_daily INFO TSFM 打分：16 天，寫好 tsfm/scores.csv
